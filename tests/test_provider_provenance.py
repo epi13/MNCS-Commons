@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-BINARY = Path(os.environ.get('MNCS_BINARY', '/unavailable'))
+LANGUAGE_ROOT = Path(os.environ.get('MNCS_LANGUAGE_CHECKOUT', '/unavailable'))
+BINARY = Path(os.environ.get('MNCS_BINARY', LANGUAGE_ROOT / 'target/debug/mncs'))
 SOURCE = ROOT / 'src/mncs_commons/mesh/mncs/commons/family/provenance/v1.mncs'
 
 

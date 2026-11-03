@@ -1,7 +1,7 @@
 {
   "schema_version": "mncs-family.repository-manifest/v0alpha1",
   "repository": "mncs-commons",
-  "revision": 10,
+  "revision": 12,
   "manifest_location": "in-repository",
   "authority": {
     "note": "Commons owns family coordination, institutional-memory records, architecture/convergence facts, and pressure lifecycle; it does not own sibling application semantics."
@@ -213,6 +213,27 @@
         ]
       },
       {
+        "contract": "mncs-commons.family-remediation",
+        "version": "1",
+        "kind": "native-remediation-policy",
+        "stability": "experimental",
+        "effects": [
+          "read"
+        ],
+        "native_policy": {
+          "source": "src/mncs_commons/mesh/mncs/commons/family/remediation/v1.mncs",
+          "module": "mncs.commons.family.remediation.v1",
+          "functions": [
+            "classify_repair",
+            "classify_stop",
+            "classify_residual"
+          ]
+        },
+        "fingerprint_sources": [
+          "src/mncs_commons/mesh/mncs/commons/family/remediation/v1.mncs"
+        ]
+      },
+      {
         "contract": "mncs-commons.provider-provenance",
         "version": "1",
         "kind": "native-content-provenance-law",
@@ -252,12 +273,21 @@
           "family-architecture",
           "pressure-registry",
           "record-store-api",
-          "native-obligation-contract-law"
+          "native-obligation-contract-law",
+          "mncs-commons.family-remediation"
         ],
         "obligation": "self",
         "invalidation_dependencies": [
+          "src/mncs_commons/architecture.py",
           "src/mncs_commons/pressure.py",
-          "tests/test_pressure_registry.py"
+          "tests/test_architecture.py",
+          "tests/test_phase6_contract_identity.py",
+          "tests/test_pressure_registry.py",
+          "tools/contract_identity_corpus.py",
+          "src/mncs_commons/mesh/mncs/commons/family/remediation/v1.mncs",
+          "family/remediation-policy-v1.json",
+          "tests/test_native_remediation_contract.py",
+          "tests/test_remediation_conformance.py"
         ],
         "command": {
           "argv": [
@@ -272,7 +302,13 @@
             "repository": "mncs-language",
             "path": "."
           },
-          "toolchain_env": "MNCS_LANGUAGE_CHECKOUT"
+          "toolchain_env": "MNCS_LANGUAGE_CHECKOUT",
+          "toolchains": {
+            "MNCS_DOCTOR_CHECKOUT": {
+              "repository": "mncs-doctor",
+              "path": "."
+            }
+          }
         }
       },
       {
@@ -294,6 +330,33 @@
             "tests/test_pressure_registry.py::test_view_generation_reuses_projection_and_publishes_only_after_queries_succeed"
           ],
           "timeout_seconds": 120,
+          "toolchain": {
+            "repository": "mncs-language",
+            "path": "."
+          },
+          "toolchain_env": "MNCS_LANGUAGE_CHECKOUT"
+        }
+      },
+      {
+        "test": "native-remediation-policy-contract",
+        "covers": [
+          "mncs-commons.family-remediation"
+        ],
+        "obligation": "mncs-commons.family-remediation.native-contract",
+        "invalidation_dependencies": [
+          "src/mncs_commons/mesh/mncs/commons/family/remediation/v1.mncs",
+          "family/remediation-policy-v1.json",
+          "tests/test_native_remediation_contract.py"
+        ],
+        "command": {
+          "argv": [
+            "python3",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_native_remediation_contract.py"
+          ],
+          "timeout_seconds": 240,
           "toolchain": {
             "repository": "mncs-language",
             "path": "."

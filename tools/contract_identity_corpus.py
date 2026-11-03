@@ -183,7 +183,7 @@ def host_value(type_name: str, value: Any, records: dict[str, list[tuple[str, st
 
 def call_native(mncs: Path, args: dict[str, Any]) -> dict[str, str]:
     environment = dict(os.environ)
-    language_root = ROOT.parent / "mncs-language"
+    language_root = Path(os.environ.get("MNCS_LANGUAGE_CHECKOUT", ROOT.parent / "mncs-language"))
     environment["MNCS_LIBRARY_PATH"] = ":".join(
         [str(language_root / "library"), str(ROOT / "src/mncs_commons/mesh")]
     )

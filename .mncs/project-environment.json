@@ -1,0 +1,19 @@
+{
+  "name": "commons-native-remediation-policy",
+  "working_checkout": "current",
+  "workspace_scope": {
+    "kind": "workspace",
+    "repositories": ["mncs-commons"]
+  },
+  "intent": {
+    "goal": "Publish and integrate a shared MNCS-native remediation policy for Doctor.",
+    "repositories": ["mncs-commons"],
+    "constraints": [
+      "Keep shared remediation semantics in Commons and consumer-specific policy in its owning tool."
+    ],
+    "acceptance_criteria": [
+      "Commons publishes a versioned native remediation-policy provider contract.",
+      "Doctor consumes the provider through the native execution path with independent behavioral checks."
+    ]
+  }
+}

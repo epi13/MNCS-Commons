@@ -32,6 +32,13 @@ def _provider() -> str:
     override = os.environ.get("DOCTOR_BINARY")
     if override:
         return override
+    selected = os.environ.get("MNCS_DOCTOR_CHECKOUT")
+    if selected:
+        root = Path(selected)
+        for profile in ("release", "debug"):
+            candidate = root / "target" / profile / "mncs-doctor"
+            if candidate.is_file():
+                return str(candidate)
     release = ROOT.parent / "mncs-doctor/target/release/mncs-doctor"
     if release.is_file():
         return str(release)

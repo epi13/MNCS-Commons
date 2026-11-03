@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGE_ROOT = ROOT.parent / "mncs-language"
+LANGUAGE_ROOT = Path(os.environ.get("MNCS_LANGUAGE_CHECKOUT", ROOT.parent / "mncs-language"))
 
 sys.path.insert(0, str(ROOT / "src"))
 

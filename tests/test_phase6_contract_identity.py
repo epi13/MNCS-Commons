@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGE_ROOT = ROOT.parent / "mncs-language"
+LANGUAGE_ROOT = Path(os.environ.get("MNCS_LANGUAGE_CHECKOUT", ROOT.parent / "mncs-language"))
 
 
 def test_phase6_corpus_revalidates_native_external_identity_relation() -> None:

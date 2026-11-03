@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGE_ROOT = ROOT.parent / "mncs-language"
+LANGUAGE_ROOT = Path(os.environ.get("MNCS_LANGUAGE_CHECKOUT", ROOT.parent / "mncs-language"))
 
 
 def test_native_obligation_contract_laws_are_executable() -> None:

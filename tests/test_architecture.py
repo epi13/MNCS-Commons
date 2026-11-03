@@ -1,7 +1,12 @@
 import json
 from pathlib import Path
 
-from mncs_commons.architecture import architecture_query, load_architecture_model, validate_architecture_model
+from mncs_commons.architecture import (
+    architecture_content_identity,
+    architecture_query,
+    load_architecture_model,
+    validate_architecture_model,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,10 +77,12 @@ def test_validator_rejects_adapter_as_canonical_evidence():
     assert any("does not identify the canonical implementation" in error for error in result["errors"])
 
 
-def test_validator_rejects_missing_active_alternate():
+def test_validator_rejects_missing_active_alternate(tmp_path: Path):
     value = json.loads((ROOT / "family/architecture-model-v1.json").read_text())
     value["capabilities"][0]["active_alternates"] = [{"path": "missing/native.mncs", "role": "shadow"}]
-    result = validate_architecture_model(value, workspace_root=ROOT)
+    value["content_identity"] = architecture_content_identity(value)
+    (tmp_path / "mncs-language").mkdir()
+    result = validate_architecture_model(value, workspace_root=tmp_path)
     assert not result["valid"]
     assert any("active alternate path does not exist" in error for error in result["errors"])
 
