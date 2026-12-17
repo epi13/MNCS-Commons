@@ -1,0 +1,76 @@
+{
+  "agent": {
+    "campaignId": "cmp_ecosystem_convergence_20261214",
+    "classification": "exploratory-production-provider-evidence"
+  },
+  "compiler": {
+    "binarySha256": "9186d93e9016a60612c81952bcad18bec9d15044ed5f3c64c07b05f3d0fe7e11",
+    "repository": "mncs-language",
+    "revision": "6a9f15ae6c406bb3b9e54863bdd2b09e8d3d4462"
+  },
+  "contentDigest": "sha256:6311bea50f297951e7898b2dfbfe9ef3873f7b6e787f143bdf020e7d013f6505",
+  "evidence": [
+    {
+      "id": "forge-provider-artifact-mne131",
+      "kind": "provider-closure-compilation",
+      "ref": "outputs/mncs-ecosystem-convergence-2026-12-14/generation4-doctor-provider-failure-2026-12-17.json",
+      "status": "FAIL",
+      "summary": "Forge ProviderArtifact compilation/admission fails with MNE131 at the aliased imported projection.health call."
+    },
+    {
+      "id": "environment-projection-health-reentry",
+      "kind": "automatic-provider-invocation",
+      "ref": "outputs/mncs-ecosystem-convergence-2026-12-14/generation4-doctor-provider-followup-2026-12-17.json",
+      "status": "FAIL",
+      "summary": "Environment entry automatically invoked structure and health facts; both completion events report returncode 1. Bounded provider output was not retained as a Store artifact."
+    },
+    {
+      "id": "standalone-doctor-health-function",
+      "kind": "single-module-probe",
+      "ref": "outputs/mncs-ecosystem-convergence-2026-12-14/generation4-doctor-provider-followup-2026-12-17.json",
+      "status": "PASS",
+      "summary": "The standalone health function call returned status 0 in 38 steps using the exact existing Language binary; this does not exercise the imported call or production module closure."
+    },
+    {
+      "id": "generation4-formal-acceptance",
+      "kind": "formal-acceptance",
+      "ref": "outputs/mncs-ecosystem-convergence-2026-12-14/generation4-doctor-provider-followup-2026-12-17.json",
+      "status": "UNKNOWN",
+      "summary": "This workload is exploratory. No Generation 4 acceptance criterion or baseline was evaluated."
+    }
+  ],
+  "id": "MNCS-COMPILER-632E33C13C1A--OBS-C28ED4ACAA9D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "activeCompilerWorkloadWasPreserved": true,
+    "activeGeneration4CampaignOwner": "mncs-compiler",
+    "formalGenerationAcceptance": false,
+    "retryStatus": "deferred-after-bounded-reentry-failures"
+  },
+  "observedAt": "2026-12-17T21:17:06Z",
+  "pressureId": "MNCS-COMPILER-632E33C13C1A",
+  "repository": "mncs-doctor",
+  "reproduction": {
+    "instructions": "Reinvoke the declared Doctor projection-health provider through Forge ProviderArtifact using the bounded facts recorded in the cited evidence. The production closure returns MNE131. A standalone call to doctor.projection.v1.health is a separate PASS probe and is not equivalent.",
+    "status": "FAIL"
+  },
+  "runId": "req_7b5c3786e6bf4969bd4a0ea6069b5ae8e95efffa57fcef72",
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "campaignId": "cmp_ecosystem_convergence_20261214",
+    "doctorArtifactDeclarationSha256": "648669c597183747eb52128db868cd8ded5751edb162f9c6d2aeb6c577cdf897",
+    "doctorProjectionSourceSha256": "582cd94a18de854e6e5eb89e64c68a5be9e24d255865d9705920918159db9c02",
+    "doctorProviderSourceSha256": "ef5b1a88cfe4ca26f33c7bdd929ac495a6b53073d6dd04960b9ffb1503779a8a",
+    "doctorRevision": "80afeef861795a79e7d68940d5a5902f5b92257e",
+    "forgeRevision": "e1d5998a97520665a5f512664c66a583ef7a4f6a",
+    "languageCompilerBinarySha256": "9186d93e9016a60612c81952bcad18bec9d15044ed5f3c64c07b05f3d0fe7e11",
+    "languageRevision": "6a9f15ae6c406bb3b9e54863bdd2b09e8d3d4462"
+  },
+  "summary": "The production ProviderArtifact closure fails with MNE131 at the aliased projection.health call. Automatic Environment re-entry independently returns failure for both structure and health provider calls. A direct function call against the exact existing Language binary passes, but does not verify imported call resolution or the production closure.",
+  "version": "1",
+  "workaround": {
+    "description": "No production workaround was verified. Environment keeps the affected projection outcome failed or unknown; the standalone function probe is not an operational workaround.",
+    "removed": false
+  }
+}
