@@ -23,7 +23,7 @@ CLASSIFICATIONS = {
 def test_census_covers_every_current_registry_project():
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     census = json.loads(CENSUS.read_text(encoding="utf-8"))
-    assert census["registry"]["path"] == str(REGISTRY.relative_to(ROOT))
+    assert census["registry"]["path"] == REGISTRY.relative_to(ROOT).as_posix()
     assert census["registry"]["revision"] == registry["revision"]
     assert set(census["classification_vocabulary"]) == CLASSIFICATIONS
 
