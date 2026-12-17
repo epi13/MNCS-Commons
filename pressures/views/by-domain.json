@@ -31,6 +31,9 @@
     "compiler.artifact-export-contract": [
       "MNCS-LANG-59894A2D6A3D"
     ],
+    "compiler.assurance": [
+      "MNCS-COMPILER-F37AD881B406"
+    ],
     "control-flow.iteration": [
       "MNCS-COMPILER-0D3D67141BA4",
       "MNCS-COMPILER-4EEFAEBA916A",
@@ -230,6 +233,9 @@
       "MNCS-TOOLING-D695B014F6DB",
       "MNCS-TOOLING-E920D54703E3"
     ],
+    "module-resolution": [
+      "MNCS-COMPILER-632E33C13C1A"
+    ],
     "project-state": [
       "MNCS-TOOLING-5F08653EB2A6"
     ],
@@ -251,6 +257,9 @@
     ],
     "tooling.event-delivery": [
       "MNCS-TOOLING-BAC23EF05BCC"
+    ],
+    "tooling.provider-runtime-binding": [
+      "MNCS-TOOLING-FB775D7FEC85"
     ],
     "tooling.resource-safety": [
       "MNCS-TOOLING-AB4AB0BDD168"
