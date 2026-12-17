@@ -56,7 +56,12 @@ jobs:
 
       - name: Build the mncs toolchain
         working-directory: mncs-language
-        run: cargo build --locked -p mncs-cli
+        # Selecting the embed package produces its cdylib as well as the CLI's
+        # rlib dependency. Commons' pressure runtime loads the shared library.
+        run: cargo build --locked -p mncs-cli -p mncs-embed
+
+      - name: Confirm the native embedding library was produced
+        run: test -f mncs-language/target/debug/libmncs_embed.so
 
       - name: Build Doctor remediation provider
         run: cargo build --locked --manifest-path mncs-doctor/Cargo.toml
