@@ -70,10 +70,13 @@ def _verified_pressure_view(
     try:
         view = json.loads(view_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
-        return (None, "unavailable",
-                "generated unresolved-language pressure view is unavailable", [])
-    expected = registry.query(target="language", unresolved=True,
-                              _projections=projections)
+        return (
+            None,
+            "unavailable",
+            "generated unresolved-language pressure view is unavailable",
+            [],
+        )
+    expected = registry.query(target="language", unresolved=True, _projections=projections)
     if (
         not isinstance(view, dict)
         or view.get("schema") != "commons.mncs.dev/family-pressure-view/v1"
@@ -123,15 +126,17 @@ def build_family_agent_projection(
     pressure_freshness = "invalid"
     pressure_view: dict[str, Any] | None = None
     if pressure_validation.valid:
-        pressure_view, pressure_freshness, view_limitation, unresolved_rows = _verified_pressure_view(
-            registry, pressure_root, pressure_projections
+        pressure_view, pressure_freshness, view_limitation, unresolved_rows = (
+            _verified_pressure_view(registry, pressure_root, pressure_projections)
         )
         if view_limitation is not None:
             pressure_limitations.append(view_limitation)
         source_by_id = {item.id: item for item in pressure_projections}
-        pressure_rows = [_compact_pressure(source_by_id[item["id"]], item)
-                         for item in unresolved_rows
-                         if repository in item.get("affectedRepositories", [])]
+        pressure_rows = [
+            _compact_pressure(source_by_id[item["id"]], item)
+            for item in unresolved_rows
+            if repository in item.get("affectedRepositories", [])
+        ]
         if len(pressure_rows) > max_items:
             pressure_rows = pressure_rows[:max_items]
             pressure_freshness = "truncated"
@@ -142,9 +147,9 @@ def build_family_agent_projection(
     architecture_projection = architecture_query_result.get("projection", {})
     architecture_limitations = list(architecture_projection.get("limitations", []))
     if len(architecture_query_result.get("capabilities", [])) > max_items:
-        architecture_query_result["capabilities"] = architecture_query_result[
-            "capabilities"
-        ][:max_items]
+        architecture_query_result["capabilities"] = architecture_query_result["capabilities"][
+            :max_items
+        ]
         architecture_limitations.append("architecture projection truncated at max_items")
     architecture_validation_identity = _identity(architecture_validation)
     pressure_registry_identity = _registry_identity(pressure_root)

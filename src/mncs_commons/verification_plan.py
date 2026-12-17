@@ -16,7 +16,6 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-
 PLAN_SCHEMA = "mncs.verification-plan/1"
 PLAN_ID_ALGORITHM = "sha256(canonical-json-without-plan_id):hex-lowercase-v1"
 # These are the only plan-level extension keys explicitly declared
@@ -165,13 +164,17 @@ def _string(value: Any, path: str, *, sha256: bool = False) -> str:
     if not isinstance(value, str) or not value:
         raise VerificationPlanError("TYPE_STRING", path, "must be a non-empty string")
     if sha256 and not _SHA256.fullmatch(value):
-        raise VerificationPlanError("IDENTITY_INVALID", path, "must be a lower-case SHA-256 hex identity")
+        raise VerificationPlanError(
+            "IDENTITY_INVALID", path, "must be a lower-case SHA-256 hex identity"
+        )
     return value
 
 
 def _strings(value: Any, path: str, *, allowed: Sequence[str] | None = None) -> list[str]:
     if not isinstance(value, list) or not all(isinstance(item, str) and item for item in value):
-        raise VerificationPlanError("TYPE_STRING_ARRAY", path, "must be an array of non-empty strings")
+        raise VerificationPlanError(
+            "TYPE_STRING_ARRAY", path, "must be an array of non-empty strings"
+        )
     result = list(value)
     if len(result) != len(set(result)):
         raise VerificationPlanError("DUPLICATE_IDENTITY", path, "must not contain duplicates")
@@ -193,15 +196,33 @@ def _cross_repository(value: Any) -> dict[str, Any]:
     _string(cross.get("graph_identity"), "impact.cross_repository.graph_identity", sha256=True)
     edges = cross.get("edges")
     if not isinstance(edges, list):
-        raise VerificationPlanError("TYPE_ARRAY", "impact.cross_repository.edges", "must be an array")
+        raise VerificationPlanError(
+            "TYPE_ARRAY", "impact.cross_repository.edges", "must be an array"
+        )
     for index, edge_value in enumerate(edges):
         edge = _object(edge_value, f"impact.cross_repository.edges[{index}]")
-        for field in ("producer_repository", "consumer_repository", "contract_identity", "contract_revision", "provenance", "fingerprint"):
-            _string(edge.get(field), f"impact.cross_repository.edges[{index}].{field}", sha256=field == "fingerprint")
-        _string(edge.get("consuming_identity"), f"impact.cross_repository.edges[{index}].consuming_identity")
+        for field in (
+            "producer_repository",
+            "consumer_repository",
+            "contract_identity",
+            "contract_revision",
+            "provenance",
+            "fingerprint",
+        ):
+            _string(
+                edge.get(field),
+                f"impact.cross_repository.edges[{index}].{field}",
+                sha256=field == "fingerprint",
+            )
+        _string(
+            edge.get("consuming_identity"),
+            f"impact.cross_repository.edges[{index}].consuming_identity",
+        )
     _strings(cross.get("selected_repositories"), "impact.cross_repository.selected_repositories")
     if not isinstance(cross.get("complete"), bool):
-        raise VerificationPlanError("TYPE_BOOLEAN", "impact.cross_repository.complete", "must be boolean")
+        raise VerificationPlanError(
+            "TYPE_BOOLEAN", "impact.cross_repository.complete", "must be boolean"
+        )
     _strings(cross.get("limitations"), "impact.cross_repository.limitations")
     edge_repositories = sorted(
         {
@@ -217,7 +238,11 @@ def _cross_repository(value: Any) -> dict[str, Any]:
             "must equal the consumer repositories represented by edges",
         )
     coverage = _object(cross.get("coverage"), "impact.cross_repository.coverage")
-    _string(coverage.get("registry_identity"), "impact.cross_repository.coverage.registry_identity", sha256=True)
+    _string(
+        coverage.get("registry_identity"),
+        "impact.cross_repository.coverage.registry_identity",
+        sha256=True,
+    )
     for field in (
         "registered_family_project_count",
         "classified_project_count",
@@ -232,10 +257,16 @@ def _cross_repository(value: Any) -> dict[str, Any]:
     )
     for field, allowed in (
         ("coverage_status", ("complete", "incomplete", "not_requested")),
+        (
+            "topology_status",
             (
-                "topology_status",
-                ("complete", "complete_among_declared_participants", "incomplete", "unavailable", "not_requested"),
+                "complete",
+                "complete_among_declared_participants",
+                "incomplete",
+                "unavailable",
+                "not_requested",
             ),
+        ),
     ):
         status = coverage.get(field)
         if status not in allowed:
@@ -263,10 +294,14 @@ def validate_plan(
 
     plan = _object(value, "<root>")
     if plan.get("schema_version") != PLAN_SCHEMA:
-        raise VerificationPlanError("SCHEMA_UNSUPPORTED", "schema_version", f"must be {PLAN_SCHEMA}")
+        raise VerificationPlanError(
+            "SCHEMA_UNSUPPORTED", "schema_version", f"must be {PLAN_SCHEMA}"
+        )
     plan_id = _string(plan.get("plan_id"), "plan_id", sha256=True)
     if plan_id != plan_identity(plan):
-        raise VerificationPlanError("IDENTITY_MISMATCH", "plan_id", "does not match the canonical plan identity")
+        raise VerificationPlanError(
+            "IDENTITY_MISMATCH", "plan_id", "does not match the canonical plan identity"
+        )
 
     source = _object(plan.get("source"), "source")
     _string(source.get("path"), "source.path")
@@ -283,10 +318,15 @@ def validate_plan(
     _strings(impact.get("test_identities"), "impact.test_identities")
     _strings(impact.get("risk_flags"), "impact.risk_flags", allowed=RISK_FLAGS)
     if "guarantee_domains" in impact:
-        _strings(impact.get("guarantee_domains"), "impact.guarantee_domains", allowed=GUARANTEE_DOMAINS)
+        _strings(
+            impact.get("guarantee_domains"), "impact.guarantee_domains", allowed=GUARANTEE_DOMAINS
+        )
     if "change_kinds" in impact:
         _strings(impact.get("change_kinds"), "impact.change_kinds", allowed=IMPACT_CHANGE_KINDS)
-    if "classification_schema_version" in impact and impact.get("classification_schema_version") != IMPACT_CLASSIFICATION_SCHEMA:
+    if (
+        "classification_schema_version" in impact
+        and impact.get("classification_schema_version") != IMPACT_CLASSIFICATION_SCHEMA
+    ):
         raise VerificationPlanError(
             "SCHEMA_UNSUPPORTED",
             "impact.classification_schema_version",
@@ -300,16 +340,38 @@ def validate_plan(
     selection = _object(plan.get("selection"), "selection")
     level = selection.get("level")
     if level not in VERIFICATION_LEVELS:
-        raise VerificationPlanError("VOCABULARY_UNKNOWN", "selection.level", "unsupported verification level")
-    selected = _strings(selection.get("selected_test_identities"), "selection.selected_test_identities")
-    available = _non_negative_int(selection.get("available_test_count"), "selection.available_test_count")
+        raise VerificationPlanError(
+            "VOCABULARY_UNKNOWN", "selection.level", "unsupported verification level"
+        )
+    selected = _strings(
+        selection.get("selected_test_identities"), "selection.selected_test_identities"
+    )
+    available = _non_negative_int(
+        selection.get("available_test_count"), "selection.available_test_count"
+    )
     if len(selected) > available:
-        raise VerificationPlanError("INVENTORY_MISMATCH", "selection.selected_test_identities", "selected count exceeds available test count")
-    _strings(selection.get("escalation_reasons"), "selection.escalation_reasons", allowed=ESCALATION_REASONS)
-    selected_repositories = _strings(selection.get("selected_repositories"), "selection.selected_repositories")
-    repository_count = _non_negative_int(selection.get("available_repository_count"), "selection.available_repository_count")
+        raise VerificationPlanError(
+            "INVENTORY_MISMATCH",
+            "selection.selected_test_identities",
+            "selected count exceeds available test count",
+        )
+    _strings(
+        selection.get("escalation_reasons"),
+        "selection.escalation_reasons",
+        allowed=ESCALATION_REASONS,
+    )
+    selected_repositories = _strings(
+        selection.get("selected_repositories"), "selection.selected_repositories"
+    )
+    repository_count = _non_negative_int(
+        selection.get("available_repository_count"), "selection.available_repository_count"
+    )
     if len(selected_repositories) > repository_count:
-        raise VerificationPlanError("INVENTORY_MISMATCH", "selection.selected_repositories", "selected count exceeds available repository count")
+        raise VerificationPlanError(
+            "INVENTORY_MISMATCH",
+            "selection.selected_repositories",
+            "selected count exceeds available repository count",
+        )
     routing_scope = selection.get("routing_scope")
     if routing_scope is None:
         # Preserve the interpretation of plans emitted before this explicit
@@ -320,7 +382,9 @@ def validate_plan(
             else ("family" if level == "family" else "local")
         )
     elif routing_scope not in ROUTING_SCOPES:
-        raise VerificationPlanError("VOCABULARY_UNKNOWN", "selection.routing_scope", "unsupported routing scope")
+        raise VerificationPlanError(
+            "VOCABULARY_UNKNOWN", "selection.routing_scope", "unsupported routing scope"
+        )
     if routing_scope == "local" and selected_repositories:
         raise VerificationPlanError(
             "ROUTING_SCOPE_INVALID",
@@ -343,11 +407,15 @@ def validate_plan(
     proof = _object(plan.get("proof"), "proof")
     if not isinstance(proof.get("sufficient_to_stop"), bool):
         raise VerificationPlanError("TYPE_BOOLEAN", "proof.sufficient_to_stop", "must be boolean")
-    evidence = _strings(proof.get("required_evidence"), "proof.required_evidence", allowed=REQUIRED_EVIDENCE)
+    evidence = _strings(
+        proof.get("required_evidence"), "proof.required_evidence", allowed=REQUIRED_EVIDENCE
+    )
     boundary = _object(proof.get("boundary"), "proof.boundary")
     claimed_scope = boundary.get("claimed_scope")
     if claimed_scope not in PROOF_BOUNDARIES:
-        raise VerificationPlanError("VOCABULARY_UNKNOWN", "proof.boundary.claimed_scope", "unsupported proof boundary")
+        raise VerificationPlanError(
+            "VOCABULARY_UNKNOWN", "proof.boundary.claimed_scope", "unsupported proof boundary"
+        )
     if not isinstance(boundary.get("established"), bool):
         raise VerificationPlanError("TYPE_BOOLEAN", "proof.boundary.established", "must be boolean")
     _string(boundary.get("executor"), "proof.boundary.executor")
@@ -374,9 +442,21 @@ def validate_plan(
             "must match proof.sufficient_to_stop",
         )
     if level == "family" and proof["sufficient_to_stop"]:
-        raise VerificationPlanError("PROOF_BOUNDARY_INVALID", "proof.sufficient_to_stop", "family routing evidence is not family proof")
-    if level == "family" and routing_scope == "family" and "family_verification_pass" not in evidence:
-        raise VerificationPlanError("PROOF_BOUNDARY_INVALID", "proof.required_evidence", "family plans require family_verification_pass")
+        raise VerificationPlanError(
+            "PROOF_BOUNDARY_INVALID",
+            "proof.sufficient_to_stop",
+            "family routing evidence is not family proof",
+        )
+    if (
+        level == "family"
+        and routing_scope == "family"
+        and "family_verification_pass" not in evidence
+    ):
+        raise VerificationPlanError(
+            "PROOF_BOUNDARY_INVALID",
+            "proof.required_evidence",
+            "family plans require family_verification_pass",
+        )
     if routing_scope == "selected_repositories" and "selected_consumer_proofs_pass" not in evidence:
         raise VerificationPlanError(
             "PROOF_BOUNDARY_INVALID",
@@ -389,10 +469,24 @@ def validate_plan(
     _string(provenance.get("policy"), "provenance.policy")
 
     reasons = selection["escalation_reasons"]
-    if not impact["complete"] and not ({"impact_evidence_truncated", "unknown_changed_identity"} & set(reasons)):
-        raise VerificationPlanError("COMPLETENESS_REASON_MISSING", "selection.escalation_reasons", "incomplete impact requires an explicit uncertainty reason")
-    if not cross["complete"] and "cross_repository_contract_changed" in reasons and "cross_repository_graph_incomplete" not in reasons:
-        raise VerificationPlanError("COMPLETENESS_REASON_MISSING", "selection.escalation_reasons", "incomplete cross-repository graph requires cross_repository_graph_incomplete")
+    if not impact["complete"] and not (
+        {"impact_evidence_truncated", "unknown_changed_identity"} & set(reasons)
+    ):
+        raise VerificationPlanError(
+            "COMPLETENESS_REASON_MISSING",
+            "selection.escalation_reasons",
+            "incomplete impact requires an explicit uncertainty reason",
+        )
+    if (
+        not cross["complete"]
+        and "cross_repository_contract_changed" in reasons
+        and "cross_repository_graph_incomplete" not in reasons
+    ):
+        raise VerificationPlanError(
+            "COMPLETENESS_REASON_MISSING",
+            "selection.escalation_reasons",
+            "incomplete cross-repository graph requires cross_repository_graph_incomplete",
+        )
 
     if source_path is not None:
         try:
@@ -400,13 +494,17 @@ def validate_plan(
         except OSError as error:
             raise VerificationPlanError("SOURCE_UNAVAILABLE", "source.path", str(error)) from error
         if source["sha256"] != current_sha256:
-            raise VerificationPlanError("SOURCE_STALE", "source.sha256", "does not match the current source")
+            raise VerificationPlanError(
+                "SOURCE_STALE", "source.sha256", "does not match the current source"
+            )
         declared = Path(source["path"])
         if not declared.is_absolute() and plan_path is not None:
             declared = plan_path.parent / declared
         try:
             if declared.resolve() != source_path.resolve():
-                raise VerificationPlanError("SOURCE_BINDING_MISMATCH", "source.path", "does not match the current source")
+                raise VerificationPlanError(
+                    "SOURCE_BINDING_MISMATCH", "source.path", "does not match the current source"
+                )
         except OSError as error:
             raise VerificationPlanError("SOURCE_UNAVAILABLE", "source.path", str(error)) from error
 
@@ -414,9 +512,15 @@ def validate_plan(
         inventory = set(inventory_test_identities)
         missing = sorted(set(selected) - inventory)
         if missing:
-            raise VerificationPlanError("INVENTORY_MISMATCH", "selection.selected_test_identities", ", ".join(missing))
+            raise VerificationPlanError(
+                "INVENTORY_MISMATCH", "selection.selected_test_identities", ", ".join(missing)
+            )
         if available != len(inventory):
-            raise VerificationPlanError("INVENTORY_MISMATCH", "selection.available_test_count", "does not match the current inventory")
+            raise VerificationPlanError(
+                "INVENTORY_MISMATCH",
+                "selection.available_test_count",
+                "does not match the current inventory",
+            )
 
     return deepcopy(dict(plan))
 

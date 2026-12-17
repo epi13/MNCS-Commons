@@ -27,21 +27,28 @@ from mncs_commons.family_change import (  # noqa: E402
 def _change(**overrides):
     record = {
         "schema_version": "mncs.family-change/1",
-        "producer": {"repository": "mncs-language", "checkout_kind": "worktree",
-                    "session": "ses_producer", "consumer": "agent-a",
-                    "claim_id": "clm-1"},
+        "producer": {
+            "repository": "mncs-language",
+            "checkout_kind": "worktree",
+            "session": "ses_producer",
+            "consumer": "agent-a",
+            "claim_id": "clm-1",
+        },
         "base": {"head": "a" * 40, "generation": 7},
         "state": "draft",
         "supersedes": [],
-        "subjects": [{"identity": "mncs.std.sha256",
-                      "kind": "module",
-                      "paths": ["library/std/sha256.mncs"]}],
-        "contracts_changed": [{"contract": "mncs.std.sha256.v1",
-                               "from": "rev-1", "to": "rev-2"}],
-        "operations": [{"op": "set_json_field",
-                        "params": {"field": "revision", "to": "rev-2"},
-                        "paths": [".mncs/project.json"],
-                        "preimage": {".mncs/project.json": "sha256:old"}}],
+        "subjects": [
+            {"identity": "mncs.std.sha256", "kind": "module", "paths": ["library/std/sha256.mncs"]}
+        ],
+        "contracts_changed": [{"contract": "mncs.std.sha256.v1", "from": "rev-1", "to": "rev-2"}],
+        "operations": [
+            {
+                "op": "set_json_field",
+                "params": {"field": "revision", "to": "rev-2"},
+                "paths": [".mncs/project.json"],
+                "preimage": {".mncs/project.json": "sha256:old"},
+            }
+        ],
         "evidence_refs": {"diff": "ev:diff-1", "coordination_changesets": []},
         "verification": {"state": "unknown", "obligations": ["ob-1"]},
         "intent": {"summary": "move sha256 ownership", "migration_id": "m-1"},
@@ -49,8 +56,12 @@ def _change(**overrides):
     record.update(overrides)
     validated_shape = dict(record)
     validated_shape["producer"] = {
-        "repository": "mncs-language", "checkout_kind": "worktree",
-        "session": "ses_producer", "consumer": "agent-a", "claim_id": "clm-1"}
+        "repository": "mncs-language",
+        "checkout_kind": "worktree",
+        "session": "ses_producer",
+        "consumer": "agent-a",
+        "claim_id": "clm-1",
+    }
     record["identity"] = change_identity(change_core(validated_shape))
     return record
 
@@ -76,48 +87,67 @@ def test_unknown_state_refuses() -> None:
 
 def test_unknown_operation_refuses() -> None:
     record = _change()
-    record["operations"] = [{"op": "rewrite_everything", "params": {},
-                             "paths": [], "preimage": {}}]
+    record["operations"] = [{"op": "rewrite_everything", "params": {}, "paths": [], "preimage": {}}]
     with pytest.raises(FamilyChangeError):
         validate_family_change(record)
 
 
 def test_bounds_refuse() -> None:
     record = _change()
-    record["subjects"] = [{"identity": f"s-{i}", "kind": "k", "paths": []}
-                          for i in range(33)]
+    record["subjects"] = [{"identity": f"s-{i}", "kind": "k", "paths": []} for i in range(33)]
     with pytest.raises(FamilyChangeError):
         validate_family_change(record)
 
 
 def test_contributor_generation_and_reconciliation_shapes() -> None:
-    contributor = validate_contributor({
-        "schema_version": "mncs.family-contributor/1",
-        "session": "ses-a", "consumer": "agent-a", "workspaces": ["w"],
-        "active_changes": [], "claims": [], "generation": 3,
-        "updated_at": "2026-10-02T00:00:00+00:00"})
+    contributor = validate_contributor(
+        {
+            "schema_version": "mncs.family-contributor/1",
+            "session": "ses-a",
+            "consumer": "agent-a",
+            "workspaces": ["w"],
+            "active_changes": [],
+            "claims": [],
+            "generation": 3,
+            "updated_at": "2026-10-02T00:00:00+00:00",
+        }
+    )
     assert contributor["generation"] == 3
-    generation = validate_family_generation({
-        "schema_version": "mncs.family-generation/1",
-        "projects": {"mncs-language": {"generation": 9, "head": "b" * 40,
-                                      "change": "fc:x"}},
-        "cursor": 12})
+    generation = validate_family_generation(
+        {
+            "schema_version": "mncs.family-generation/1",
+            "projects": {"mncs-language": {"generation": 9, "head": "b" * 40, "change": "fc:x"}},
+            "cursor": 12,
+        }
+    )
     assert generation["projects"]["mncs-language"]["generation"] == 9
-    row = validate_reconciliation({
-        "schema_version": "mncs.family-reconciliation/1",
-        "change": "fc:x", "consumer": "mncs-test",
-        "consumer_class": "reconcilable", "observed_generation": 7,
-        "canonical_generation": 9, "repair_state": "no_repair",
-        "attempts": 0, "detail": "", "evidence_ref": ""})
+    row = validate_reconciliation(
+        {
+            "schema_version": "mncs.family-reconciliation/1",
+            "change": "fc:x",
+            "consumer": "mncs-test",
+            "consumer_class": "reconcilable",
+            "observed_generation": 7,
+            "canonical_generation": 9,
+            "repair_state": "no_repair",
+            "attempts": 0,
+            "detail": "",
+            "evidence_ref": "",
+        }
+    )
     assert row["consumer_class"] == "reconcilable"
 
 
 def test_reconciliation_rejects_unknown_class() -> None:
     with pytest.raises(FamilyChangeError):
-        validate_reconciliation({
-            "schema_version": "mncs.family-reconciliation/1",
-            "change": "fc:x", "consumer": "mncs-test",
-            "consumer_class": "eventually-consistent"})
+        validate_reconciliation(
+            {
+                "schema_version": "mncs.family-reconciliation/1",
+                "change": "fc:x",
+                "consumer": "mncs-test",
+                "consumer_class": "eventually-consistent",
+            }
+        )
 
 
 def test_native_family_change_laws_are_executable() -> None:
@@ -128,23 +158,36 @@ def test_native_family_change_laws_are_executable() -> None:
     if not library.is_dir():
         pytest.skip("mncs language library unavailable")
     environment = dict(os.environ)
-    environment["MNCS_LIBRARY_PATH"] = ":".join(
-        [str(library), str(ROOT / "src/mncs_commons/mesh")]
-    )
+    environment["MNCS_LIBRARY_PATH"] = ":".join([str(library), str(ROOT / "src/mncs_commons/mesh")])
     completed = subprocess.run(
-        [str(mncs), "call",
-         str(ROOT / "tests/fixtures/native-family-change-probe.mncs"),
-         "--module", "tests.native_family_change_probe",
-         "--function", "all", "--args-json", "[]",
-         "--library", str(library),
-         "--library", str(ROOT / "src/mncs_commons/mesh")],
-        cwd=ROOT, env=environment, capture_output=True, text=True,
-        check=False, timeout=180)
+        [
+            str(mncs),
+            "call",
+            str(ROOT / "tests/fixtures/native-family-change-probe.mncs"),
+            "--module",
+            "tests.native_family_change_probe",
+            "--function",
+            "all",
+            "--args-json",
+            "[]",
+            "--library",
+            str(library),
+            "--library",
+            str(ROOT / "src/mncs_commons/mesh"),
+        ],
+        cwd=ROOT,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=180,
+    )
     assert completed.returncode == 0, completed.stderr or completed.stdout
     report = json.loads(completed.stdout)
     fields = dict(report["call"]["returned"][0]["record"]["fields"])
-    failed = [name for name, value in sorted(fields.items())
-              if value != {"boolean": {"value": True}}]
+    failed = [
+        name for name, value in sorted(fields.items()) if value != {"boolean": {"value": True}}
+    ]
     assert not failed, failed
     assert len(fields) == 44
 
@@ -153,13 +196,38 @@ def test_native_family_classification_batch_preserves_order_and_scalar_law():
     mncs = Path(os.environ.get("MNCS_BINARY", LANGUAGE_ROOT / "target/debug/mncs"))
     if not mncs.is_file():
         pytest.skip("mncs toolchain unavailable")
-    rows = [[0, 1, 0, 0, 0, 1, 1, 1], [1, 0, 0, 0, 0, 1, 1, 1],
-            [1, 1, 0, 0, 0, 1, 1, 1], [1, 1, 0, 1, 0, 1, 1, 1]]
-    args = [{"sequence": {"values": [{"sequence": {"values": [
-        {"integer": {"value": value}} for value in row]}} for row in rows]}}]
-    result = subprocess.run([str(mncs), "call", str(ROOT / "src/mncs_commons/mesh/mncs/commons/family/change.mncs"),
-        "--module", "mncs.commons.family.change.v1", "--function", "classify_consumers",
-        "--args-json", json.dumps(args)], capture_output=True, text=True, timeout=30)
+    rows = [
+        [0, 1, 0, 0, 0, 1, 1, 1],
+        [1, 0, 0, 0, 0, 1, 1, 1],
+        [1, 1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 0, 1, 0, 1, 1, 1],
+    ]
+    args = [
+        {
+            "sequence": {
+                "values": [
+                    {"sequence": {"values": [{"integer": {"value": value}} for value in row]}}
+                    for row in rows
+                ]
+            }
+        }
+    ]
+    result = subprocess.run(
+        [
+            str(mncs),
+            "call",
+            str(ROOT / "src/mncs_commons/mesh/mncs/commons/family/change.mncs"),
+            "--module",
+            "mncs.commons.family.change.v1",
+            "--function",
+            "classify_consumers",
+            "--args-json",
+            json.dumps(args),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
     assert result.returncode == 0, result.stderr
     values = json.loads(result.stdout)["call"]["returned"][0]["sequence"]["values"]
     assert [item["integer"]["value"] for item in values] == [0, 7, 1, 3]

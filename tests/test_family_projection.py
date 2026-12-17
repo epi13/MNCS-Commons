@@ -6,10 +6,16 @@ import json
 import shutil
 from pathlib import Path
 
-from mncs_commons.family_projection import build_family_agent_projection
+import pytest
 
+from mncs_commons.family_projection import build_family_agent_projection
+from mncs_commons.mesh.executor import find_toolchain
 
 ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(
+    find_toolchain() is None,
+    reason="requires a built mncs-language checkout; exercised in toolchain interop CI",
+)
 
 
 def _projection_root(tmp_path: Path) -> Path:

@@ -15,7 +15,6 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-
 GRAPH_SCHEMA = "commons.mncs.dev/family-semantic-edges/v1"
 DECLARATION_SCHEMA = "commons.mncs.semantic-contract-declarations/v1"
 VERIFICATION_MANIFEST_SCHEMA = "commons.mncs.family-verification-checks/v1"
@@ -27,9 +26,7 @@ VERIFICATION_RUNNERS = frozenset({"declaration", "mncs-test"})
 MAX_CHECK_TEST_IDENTITIES = 256
 MAX_CHECK_SELECTOR_LENGTH = 4096
 MAX_CHECK_TEST_IDENTITY_LENGTH = 512
-UNAVAILABLE_REGISTRY_IDENTITY = hashlib.sha256(
-    b"mncs-family-registry-unavailable/v1"
-).hexdigest()
+UNAVAILABLE_REGISTRY_IDENTITY = hashlib.sha256(b"mncs-family-registry-unavailable/v1").hexdigest()
 
 
 class FamilyGraphError(ValueError):
@@ -107,26 +104,37 @@ def audit_stdlib_dependencies(checkouts: Mapping[str, Path], stdlib: Path) -> di
                     if not candidate.resolve().is_relative_to(checkout.resolve()):
                         raise FamilyGraphError(f"unconfined native evidence in {name}")
                     rel = candidate.relative_to(checkout.resolve())
-                    if candidate.suffix == ".mncs" and candidate.is_file() and not any(
-                            part in ("tests", "examples", "fixtures") for part in rel.parts):
+                    if (
+                        candidate.suffix == ".mncs"
+                        and candidate.is_file()
+                        and not any(part in ("tests", "examples", "fixtures") for part in rel.parts)
+                    ):
                         paths.add(candidate)
         evidence = []
         for path in sorted(paths):
             source = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(), flags=re.S)
             for module in re.findall(r"\buse\s+([A-Za-z_][A-Za-z_0-9.]*)\b", source):
                 if module in modules:
-                    evidence.append({"source": str(path.relative_to(checkout.resolve())),
-                                     "module": module})
+                    evidence.append(
+                        {"source": str(path.relative_to(checkout.resolve())), "module": module}
+                    )
         if evidence and checkout.resolve() != stdlib.resolve():
-            observation = {"consumer": metadata["repository"], "checkout": name,
-                           "contract": contract, "evidence": evidence,
-                           "declared": contract in consumed}
+            observation = {
+                "consumer": metadata["repository"],
+                "checkout": name,
+                "contract": contract,
+                "evidence": evidence,
+                "declared": contract in consumed,
+            }
             observations.append(observation)
             if not observation["declared"]:
                 missing.append(observation)
-    return {"schema_version": "commons.mncs.family-dependency-audit/1",
-            "provider": provider, "observed": observations,
-            "missing_consumes": missing}
+    return {
+        "schema_version": "commons.mncs.family-dependency-audit/1",
+        "provider": provider,
+        "observed": observations,
+        "missing_consumes": missing,
+    }
 
 
 def validate_generated_provider_metadata(
@@ -147,7 +155,9 @@ def validate_generated_provider_metadata(
     if not isinstance(value, Mapping) or value.get("schema_version") != PROVIDER_METADATA_SCHEMA:
         raise FamilyGraphError(f"generated provider metadata must be {PROVIDER_METADATA_SCHEMA}")
     if value.get("repository_id") != repository_id:
-        raise FamilyGraphError("generated provider metadata repository_id does not match its checkout")
+        raise FamilyGraphError(
+            "generated provider metadata repository_id does not match its checkout"
+        )
     authority = value.get("authority")
     if not isinstance(authority, Mapping):
         raise FamilyGraphError("generated provider metadata authority must be an object")
@@ -160,7 +170,9 @@ def validate_generated_provider_metadata(
         "provider_fact_identity",
     ):
         if not isinstance(authority.get(field), str) or not authority[field]:
-            raise FamilyGraphError(f"generated provider metadata authority.{field} must be non-empty")
+            raise FamilyGraphError(
+                f"generated provider metadata authority.{field} must be non-empty"
+            )
     if authority["kind"] not in PROVIDER_AUTHORITY_KINDS:
         raise FamilyGraphError(
             f"generated provider metadata authority.kind is unknown: {authority['kind']}"
@@ -173,7 +185,9 @@ def validate_generated_provider_metadata(
     evidence_digests = authority.get("evidence_digests")
     if evidence_digests is not None:
         if not isinstance(evidence_digests, Mapping):
-            raise FamilyGraphError("generated provider metadata authority.evidence_digests must be an object")
+            raise FamilyGraphError(
+                "generated provider metadata authority.evidence_digests must be an object"
+            )
         for evidence, identity in evidence_digests.items():
             if (
                 not isinstance(evidence, str)
@@ -185,12 +199,17 @@ def validate_generated_provider_metadata(
                 or any(character not in "0123456789abcdef" for character in identity)
             ):
                 raise FamilyGraphError(
-                    "generated provider metadata authority.evidence_digests contains an invalid identity"
+                    "generated provider metadata authority.evidence_digests contains "
+                    "an invalid identity"
                 )
     for field in ("interface_identity", "binding_content_identity"):
         identity = authority[field]
-        if len(identity) != 64 or any(character not in "0123456789abcdef" for character in identity):
-            raise FamilyGraphError(f"generated provider metadata authority.{field} must be a lowercase digest")
+        if len(identity) != 64 or any(
+            character not in "0123456789abcdef" for character in identity
+        ):
+            raise FamilyGraphError(
+                f"generated provider metadata authority.{field} must be a lowercase digest"
+            )
     providers = value.get("providers")
     if not isinstance(providers, list):
         raise FamilyGraphError("generated provider metadata providers must be an array")
@@ -198,7 +217,9 @@ def validate_generated_provider_metadata(
     identities: set[str] = set()
     for index, raw in enumerate(providers):
         if not isinstance(raw, Mapping):
-            raise FamilyGraphError(f"generated provider metadata providers[{index}] must be an object")
+            raise FamilyGraphError(
+                f"generated provider metadata providers[{index}] must be an object"
+            )
         required = ("contract_identity", "contract_revision", "exported_identity", "evidence")
         if any(not isinstance(raw.get(field), str) or not raw[field] for field in required):
             raise FamilyGraphError(f"generated provider metadata providers[{index}] is incomplete")
@@ -208,7 +229,10 @@ def validate_generated_provider_metadata(
         identities.add(contract_identity)
         normalized.append({field: str(raw[field]) for field in required})
     declared = [
-        {field: str(entry[field]) for field in ("contract_identity", "contract_revision", "exported_identity", "evidence")}
+        {
+            field: str(entry[field])
+            for field in ("contract_identity", "contract_revision", "exported_identity", "evidence")
+        }
         for entry in declaration.get("provides", [])
         if isinstance(entry, Mapping)
     ]
@@ -222,25 +246,33 @@ def validate_generated_provider_metadata(
         declared_evidence = {entry["evidence"] for entry in declared}
         if set(evidence_digests) != declared_evidence:
             raise FamilyGraphError(
-                f"generated provider metadata evidence paths are stale for {repository_id}; regenerate provider facts"
+                f"generated provider metadata evidence paths are stale for {repository_id}; "
+                "regenerate provider facts"
             )
         if checkout is not None:
             for evidence, expected in evidence_digests.items():
                 evidence_path = checkout / evidence
                 if not evidence_path.is_file():
                     raise FamilyGraphError(
-                        f"generated provider metadata evidence does not exist for {repository_id}: {evidence}"
+                        "generated provider metadata evidence does not exist for "
+                        f"{repository_id}: {evidence}"
                     )
                 actual = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
                 if actual != expected:
                     raise FamilyGraphError(
-                        f"generated provider metadata evidence is stale for {repository_id}: {evidence}"
+                        f"generated provider metadata evidence is stale for {repository_id}: "
+                        f"{evidence}"
                     )
-    return {**dict(value), "providers": sorted(normalized, key=lambda item: item["contract_identity"])}
+    return {
+        **dict(value),
+        "providers": sorted(normalized, key=lambda item: item["contract_identity"]),
+    }
 
 
 def _canonical(value: Any) -> bytes:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode("utf-8")
 
 
 def edge_fingerprint(edge: Mapping[str, Any]) -> str:
@@ -286,27 +318,21 @@ def _validate_mncs_test_selector(selector: Any, *, context: str) -> dict[str, An
         or "\\" in manifest
         or ".." in Path(manifest).parts
     ):
-        raise FamilyGraphError(
-            f"{context}.selector.manifest must be a bounded relative path"
-        )
+        raise FamilyGraphError(f"{context}.selector.manifest must be a bounded relative path")
     inventory_identity = selector.get("inventory_identity")
     if (
         not isinstance(inventory_identity, str)
         or len(inventory_identity) != 64
         or any(character not in "0123456789abcdef" for character in inventory_identity)
     ):
-        raise FamilyGraphError(
-            f"{context}.selector.inventory_identity must be a lowercase digest"
-        )
+        raise FamilyGraphError(f"{context}.selector.inventory_identity must be a lowercase digest")
     test_identities = selector.get("test_identities")
     if (
         not isinstance(test_identities, list)
         or not test_identities
         or len(test_identities) > MAX_CHECK_TEST_IDENTITIES
         or not all(
-            isinstance(item, str)
-            and bool(item)
-            and len(item) <= MAX_CHECK_TEST_IDENTITY_LENGTH
+            isinstance(item, str) and bool(item) and len(item) <= MAX_CHECK_TEST_IDENTITY_LENGTH
             for item in test_identities
         )
         or len(set(test_identities)) != len(test_identities)
@@ -324,7 +350,10 @@ def _validate_mncs_test_selector(selector: Any, *, context: str) -> dict[str, An
 def validate_verification_manifest(value: Any, *, repository_id: str) -> dict[str, Any]:
     """Validate a repository-owned, command-free verification surface map."""
 
-    if not isinstance(value, Mapping) or value.get("schema_version") != VERIFICATION_MANIFEST_SCHEMA:
+    if (
+        not isinstance(value, Mapping)
+        or value.get("schema_version") != VERIFICATION_MANIFEST_SCHEMA
+    ):
         raise FamilyGraphError(f"verification manifest must be {VERIFICATION_MANIFEST_SCHEMA}")
     if value.get("repository_id") != repository_id:
         raise FamilyGraphError("verification manifest repository_id does not match its declaration")
@@ -358,7 +387,8 @@ def validate_verification_manifest(value: Any, *, repository_id: str) -> dict[st
         for forbidden in ("command", "commands", "shell", "script", "argv", "executable"):
             if forbidden in check or (isinstance(selector, Mapping) and forbidden in selector):
                 raise FamilyGraphError(
-                    f"verification manifest checks[{index}] cannot carry executable field {forbidden!r}"
+                    f"verification manifest checks[{index}] cannot carry executable field "
+                    f"{forbidden!r}"
                 )
         if check["identity"] in identities:
             raise FamilyGraphError(
@@ -499,7 +529,9 @@ def validate_declaration(value: Any) -> dict[str, Any]:
             entry = dict(raw)
             for field in required:
                 if not isinstance(entry.get(field), str) or not entry[field]:
-                    raise FamilyGraphError(f"contract declaration {kind}[{index}].{field} must be non-empty")
+                    raise FamilyGraphError(
+                        f"contract declaration {kind}[{index}].{field} must be non-empty"
+                    )
             verification = entry.get("verification")
             if verification is not None:
                 if kind != "consumes" or not isinstance(verification, Mapping):
@@ -546,16 +578,23 @@ def generate_graph(
     if len(by_id) != len(checked):
         raise FamilyGraphError("contract declarations must have unique repositories")
     repository_rows = [dict(item) for item in repositories]
-    repository_ids = {item.get("id") for item in repository_rows}
-    if repository_ids != set(by_id):
-        raise FamilyGraphError("repository metadata and contract declarations must cover the same repositories")
     for item in repository_rows:
-        if not all(isinstance(item.get(field), str) and item[field] for field in ("id", "repository")):
+        if not all(
+            isinstance(item.get(field), str) and item[field] for field in ("id", "repository")
+        ):
             raise FamilyGraphError("generated repository metadata requires id and repository")
+    repository_ids = {item["id"] for item in repository_rows}
+    if repository_ids != set(by_id):
+        raise FamilyGraphError(
+            "repository metadata and contract declarations must cover the same repositories"
+        )
+    for item in repository_rows:
         declaration = by_id[item["id"]]
         item.setdefault("revision", declaration["revision"])
         item["manifest_identity"] = declaration_identity(declaration)
-        item.setdefault("declaration_path", declaration.get("_path", "family-semantic-contracts-v1.json"))
+        item.setdefault(
+            "declaration_path", declaration.get("_path", "family-semantic-contracts-v1.json")
+        )
 
     providers: dict[str, tuple[str, dict[str, Any]]] = {}
     for declaration in checked:
@@ -576,7 +615,8 @@ def generate_graph(
             if consumed["contract_revision"] != provided["contract_revision"]:
                 raise FamilyGraphError(
                     f"consumer {declaration['repository_id']} requests {identity} revision "
-                    f"{consumed['contract_revision']}, producer declares {provided['contract_revision']}"
+                    f"{consumed['contract_revision']}, producer declares "
+                    f"{provided['contract_revision']}"
                 )
             edge = {
                 "producer_repository": producer_id,
@@ -598,19 +638,21 @@ def generate_graph(
                 )
                 if verification_digest is not None:
                     edge["verification_evidence_sha256"] = verification_digest
-            provider_digest = _evidence_digest(
-                by_id[producer_id], "provides", provided["evidence"]
-            )
-            consumer_digest = _evidence_digest(
-                declaration, "consumes", consumed["evidence"]
-            )
+            provider_digest = _evidence_digest(by_id[producer_id], "provides", provided["evidence"])
+            consumer_digest = _evidence_digest(declaration, "consumes", consumed["evidence"])
             if provider_digest is not None:
                 edge["provider_evidence_sha256"] = provider_digest
             if consumer_digest is not None:
                 edge["consumer_evidence_sha256"] = consumer_digest
             edge["fingerprint"] = edge_fingerprint(edge)
             edges.append(edge)
-    edges.sort(key=lambda item: (item["producer_repository"], item["consumer_repository"], item["contract_identity"]))
+    edges.sort(
+        key=lambda item: (
+            item["producer_repository"],
+            item["consumer_repository"],
+            item["contract_identity"],
+        )
+    )
     source_declarations = [
         {
             "repository_id": item["repository_id"],
@@ -650,7 +692,10 @@ def generate_graph(
         # `coverage.coverage_status`.
         "complete": True,
         "limitations": [
-            "Edges are generated from repository-owned declarations joined by Commons; they do not replace compiler semantic graph truth.",
+            (
+                "Edges are generated from repository-owned declarations joined by Commons; "
+                "they do not replace compiler semantic graph truth."
+            ),
             "Undeclared or profile-wide contracts must escalate to a wider family boundary.",
         ],
         "source": {
@@ -715,10 +760,10 @@ def validate_graph(value: Any) -> dict[str, Any]:
                 f"source.declarations[{index}].evidence_digests must be an object"
             )
         for kind, values in evidence_digests.items():
-            if kind not in ("provides", "consumes", "verification") or not isinstance(values, Mapping):
-                raise FamilyGraphError(
-                    f"source.declarations[{index}].evidence_digests is invalid"
-                )
+            if kind not in ("provides", "consumes", "verification") or not isinstance(
+                values, Mapping
+            ):
+                raise FamilyGraphError(f"source.declarations[{index}].evidence_digests is invalid")
             for evidence, digest in values.items():
                 if (
                     not isinstance(evidence, str)
@@ -740,10 +785,20 @@ def validate_graph(value: Any) -> dict[str, Any]:
         if not isinstance(raw, Mapping):
             raise FamilyGraphError(f"edges[{index}] must be an object")
         edge = dict(raw)
-        for field in ("producer_repository", "consumer_repository", "contract_identity", "contract_revision", "consuming_identity", "provenance"):
+        for field in (
+            "producer_repository",
+            "consumer_repository",
+            "contract_identity",
+            "contract_revision",
+            "consuming_identity",
+            "provenance",
+        ):
             if not isinstance(edge.get(field), str) or not edge[field]:
                 raise FamilyGraphError(f"edges[{index}].{field} must be non-empty")
-        if edge["producer_repository"] not in repository_ids or edge["consumer_repository"] not in repository_ids:
+        if (
+            edge["producer_repository"] not in repository_ids
+            or edge["consumer_repository"] not in repository_ids
+        ):
             raise FamilyGraphError(f"edges[{index}] references an unknown repository")
         for field in (
             "producer_manifest_identity",
@@ -778,7 +833,9 @@ def validate_graph(value: Any) -> dict[str, Any]:
                 f"edges[{index}].verification.selector is only valid for mncs-test"
             )
         for forbidden in ("command", "commands", "shell", "script", "argv", "executable"):
-            if forbidden in verification or (isinstance(selector, Mapping) and forbidden in selector):
+            if forbidden in verification or (
+                isinstance(selector, Mapping) and forbidden in selector
+            ):
                 raise FamilyGraphError(
                     f"edges[{index}].verification cannot carry executable field {forbidden!r}"
                 )
@@ -788,9 +845,7 @@ def validate_graph(value: Any) -> dict[str, Any]:
             or not verification_digest.startswith("sha256:")
             or len(verification_digest) != len("sha256:") + 64
         ):
-            raise FamilyGraphError(
-                f"edges[{index}].verification_evidence_sha256 is invalid"
-            )
+            raise FamilyGraphError(f"edges[{index}].verification_evidence_sha256 is invalid")
         for field in ("provider_evidence_sha256", "consumer_evidence_sha256"):
             if field in edge and (
                 not isinstance(edge[field], str)
@@ -806,7 +861,9 @@ def validate_graph(value: Any) -> dict[str, Any]:
     if not isinstance(complete, bool):
         raise FamilyGraphError("family graph complete must be boolean")
     limitations = value.get("limitations")
-    if not isinstance(limitations, list) or not all(isinstance(item, str) and item for item in limitations):
+    if not isinstance(limitations, list) or not all(
+        isinstance(item, str) and item for item in limitations
+    ):
         raise FamilyGraphError("family graph limitations must be non-empty strings")
     coverage = value.get("coverage")
     if not isinstance(coverage, Mapping):
@@ -817,7 +874,9 @@ def validate_graph(value: Any) -> dict[str, Any]:
         or len(registry_identity) != 64
         or any(character not in "0123456789abcdef" for character in registry_identity)
     ):
-        raise FamilyGraphError("family graph coverage.registry_identity must be a lower-case SHA-256 identity")
+        raise FamilyGraphError(
+            "family graph coverage.registry_identity must be a lower-case SHA-256 identity"
+        )
     count_fields = (
         "registered_family_project_count",
         "classified_project_count",

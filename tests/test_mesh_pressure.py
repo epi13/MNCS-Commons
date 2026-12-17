@@ -1,10 +1,13 @@
-"""Always-on mirror checks for the MNCS-native pressure lifecycle kernel."""
+"""Conformance checks between the Python mirror and MNCS pressure kernel."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+import pytest
+
+from mncs_commons.mesh.executor import find_toolchain
 from mncs_commons.pressure import (
     _native_available_awaiting_consumer,
     _native_requires_revalidation,
@@ -12,6 +15,11 @@ from mncs_commons.pressure import (
     _native_transition_allowed,
     _native_unresolved,
     _native_verification_state,
+)
+
+pytestmark = pytest.mark.skipif(
+    find_toolchain() is None,
+    reason="requires a built mncs-language checkout; exercised in toolchain interop CI",
 )
 
 CORPUS = (

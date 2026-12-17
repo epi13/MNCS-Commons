@@ -3,6 +3,37 @@
   "pressures": [
     {
       "affectedRepositories": [
+        "mncs-environment"
+      ],
+      "capability": "pressure-kernel-bound-obligations",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.assurance",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-F37AD881B406",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Pressure kernel runtime agreement retains compilation obligations",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-actions",
         "mncs-commons",
         "mncs-debug",
@@ -3341,9 +3372,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 12,
-      "UNRECONCILED": 25
+      "UNRECONCILED": 26
     },
-    "unreconciled": 25
+    "unreconciled": 26
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

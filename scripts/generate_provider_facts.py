@@ -13,7 +13,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-
 SCHEMA = "commons.mncs.generated-provider-metadata/v1"
 GENERATOR_VERSION = "mncs-provider-facts/0.1"
 
@@ -76,6 +75,7 @@ def main() -> int:
             args.contract_revision,
             args.exported_identity,
             args.evidence,
+            strict=True,
         )
     ]
     output = {
@@ -93,7 +93,9 @@ def main() -> int:
         "providers": sorted(providers, key=lambda item: item["contract_identity"]),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     return 0
 
 

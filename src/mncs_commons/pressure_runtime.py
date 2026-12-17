@@ -20,7 +20,6 @@ from typing import Any
 
 from .mesh.executor import find_toolchain
 
-
 _CACHE_SCHEMA = "mncs.commons.pressure-kernel-build-cache/1"
 # The policy artifact closes over the full Commons MNCS library.  It is larger
 # than a typical helper artifact, so bound the cache by a value measured against
@@ -64,20 +63,22 @@ def _runtime_file_stamp(path: Path) -> tuple[int, int, int, int, int] | None:
 
 
 def _source_tree_stamp(root: Path) -> tuple[tuple[str, tuple[int, int, int, int, int] | None], ...]:
-    return tuple((path.relative_to(root).as_posix(), _runtime_file_stamp(path))
-                 for path in sorted(root.rglob("*.mncs")) if path.is_file())
+    return tuple(
+        (path.relative_to(root).as_posix(), _runtime_file_stamp(path))
+        for path in sorted(root.rglob("*.mncs"))
+        if path.is_file()
+    )
 
 
-def _runtime_stamp(checkout: Path, source: Path,
-                   source_digest: str) -> tuple[Any, ...]:
+def _runtime_stamp(checkout: Path, source: Path, source_digest: str) -> tuple[Any, ...]:
     """Cheaply notice selected compiler/runtime and library-root replacement.
 
     Full content identities are computed only when a new runtime is opened.
     This stamp is an in-process invalidation hint, never build provenance.
     """
-    selected_stdlib = Path(os.environ.get(
-        "MNCS_STDLIB_ROOT", str(checkout.parent / "mncs-stdlib")
-    )).expanduser()
+    selected_stdlib = Path(
+        os.environ.get("MNCS_STDLIB_ROOT", str(checkout.parent / "mncs-stdlib"))
+    ).expanduser()
     embed_candidates = []
     requested = os.environ.get("MNCS_EMBED_LIBRARY")
     if requested:
@@ -86,11 +87,13 @@ def _runtime_stamp(checkout: Path, source: Path,
         checkout / "target" / "debug" / name
         for name in ("libmncs_embed.so", "libmncs_embed.dylib", "mncs_embed.dll")
     )
-    embed_path = next((path for path in embed_candidates if path.is_file()),
-                      embed_candidates[0] if embed_candidates else Path(""))
-    library_root = (selected_stdlib / "library"
-                    if (selected_stdlib / "library").is_dir()
-                    else selected_stdlib)
+    embed_path = next(
+        (path for path in embed_candidates if path.is_file()),
+        embed_candidates[0] if embed_candidates else Path(""),
+    )
+    library_root = (
+        selected_stdlib / "library" if (selected_stdlib / "library").is_dir() else selected_stdlib
+    )
     mesh_mncs = source.parents[2]
     manifest_paths = (
         selected_stdlib / "stdlib-manifest.json",
@@ -121,11 +124,13 @@ def _read_cached_artifact(cache_directory: Path, input_identity: str) -> bytes |
         artifact = artifact_path.read_bytes()
     except (OSError, UnicodeError, json.JSONDecodeError):
         return None
-    if (not isinstance(receipt, dict)
-            or receipt.get("schema_version") != _CACHE_SCHEMA
-            or receipt.get("input_identity") != input_identity
-            or len(artifact) > _MAX_CACHED_ARTIFACT_BYTES
-            or receipt.get("artifact_sha256") != hashlib.sha256(artifact).hexdigest()):
+    if (
+        not isinstance(receipt, dict)
+        or receipt.get("schema_version") != _CACHE_SCHEMA
+        or receipt.get("input_identity") != input_identity
+        or len(artifact) > _MAX_CACHED_ARTIFACT_BYTES
+        or receipt.get("artifact_sha256") != hashlib.sha256(artifact).hexdigest()
+    ):
         return None
     try:
         json.loads(artifact)
@@ -136,8 +141,9 @@ def _read_cached_artifact(cache_directory: Path, input_identity: str) -> bytes |
 
 def _atomic_cache_write(path: Path, content: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    with tempfile.NamedTemporaryFile("wb", dir=path.parent, prefix=".pending-",
-                                     delete=False) as output:
+    with tempfile.NamedTemporaryFile(
+        "wb", dir=path.parent, prefix=".pending-", delete=False
+    ) as output:
         temporary = Path(output.name)
         output.write(content)
     try:
@@ -180,7 +186,8 @@ class _EmbedRuntime:
             if candidate.is_file():
                 library = ctypes.CDLL(str(candidate.resolve()))
                 library.mncs_session_open.argtypes = [
-                    ctypes.POINTER(ctypes.c_ubyte), ctypes.c_size_t
+                    ctypes.POINTER(ctypes.c_ubyte),
+                    ctypes.c_size_t,
                 ]
                 library.mncs_session_open.restype = ctypes.c_void_p
                 library.mncs_session_close.argtypes = [ctypes.c_void_p]
@@ -215,33 +222,48 @@ class _EmbedRuntime:
             raise PressureKernelError(f"MNCS compiler is missing: {binary}")
         environment = dict(os.environ)
         mesh_mncs = Path(__file__).resolve().parent / "mesh" / "mncs"
-        selected_stdlib = Path(os.environ.get('MNCS_STDLIB_ROOT',
-            str(self.checkout.parent / 'mncs-stdlib')))
-        stdlib = selected_stdlib / 'library' if (selected_stdlib / 'library').is_dir() else selected_stdlib
+        selected_stdlib = Path(
+            os.environ.get("MNCS_STDLIB_ROOT", str(self.checkout.parent / "mncs-stdlib"))
+        )
+        stdlib = (
+            selected_stdlib / "library"
+            if (selected_stdlib / "library").is_dir()
+            else selected_stdlib
+        )
         environment["MNCS_LIBRARY_PATH"] = os.pathsep.join((str(stdlib), str(mesh_mncs)))
         embed_path = Path(str(self.library._name)).resolve()
         build_inputs = {
-            "source": {"path": str(self.source.resolve()),
-                       "sha256": self._source_digest},
-            "compiler": {"path": str(binary.resolve()),
-                         "sha256": _digest_file(binary)},
-            "embed_library": {"path": str(embed_path),
-                              "sha256": _digest_file(embed_path)},
-            "selected_stdlib": {"path": str(selected_stdlib.resolve()),
-                                "source_identity": _source_tree_identity(stdlib)},
-            "commons_mncs_library": {"path": str(mesh_mncs.resolve()),
-                                     "source_identity": _source_tree_identity(mesh_mncs)},
+            "source": {"path": str(self.source.resolve()), "sha256": self._source_digest},
+            "compiler": {"path": str(binary.resolve()), "sha256": _digest_file(binary)},
+            "embed_library": {"path": str(embed_path), "sha256": _digest_file(embed_path)},
+            "selected_stdlib": {
+                "path": str(selected_stdlib.resolve()),
+                "source_identity": _source_tree_identity(stdlib),
+            },
+            "commons_mncs_library": {
+                "path": str(mesh_mncs.resolve()),
+                "source_identity": _source_tree_identity(mesh_mncs),
+            },
             "compiler_environment": {
                 "MNCS_LIBRARY_PATH": environment["MNCS_LIBRARY_PATH"],
                 "MNCS_PROFILE": environment.get("MNCS_PROFILE"),
                 "MNCS_SOURCE_PROFILE": environment.get("MNCS_SOURCE_PROFILE"),
             },
-            "argv": ["compile", str(self.source.resolve()), "--emit", "backend",
-                     "--target", "research-bytecode"],
+            "argv": [
+                "compile",
+                str(self.source.resolve()),
+                "--emit",
+                "backend",
+                "--target",
+                "research-bytecode",
+            ],
         }
-        input_identity = "sha256:" + hashlib.sha256(json.dumps(
-            build_inputs, sort_keys=True, separators=(",", ":")
-        ).encode("utf-8")).hexdigest()
+        input_identity = (
+            "sha256:"
+            + hashlib.sha256(
+                json.dumps(build_inputs, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+        )
         cache_directory = _cache_root() / input_identity.removeprefix("sha256:")
         artifact_bytes = _read_cached_artifact(cache_directory, input_identity)
         cache_hit = artifact_bytes is not None
@@ -281,7 +303,9 @@ class _EmbedRuntime:
             try:
                 json.loads(artifact_bytes)
             except (UnicodeDecodeError, json.JSONDecodeError) as error:
-                raise PressureKernelError("Commons pressure compiler returned invalid JSON") from error
+                raise PressureKernelError(
+                    "Commons pressure compiler returned invalid JSON"
+                ) from error
             receipt = {
                 "schema_version": _CACHE_SCHEMA,
                 "input_identity": input_identity,
@@ -290,9 +314,12 @@ class _EmbedRuntime:
                 "artifact_bytes": len(artifact_bytes),
             }
             _atomic_cache_write(cache_directory / "backend.json", artifact_bytes)
-            _atomic_cache_write(cache_directory / "receipt.json", json.dumps(
-                receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-            ).encode("utf-8"))
+            _atomic_cache_write(
+                cache_directory / "receipt.json",
+                json.dumps(
+                    receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                ).encode("utf-8"),
+            )
         else:
             receipt = json.loads((cache_directory / "receipt.json").read_text(encoding="utf-8"))
         self.build_receipt = {**receipt, "cache_hit": cache_hit}
@@ -412,8 +439,7 @@ class _EmbedRuntime:
         self, affected: int, passed: int, failed: int, unknown: int, removed: int
     ) -> bool:
         arguments = [
-            {"integer": {"value": value}}
-            for value in (affected, passed, failed, unknown, removed)
+            {"integer": {"value": value}} for value in (affected, passed, failed, unknown, removed)
         ]
         output = self.call_typed("resolution_ready", arguments)
         value = output["returned"][0]
@@ -425,8 +451,7 @@ class _EmbedRuntime:
         self, affected: int, passed: int, failed: int, unknown: int, removed: int
     ) -> int:
         arguments = [
-            {"integer": {"value": value}}
-            for value in (affected, passed, failed, unknown, removed)
+            {"integer": {"value": value}} for value in (affected, passed, failed, unknown, removed)
         ]
         output = self.call_typed("verification_state", arguments)
         value = output["returned"][0]
@@ -448,9 +473,7 @@ class _EmbedRuntime:
         return bool(value["boolean"].get("value"))
 
     def unresolved(self, status: int) -> bool:
-        output = self.call_typed(
-            "unresolved", [{"integer": {"value": status}}]
-        )
+        output = self.call_typed("unresolved", [{"integer": {"value": status}}])
         value = output["returned"][0]
         if not isinstance(value, dict) or not isinstance(value.get("boolean"), dict):
             raise PressureKernelError("native unresolved classifier returned a non-boolean value")

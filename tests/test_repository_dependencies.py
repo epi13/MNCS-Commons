@@ -6,22 +6,35 @@ import json
 import pytest
 
 from mncs_commons.family_graph import (
-    FamilyGraphError, audit_stdlib_dependencies, repository_contracts,
+    FamilyGraphError,
+    audit_stdlib_dependencies,
+    repository_contracts,
 )
 
 
 def manifest(root, repository, provides=(), consumes=()):
     (root / ".mncs").mkdir(parents=True)
-    (root / ".mncs/project.json").write_text(json.dumps({
-        "repository": repository, "contracts": {
-            "provides": list(provides), "consumes": list(consumes)}}))
+    (root / ".mncs/project.json").write_text(
+        json.dumps(
+            {
+                "repository": repository,
+                "contracts": {"provides": list(provides), "consumes": list(consumes)},
+            }
+        )
+    )
 
 
 def test_exports_bind_manifest_identity_instead_of_directory_name(tmp_path):
-    manifest(tmp_path, "mncs-commons", [{"contract": "family-change"}],
-             [{"contract": "mncs-store.projection-state"}])
+    manifest(
+        tmp_path,
+        "mncs-commons",
+        [{"contract": "family-change"}],
+        [{"contract": "mncs-store.projection-state"}],
+    )
     assert repository_contracts(tmp_path) == (
-        {"mncs-commons.family-change"}, {"mncs-store.projection-state"})
+        {"mncs-commons.family-change"},
+        {"mncs-store.projection-state"},
+    )
 
 
 def test_source_observation_requires_verified_provider_and_declared_edge(tmp_path):
@@ -30,9 +43,20 @@ def test_source_observation_requires_verified_provider_and_declared_edge(tmp_pat
     module = stdlib / "library/hash.mncs"
     module.parent.mkdir()
     module.write_text("module mncs.std.hash.v1;")
-    (stdlib / "stdlib-manifest.json").write_text(json.dumps({"library_path": "library",
-        "modules": [{"name": "mncs.std.hash.v1", "path": "hash.mncs",
-                     "content_sha256": hashlib.sha256(module.read_bytes()).hexdigest()}]}))
+    (stdlib / "stdlib-manifest.json").write_text(
+        json.dumps(
+            {
+                "library_path": "library",
+                "modules": [
+                    {
+                        "name": "mncs.std.hash.v1",
+                        "path": "hash.mncs",
+                        "content_sha256": hashlib.sha256(module.read_bytes()).hexdigest(),
+                    }
+                ],
+            }
+        )
+    )
     consumer = tmp_path / "consumer"
     manifest(consumer, "consumer", [{"contract": "run", "fingerprint_sources": ["native/"]}])
     (consumer / "native/tests").mkdir(parents=True)

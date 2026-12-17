@@ -27,18 +27,22 @@ jobs:
         with:
           path: MNCS-Commons
 
-      - name: Check out mncs-language at the pinned revision
+      - name: Check out current mncs-language main
         uses: actions/checkout@v4
         with:
           repository: epi13/mncs-language
-          # Pinned review-line revision carrying the kernel surface this
-          # lane proves (qualified record construction, text_map stdlib).
-          # Advance deliberately with the corpora, never to a moving ref.
-          # b360ce6 carries the issue-108 corpus-scoped execution sessions
-          # (per-case decode/validate moved to once per corpus); budgets
-          # below are calibrated for that toolchain.
-          ref: b360ce64a7901f3727b74652bc5e982ba0a7803b
+          # This revision includes the versioned source headers used by the
+          # current Commons kernels. The previous September pin rejected them
+          # before parsing any corpus. Keep the exact tested main revision here.
+          ref: 18b22923613bb54875c5445cf16eaee31ede276b
           path: mncs-language
+
+      - name: Check out the current Doctor provider
+        uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-doctor
+          ref: fcea257bacadca586f7ee62eaf2675a3a3f66188
+          path: mncs-doctor
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -54,6 +58,9 @@ jobs:
         working-directory: mncs-language
         run: cargo build --locked -p mncs-cli
 
+      - name: Build Doctor remediation provider
+        run: cargo build --locked --manifest-path mncs-doctor/Cargo.toml
+
       - name: Install Commons with dev extras
         working-directory: MNCS-Commons
         run: python -m pip install -e ".[dev]"
@@ -61,3 +68,26 @@ jobs:
       - name: Prove mesh kernels on both backends
         working-directory: MNCS-Commons
         run: python -m pytest tests/test_mesh_interop.py -q
+
+      - name: Verify native pressure and contract surfaces
+        working-directory: MNCS-Commons
+        env:
+          MNCS_LANGUAGE_CHECKOUT: ${{ github.workspace }}/mncs-language
+          MNCS_BINARY: ${{ github.workspace }}/mncs-language/target/debug/mncs
+          DOCTOR_BINARY: ${{ github.workspace }}/mncs-doctor/target/debug/mncs-doctor
+        run: >-
+          python -m pytest -q
+          tests/test_family_projection.py
+          tests/test_mesh_pressure.py
+          tests/test_pressure_registry.py
+          tests/test_native_obligation_contract.py
+          tests/test_native_remediation_contract.py
+          tests/test_phase6_contract_identity.py
+          tests/test_remediation_conformance.py
+
+      - name: Validate generated pressure projections
+        working-directory: MNCS-Commons
+        env:
+          MNCS_LANGUAGE_CHECKOUT: ${{ github.workspace }}/mncs-language
+          MNCS_BINARY: ${{ github.workspace }}/mncs-language/target/debug/mncs
+        run: python scripts/validate_pressures.py

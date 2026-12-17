@@ -6,13 +6,20 @@ import os
 import subprocess
 from pathlib import Path
 
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGE_ROOT = Path(os.environ.get("MNCS_LANGUAGE_CHECKOUT", ROOT.parent / "mncs-language"))
 
 
+def _mncs_binary() -> Path:
+    return Path(os.environ.get("MNCS_BINARY", LANGUAGE_ROOT / "target/debug/mncs"))
+
+
 def test_phase6_corpus_revalidates_native_external_identity_relation() -> None:
-    mncs = Path(os.environ.get("MNCS_BINARY", LANGUAGE_ROOT / "target/debug/mncs"))
+    mncs = _mncs_binary()
+    if not mncs.is_file():
+        pytest.skip("requires a built mncs-language checkout; exercised in toolchain interop CI")
     environment = dict(os.environ)
     environment["MNCS_LIBRARY_PATH"] = ":".join(
         [str(LANGUAGE_ROOT / "library"), str(ROOT / "src/mncs_commons/mesh")]
@@ -39,7 +46,9 @@ def test_phase6_corpus_revalidates_native_external_identity_relation() -> None:
 def test_native_identity_rotates_when_contract_semantics_change() -> None:
     from tools.contract_identity_corpus import build_corpus, call_native
 
-    mncs = Path(os.environ.get("MNCS_BINARY", LANGUAGE_ROOT / "target/debug/mncs"))
+    mncs = _mncs_binary()
+    if not mncs.is_file():
+        pytest.skip("requires a built mncs-language checkout; exercised in toolchain interop CI")
     host_fields, _, _ = build_corpus()
     base_args = {"record": {"type": "ContractIdentityCorpus", "fields": host_fields}}
     base = call_native(mncs, base_args)

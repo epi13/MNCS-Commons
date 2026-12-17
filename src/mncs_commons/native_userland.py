@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
-
 LIFECYCLE_STATES = frozenset(
     {
         "host_bootstrap",
@@ -44,9 +43,7 @@ def load_native_userland_status(path: Path, repository_id: str) -> dict[str, Any
         raise NativeUserlandStatusError(f"{repository_id} status schema is unsupported")
     declared = value.get("repository_id") or value.get("repository")
     if declared != repository_id:
-        raise NativeUserlandStatusError(
-            f"{repository_id} status declares repository {declared!r}"
-        )
+        raise NativeUserlandStatusError(f"{repository_id} status declares repository {declared!r}")
     lifecycle = value.get("status")
     if lifecycle not in LIFECYCLE_STATES:
         raise NativeUserlandStatusError(
@@ -72,16 +69,10 @@ def aggregate_native_userland_status(
                 "canonical_entrypoint": value["canonical_entrypoint"],
                 "native_sources": value.get("native_sources", {}),
                 "native_application_descriptor": value.get("native_application_descriptor"),
-                "native_application_descriptors": value.get(
-                    "native_application_descriptors", {}
-                ),
-                "native_provider_descriptors": value.get(
-                    "native_provider_descriptors", {}
-                ),
+                "native_application_descriptors": value.get("native_application_descriptors", {}),
+                "native_provider_descriptors": value.get("native_provider_descriptors", {}),
                 "host_paths": value.get("host_paths", []),
-                "blocker": value.get(
-                    "blocker", value.get("next_migration_slice")
-                ),
+                "blocker": value.get("blocker", value.get("next_migration_slice")),
                 "next_migration_slice": value.get("next_migration_slice"),
             }
         )
@@ -91,9 +82,7 @@ def aggregate_native_userland_status(
         "applications": applications,
         "by_lifecycle": {
             lifecycle: [
-                item["repository_id"]
-                for item in applications
-                if item["status"] == lifecycle
+                item["repository_id"] for item in applications if item["status"] == lifecycle
             ]
             for lifecycle in sorted(LIFECYCLE_STATES)
         },

@@ -4,8 +4,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from mncs_commons.architecture import load_architecture_model, validate_architecture_model
 

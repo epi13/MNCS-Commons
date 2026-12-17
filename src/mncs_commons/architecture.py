@@ -16,7 +16,6 @@ from typing import Any, Mapping
 
 from .family_registry import CANONICAL_FAMILY
 
-
 MODEL_SCHEMA_VERSION = "commons.mncs.architecture-model/1"
 ARCHITECTURE_SCHEMA_IDENTITY = MODEL_SCHEMA_VERSION
 DELTA_HISTORY_SCHEMA_VERSION = "commons.mncs.architecture-delta-history/1"
@@ -103,7 +102,9 @@ def _same_declared_path(left: object, right: object) -> bool:
     return left.strip("/") == right.strip("/")
 
 
-def _projection_metrics(capabilities: list[Mapping[str, Any]], generators: list[Any]) -> dict[str, int]:
+def _projection_metrics(
+    capabilities: list[Mapping[str, Any]], generators: list[Any]
+) -> dict[str, int]:
     return {
         "capabilities": len(capabilities),
         "alternates": sum(
@@ -172,7 +173,13 @@ def architecture_query(
         result: dict[str, Any] = {"projection": identity, "capability": None}
         if matches:
             capability = matches[0]
-            identity["layers"] = ["identity", "architecture", "contract", "implementation", "evidence"]
+            identity["layers"] = [
+                "identity",
+                "architecture",
+                "contract",
+                "implementation",
+                "evidence",
+            ]
             result["capability"] = _compact_capability(capability)
         else:
             identity["complete"] = False
@@ -247,7 +254,8 @@ def architecture_query(
                     (
                         item
                         for item in reversed(deltas)
-                        if isinstance(item, Mapping) and item.get("current_content_identity") == cursor
+                        if isinstance(item, Mapping)
+                        and item.get("current_content_identity") == cursor
                     ),
                     None,
                 )
@@ -264,12 +272,10 @@ def architecture_query(
                 counts = {
                     "deltas": len(chain),
                     "capabilities": sum(
-                        len(item.get("changed_capabilities", []))
-                        for item in chain
+                        len(item.get("changed_capabilities", [])) for item in chain
                     ),
                     "alternates": sum(
-                        len(item.get("shadow_state_transitions", []))
-                        for item in chain
+                        len(item.get("shadow_state_transitions", [])) for item in chain
                     ),
                     "generators": 0,
                 }
@@ -290,7 +296,10 @@ def architecture_query(
             layers=["identity", "architecture", "contract", "delta", "implementation", "evidence"],
             counts=_projection_metrics(capabilities, generators),
             complete=True,
-            limitations=["the requested architecture identity is outside the retained delta chain; current projection is returned"],
+            limitations=[
+                "the requested architecture identity is outside the retained delta chain; "
+                "current projection is returned"
+            ],
         )
         return {
             "projection": full,
@@ -321,7 +330,8 @@ def validate_architecture_model(
         errors.append("content_identity is required")
     elif content_identity != expected_identity:
         errors.append(
-            f"content_identity does not match deterministic model content: {content_identity} != {expected_identity}"
+            "content_identity does not match deterministic model content: "
+            f"{content_identity} != {expected_identity}"
         )
     policy = value.get("policy")
     if not isinstance(policy, Mapping):
@@ -366,19 +376,23 @@ def validate_architecture_model(
             history_payload = {
                 key: item for key, item in attached_history.items() if key != "history_identity"
             }
-            expected_history_identity = _CONTENT_PREFIX + hashlib.sha256(
-                _canonical_bytes(history_payload)
-            ).hexdigest()
+            expected_history_identity = (
+                _CONTENT_PREFIX + hashlib.sha256(_canonical_bytes(history_payload)).hexdigest()
+            )
             if history_identity != expected_history_identity:
                 errors.append("architecture delta history identity is not content-addressed")
             if isinstance(history_deltas, list):
                 for delta_index, delta in enumerate(history_deltas):
                     if not isinstance(delta, Mapping):
-                        errors.append(f"architecture delta history deltas[{delta_index}] must be an object")
+                        errors.append(
+                            f"architecture delta history deltas[{delta_index}] must be an object"
+                        )
                         continue
                     for field in ("previous_content_identity", "current_content_identity"):
                         if not isinstance(delta.get(field), str) or not delta.get(field):
-                            errors.append(f"architecture delta history deltas[{delta_index}] requires {field}")
+                            errors.append(
+                                f"architecture delta history deltas[{delta_index}] requires {field}"
+                            )
                     for field in (
                         "changed_capabilities",
                         "added_contracts",
@@ -388,7 +402,8 @@ def validate_architecture_model(
                     ):
                         if not isinstance(delta.get(field), list):
                             errors.append(
-                                f"architecture delta history deltas[{delta_index}].{field} must be an array"
+                                f"architecture delta history deltas[{delta_index}].{field} "
+                                "must be an array"
                             )
     seen: dict[str, str] = {}
     owners: dict[str, set[str]] = {}
@@ -425,7 +440,8 @@ def validate_architecture_model(
         canonical_key = (repository, canonical_path)
         if canonical_key in canonical_claims and canonical_path:
             errors.append(
-                f"two capabilities claim the same canonical implementation: {canonical_claims[canonical_key]} and {identity}"
+                "two capabilities claim the same canonical implementation: "
+                f"{canonical_claims[canonical_key]} and {identity}"
             )
         else:
             canonical_claims[canonical_key] = identity
@@ -435,7 +451,9 @@ def validate_architecture_model(
         mode = versioning.get("implementation")
         compatibility = versioning.get("compatibility")
         if mode not in {"in_place", "contract_identity"}:
-            errors.append(f"{prefix}.versioning.implementation must be in_place or contract_identity")
+            errors.append(
+                f"{prefix}.versioning.implementation must be in_place or contract_identity"
+            )
         if not isinstance(compatibility, Mapping):
             errors.append(f"{prefix}.versioning.compatibility is required")
             compatibility = {}
@@ -447,12 +465,20 @@ def validate_architecture_model(
             and kind != "wire-contract"
             and mode == "in_place"
         ):
-            errors.append(f"chronological canonical implementation path: {identity} -> {canonical_path}")
-        if workspace is not None and isinstance(repository, str) and isinstance(canonical_path, str):
+            errors.append(
+                f"chronological canonical implementation path: {identity} -> {canonical_path}"
+            )
+        if (
+            workspace is not None
+            and isinstance(repository, str)
+            and isinstance(canonical_path, str)
+        ):
             root = _repository_root(workspace, repository)
             if root is None:
                 if repository not in checked_roots:
-                    warnings.append(f"repository root unavailable; canonical path not checked: {repository}")
+                    warnings.append(
+                        f"repository root unavailable; canonical path not checked: {repository}"
+                    )
                     checked_roots.add(repository)
             elif not (root / canonical_path).exists():
                 errors.append(f"canonical path does not exist: {repository}:{canonical_path}")
@@ -467,7 +493,9 @@ def validate_architecture_model(
             and alternate.get("role") not in {"adapter", "differential_oracle", "shadow"}
         ]
         if active_implementations and mode == "in_place" and not compatibility_required:
-            errors.append(f"multiple active implementations without compatibility requirement: {identity}")
+            errors.append(
+                f"multiple active implementations without compatibility requirement: {identity}"
+            )
         alternate_paths: set[str] = set()
         for alternate in alternates:
             if not isinstance(alternate, Mapping):
@@ -483,12 +511,17 @@ def validate_architecture_model(
                     and not compatibility_required
                     and role not in {"adapter", "differential_oracle", "shadow"}
                 ):
-                    errors.append(f"chronological alternate without compatibility: {identity} -> {path}")
+                    errors.append(
+                        f"chronological alternate without compatibility: {identity} -> {path}"
+                    )
                 if workspace is not None and isinstance(repository, str):
                     root = _repository_root(workspace, repository)
                     if root is None:
                         if repository not in checked_roots:
-                            warnings.append(f"repository root unavailable; alternate paths not checked: {repository}")
+                            warnings.append(
+                                "repository root unavailable; alternate paths not checked: "
+                                f"{repository}"
+                            )
                             checked_roots.add(repository)
                     elif not (root / path).exists():
                         errors.append(f"active alternate path does not exist: {repository}:{path}")
@@ -514,30 +547,44 @@ def validate_architecture_model(
                     if not isinstance(shadow.get(field), str) or not shadow.get(field)
                 ]
                 if missing:
-                    errors.append(f"{prefix}.shadow is missing convergence fields: {', '.join(missing)}")
+                    errors.append(
+                        f"{prefix}.shadow is missing convergence fields: {', '.join(missing)}"
+                    )
                 shadow_path = shadow.get("path")
                 direction = shadow.get("retirement_direction")
                 parity_state = shadow.get("parity_state")
                 retirement_state = shadow.get("retirement_state")
                 survivor = shadow.get("survivor")
                 if isinstance(shadow_path, str) and shadow_path not in alternate_paths:
-                    errors.append(f"{prefix}.shadow.path is not listed as an active alternate: {shadow_path}")
+                    errors.append(
+                        f"{prefix}.shadow.path is not listed as an active alternate: {shadow_path}"
+                    )
                 if direction not in _RETIREMENT_DIRECTIONS:
                     errors.append(f"{prefix}.shadow.retirement_direction is invalid: {direction!r}")
                 if parity_state not in {"pending", "achieved"}:
                     errors.append(f"{prefix}.shadow.parity_state is invalid: {parity_state!r}")
                 if retirement_state not in _RETIREMENT_STATES:
-                    errors.append(f"{prefix}.shadow.retirement_state is invalid: {retirement_state!r}")
-                if direction == "canonical_survivor" and not _same_declared_path(survivor, canonical_path):
                     errors.append(
-                        f"{prefix}.shadow survivor contradicts canonical_survivor direction: {survivor!r} != {canonical_path!r}"
+                        f"{prefix}.shadow.retirement_state is invalid: {retirement_state!r}"
                     )
-                if direction == "shadow_survivor" and not _same_declared_path(survivor, shadow_path):
+                if direction == "canonical_survivor" and not _same_declared_path(
+                    survivor, canonical_path
+                ):
                     errors.append(
-                        f"{prefix}.shadow survivor contradicts shadow_survivor direction: {survivor!r} != {shadow_path!r}"
+                        f"{prefix}.shadow survivor contradicts canonical_survivor direction: "
+                        f"{survivor!r} != {canonical_path!r}"
+                    )
+                if direction == "shadow_survivor" and not _same_declared_path(
+                    survivor, shadow_path
+                ):
+                    errors.append(
+                        f"{prefix}.shadow survivor contradicts shadow_survivor direction: "
+                        f"{survivor!r} != {shadow_path!r}"
                     )
                 if parity_state == "achieved" and retirement_state != "retired":
-                    errors.append(f"{prefix}.shadow parity is achieved but retirement_state is not retired")
+                    errors.append(
+                        f"{prefix}.shadow parity is achieved but retirement_state is not retired"
+                    )
                 if parity_state == "pending" and retirement_state == "retired":
                     errors.append(f"{prefix}.shadow is retired before its parity event is achieved")
         evidence = capability.get("evidence")
@@ -547,7 +594,9 @@ def validate_architecture_model(
             else:
                 semantic_evidence = False
                 for evidence_item in evidence:
-                    if not isinstance(evidence_item, Mapping) or not isinstance(evidence_item.get("path"), str):
+                    if not isinstance(evidence_item, Mapping) or not isinstance(
+                        evidence_item.get("path"), str
+                    ):
                         errors.append(f"{prefix}.evidence entries require path and role")
                         continue
                     role = evidence_item.get("role")
@@ -555,20 +604,25 @@ def validate_architecture_model(
                         semantic_evidence = True
                         if not _same_declared_path(evidence_item["path"], canonical_path):
                             errors.append(
-                                f"canonical evidence does not identify the canonical implementation: {identity} -> {evidence_item['path']}"
+                                "canonical evidence does not identify the "
+                                "canonical implementation: "
+                                f"{identity} -> {evidence_item['path']}"
                             )
                     if workspace is not None and isinstance(repository, str):
                         root = _repository_root(workspace, repository)
                         if root is not None and not (root / evidence_item["path"]).exists():
                             errors.append(
-                                f"canonical evidence path does not exist: {repository}:{evidence_item['path']}"
+                                f"canonical evidence path does not exist: "
+                                f"{repository}:{evidence_item['path']}"
                             )
                 if not semantic_evidence:
                     errors.append(f"{prefix}.canonical evidence points only to adapters/oracles")
 
     for identity, identity_owners in owners.items():
         if len(identity_owners) > 1:
-            errors.append(f"capability ownership collision: {identity} -> {sorted(identity_owners)}")
+            errors.append(
+                f"capability ownership collision: {identity} -> {sorted(identity_owners)}"
+            )
     return {
         "schema_version": MODEL_SCHEMA_VERSION,
         "schema_identity": schema_identity,

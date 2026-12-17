@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "src/mncs_commons/data/family-registry-v0alpha1.json"
 CENSUS = ROOT / "docs/persistence-census-2026-09.json"
@@ -44,4 +43,6 @@ def test_census_covers_every_current_registry_project():
 
 
 def test_census_keeps_deferred_memory_out_of_scope():
-    assert "mncs-memory" in json.loads(CENSUS.read_text(encoding="utf-8"))["explicit_non_candidates"]
+    assert (
+        "mncs-memory" in json.loads(CENSUS.read_text(encoding="utf-8"))["explicit_non_candidates"]
+    )

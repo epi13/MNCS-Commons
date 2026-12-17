@@ -2062,6 +2062,7 @@ class PressureRegistry:
 
         kernel = pressure_kernel()
         rows = [_projection_row(item) for item in projections]
+        request: dict[str, Any]
         if view_selector is not None:
             request = {"rows": rows, "selector": view_selector}
             projected = kernel.project("PressureViewRequest", request)
