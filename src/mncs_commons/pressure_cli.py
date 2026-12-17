@@ -10,6 +10,5 @@ if __package__ in (None, ""):
 
 from mncs_commons.cli import main
 
-
 if __name__ == "__main__":
     raise SystemExit(main())

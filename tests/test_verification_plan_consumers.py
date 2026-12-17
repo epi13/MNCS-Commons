@@ -9,7 +9,6 @@ from types import ModuleType
 
 import pytest
 
-
 PROJECTS = Path(__file__).resolve().parents[2]
 CORPUS = Path(__file__).resolve().parent / "fixtures" / "verification-plan-corpus.json"
 
@@ -34,7 +33,10 @@ def _consumers() -> list[tuple[str, ModuleType]]:
     missing = [str(path) for path in paths.values() if not path.is_file()]
     if missing:
         pytest.skip("cross-consumer adapters unavailable: " + ", ".join(missing))
-    return [(name, _load(f"contract_consumer_{name.replace('-', '_')}", path)) for name, path in paths.items()]
+    return [
+        (name, _load(f"contract_consumer_{name.replace('-', '_')}", path))
+        for name, path in paths.items()
+    ]
 
 
 def _materialize(value: dict) -> dict:
@@ -80,7 +82,9 @@ def _mutate(plan: dict, kind: str, tmp_path: Path) -> tuple[dict, dict[str, obje
     return value, kwargs
 
 
-def test_identical_verification_plan_corpus_has_one_disposition_across_consumers(tmp_path: Path) -> None:
+def test_identical_verification_plan_corpus_has_one_disposition_across_consumers(
+    tmp_path: Path,
+) -> None:
     corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
     base = _materialize(corpus["valid_plan"])
     consumers = _consumers()

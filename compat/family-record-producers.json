@@ -42,7 +42,7 @@
       "producer": "mncs-forge",
       "recordKind": "ConceptEvaluation",
       "schemaVersion": "mncs-forge.concept-evaluation.v0.1",
-      "sourceRepository": "mncs-forge-mcp",
+      "sourceRepository": "mncs-forge",
       "sourcePath": "src/mncs_forge/concept_experiments.py",
       "sourceFingerprint": "sha256:bc6eb173d69a6dda0354496ba3503b707fa17fa2104ff4322e0924e0af5199d7",
       "authority": "bounded evaluator verdict for named obligation/evidence/verifier scope"

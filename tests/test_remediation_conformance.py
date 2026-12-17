@@ -60,7 +60,10 @@ class RemediationConformance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.provider = _provider()
-        assert Path(cls.provider).is_file(), f"provider binary missing: {cls.provider}"
+        if not Path(cls.provider).is_file():
+            raise unittest.SkipTest(
+                "requires a built mncs-doctor provider; exercised in provider-enabled CI"
+            )
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="mncs-remediation-conformance-")

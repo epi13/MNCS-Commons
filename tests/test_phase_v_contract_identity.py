@@ -6,15 +6,12 @@ from pathlib import Path
 
 from mncs_commons.verification_plan import plan_identity, validate_plan
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def _plan() -> dict:
     value = json.loads(
-        (ROOT / "tests/fixtures/verification-plan-corpus.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "tests/fixtures/verification-plan-corpus.json").read_text(encoding="utf-8")
     )
     value = value["valid_plan"]
     assert isinstance(value, dict)

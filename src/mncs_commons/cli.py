@@ -12,8 +12,8 @@ from typing import Any, Mapping, Sequence
 from .application import CommonsApplication, CompatibilityApplication
 from .architecture import architecture_query, load_architecture_model, validate_architecture_model
 from .exchange import ExchangePolicy, ParticipantDescriptor
-from .io import load_document
 from .family_projection import projection_json
+from .io import load_document
 from .lane_policy import LANES
 from .models import RecordKind
 from .pressure import TARGETS, PressureError, PressureRegistry, extract_pressure_markers

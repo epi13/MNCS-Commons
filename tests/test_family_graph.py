@@ -16,7 +16,6 @@ from mncs_commons.family_graph import (
     validate_verification_manifest,
 )
 
-
 DEFAULT_GRAPH = Path(__file__).resolve().parents[1] / "family" / "semantic-edges-v1.json"
 
 
@@ -66,7 +65,14 @@ def test_checked_in_graph_reconciles_against_repository_declarations() -> None:
     workspace = Path(os.environ.get("MNCS_FAMILY_WORKSPACE", root.parent))
     if not all(
         (workspace / name / "family-semantic-contracts-v1.json").is_file()
-        for name in ("RAVEL", "mncs-test", "mncs-actions", "mncs-forge", "mncs-debug", "mncs-language")
+        for name in (
+            "RAVEL",
+            "mncs-test",
+            "mncs-actions",
+            "mncs-forge",
+            "mncs-debug",
+            "mncs-language",
+        )
     ):
         pytest.skip("family sibling checkouts are not available; family CI runs this check")
     result = subprocess.run(
@@ -89,12 +95,14 @@ def test_evidence_mutation_invalidates_reconciled_graph(tmp_path: Path) -> None:
             "schema_version": "commons.mncs.semantic-contract-declarations/v1",
             "repository_id": "mncs-language",
             "revision": "1",
-            "provides": [{
-                "contract_identity": "mncs.semantic-impact/1",
-                "contract_revision": "1",
-                "exported_identity": "mncs-language:semantic-impact",
-                "evidence": "contract/provider.txt",
-            }],
+            "provides": [
+                {
+                    "contract_identity": "mncs.semantic-impact/1",
+                    "contract_revision": "1",
+                    "exported_identity": "mncs-language:semantic-impact",
+                    "evidence": "contract/provider.txt",
+                }
+            ],
             "consumes": [],
         },
         "ravel": {
@@ -102,18 +110,20 @@ def test_evidence_mutation_invalidates_reconciled_graph(tmp_path: Path) -> None:
             "repository_id": "ravel",
             "revision": "1",
             "provides": [],
-            "consumes": [{
-                "contract_identity": "mncs.semantic-impact/1",
-                "contract_revision": "1",
-                "consumer_identity": "ravel:impact",
-                "evidence": "contract/consumer.txt",
-                "verification": {
-                    "check_identity": "ravel:impact-contract",
-                    "executor": "ravel",
-                    "surface": "consumer-contract",
-                    "evidence": "contract/check.txt",
-                },
-            }],
+            "consumes": [
+                {
+                    "contract_identity": "mncs.semantic-impact/1",
+                    "contract_revision": "1",
+                    "consumer_identity": "ravel:impact",
+                    "evidence": "contract/consumer.txt",
+                    "verification": {
+                        "check_identity": "ravel:impact-contract",
+                        "executor": "ravel",
+                        "surface": "consumer-contract",
+                        "evidence": "contract/check.txt",
+                    },
+                }
+            ],
         },
     }
     for repository_id, declaration in declarations.items():
@@ -136,12 +146,14 @@ def test_evidence_mutation_invalidates_reconciled_graph(tmp_path: Path) -> None:
                             {
                                 "schema_version": "commons.mncs.family-verification-checks/v1",
                                 "repository_id": repository_id,
-                                "checks": [{
-                                    "identity": entry["verification"]["check_identity"],
-                                    "contract_identity": entry["contract_identity"],
-                                    "runner": "declaration",
-                                    "surface": entry["verification"]["surface"],
-                                }],
+                                "checks": [
+                                    {
+                                        "identity": entry["verification"]["check_identity"],
+                                        "contract_identity": entry["contract_identity"],
+                                        "runner": "declaration",
+                                        "surface": entry["verification"]["surface"],
+                                    }
+                                ],
                             }
                         ),
                         encoding="utf-8",
@@ -174,7 +186,9 @@ def test_evidence_mutation_invalidates_reconciled_graph(tmp_path: Path) -> None:
     assert all("consumer_evidence_sha256" in edge for edge in graph["edges"])
 
     evidence = workspace / "mncs-language" / "contract" / "provider.txt"
-    evidence.write_text(evidence.read_text(encoding="utf-8") + "\n# semantic mutation\n", encoding="utf-8")
+    evidence.write_text(
+        evidence.read_text(encoding="utf-8") + "\n# semantic mutation\n", encoding="utf-8"
+    )
     checked = subprocess.run(
         [*command, "--check"],
         cwd=root,
@@ -195,12 +209,14 @@ def test_repository_local_declaration_check_reports_compact_identity(tmp_path: P
         "schema_version": "commons.mncs.semantic-contract-declarations/v1",
         "repository_id": "ravel",
         "revision": "1",
-        "provides": [{
-            "contract_identity": "mncs.verification-plan/1",
-            "contract_revision": "1",
-            "exported_identity": "ravel:verification-plan",
-            "evidence": "src/impact.py",
-        }],
+        "provides": [
+            {
+                "contract_identity": "mncs.verification-plan/1",
+                "contract_revision": "1",
+                "exported_identity": "ravel:verification-plan",
+                "evidence": "src/impact.py",
+            }
+        ],
         "consumes": [],
     }
     (checkout / "family-semantic-contracts-v1.json").write_text(
@@ -253,17 +269,19 @@ def test_mncs_test_runner_requires_bounded_inventory_bound() -> None:
     manifest = {
         "schema_version": "commons.mncs.family-verification-checks/v1",
         "repository_id": "mncs-test",
-        "checks": [{
-            "identity": "mncs-test:behavior",
-            "contract_identity": "mncs.verification-plan/1",
-            "runner": "mncs-test",
-            "surface": "selected-consumer-behavior",
-            "selector": {
-                "manifest": "mncs-test.toml",
-                "inventory_identity": "a" * 64,
-                "test_identities": ["mncs:test-case:one"],
-            },
-        }],
+        "checks": [
+            {
+                "identity": "mncs-test:behavior",
+                "contract_identity": "mncs.verification-plan/1",
+                "runner": "mncs-test",
+                "surface": "selected-consumer-behavior",
+                "selector": {
+                    "manifest": "mncs-test.toml",
+                    "inventory_identity": "a" * 64,
+                    "test_identities": ["mncs:test-case:one"],
+                },
+            }
+        ],
     }
     normalized = validate_verification_manifest(manifest, repository_id="mncs-test")
     assert normalized["checks"][0]["selector"]["inventory_identity"] == "a" * 64
@@ -276,6 +294,7 @@ def test_mncs_test_runner_requires_bounded_inventory_bound() -> None:
     manifest["checks"][0]["selector"]["manifest"] = r"nested\\mncs-test.toml"
     with pytest.raises(FamilyGraphError, match="relative path"):
         validate_verification_manifest(manifest, repository_id="mncs-test")
+
 
 def test_generated_provider_facts_fail_closed_when_stale() -> None:
     declaration = {
@@ -372,22 +391,28 @@ def test_generated_provider_facts_reject_unknown_authority_kind() -> None:
         "providers": declaration["provides"],
     }
     with pytest.raises(FamilyGraphError, match="unknown"):
-        validate_generated_provider_metadata(generated, repository_id="ravel", declaration=declaration)
+        validate_generated_provider_metadata(
+            generated, repository_id="ravel", declaration=declaration
+        )
 
 
-def test_generated_provider_facts_bind_evidence_content_when_checkout_is_available(tmp_path: Path) -> None:
+def test_generated_provider_facts_bind_evidence_content_when_checkout_is_available(
+    tmp_path: Path,
+) -> None:
     checkout = tmp_path / "mncs-language"
     evidence_path = checkout / "crates" / "mncs-cli" / "src" / "main.rs"
     evidence_path.parent.mkdir(parents=True)
     evidence_path.write_text("exported contract facts\n", encoding="utf-8")
     declaration = {
         "repository_id": "mncs-language",
-        "provides": [{
-            "contract_identity": "mncs.compiler.test-inventory/1",
-            "contract_revision": "0.17",
-            "exported_identity": "mncs-language:test-inventory",
-            "evidence": "crates/mncs-cli/src/main.rs",
-        }],
+        "provides": [
+            {
+                "contract_identity": "mncs.compiler.test-inventory/1",
+                "contract_revision": "0.17",
+                "exported_identity": "mncs-language:test-inventory",
+                "evidence": "crates/mncs-cli/src/main.rs",
+            }
+        ],
     }
     evidence_identity = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
     generated = {

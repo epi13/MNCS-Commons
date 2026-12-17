@@ -8,7 +8,6 @@ from mncs_commons.architecture import (
     validate_architecture_model,
 )
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -50,7 +49,9 @@ def test_validator_rejects_survivor_direction_contradiction():
 
 def test_validator_rejects_achieved_shadow_that_is_still_active():
     value = json.loads((ROOT / "family/architecture-model-v1.json").read_text())
-    actions = next(item for item in value["capabilities"] if item["id"] == "actions.family-verification")
+    actions = next(
+        item for item in value["capabilities"] if item["id"] == "actions.family-verification"
+    )
     # The current model has retired the Actions shadow.  Keep the test as a
     # guard for malformed legacy records without reintroducing a live shadow.
     actions["shadow"] = {
@@ -70,16 +71,22 @@ def test_validator_rejects_achieved_shadow_that_is_still_active():
 
 def test_validator_rejects_adapter_as_canonical_evidence():
     value = json.loads((ROOT / "family/architecture-model-v1.json").read_text())
-    policy = next(item for item in value["capabilities"] if item["id"] == "ravel.verification-policy")
+    policy = next(
+        item for item in value["capabilities"] if item["id"] == "ravel.verification-policy"
+    )
     policy["evidence"] = [{"path": "src/ravel/impact.py", "role": "semantic_authority"}]
     result = validate_architecture_model(value)
     assert not result["valid"]
-    assert any("does not identify the canonical implementation" in error for error in result["errors"])
+    assert any(
+        "does not identify the canonical implementation" in error for error in result["errors"]
+    )
 
 
 def test_validator_rejects_missing_active_alternate(tmp_path: Path):
     value = json.loads((ROOT / "family/architecture-model-v1.json").read_text())
-    value["capabilities"][0]["active_alternates"] = [{"path": "missing/native.mncs", "role": "shadow"}]
+    value["capabilities"][0]["active_alternates"] = [
+        {"path": "missing/native.mncs", "role": "shadow"}
+    ]
     value["content_identity"] = architecture_content_identity(value)
     (tmp_path / "mncs-language").mkdir()
     result = validate_architecture_model(value, workspace_root=tmp_path)

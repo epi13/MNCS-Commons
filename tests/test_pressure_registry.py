@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from mncs_commons.mesh.executor import find_toolchain
 from mncs_commons.pressure import (
     PressureError,
     PressureRegistry,
@@ -17,6 +18,10 @@ from mncs_commons.pressure import (
 )
 
 WHEN = "2026-09-12T00:00:00Z"
+pytestmark = pytest.mark.skipif(
+    find_toolchain() is None,
+    reason="requires a built mncs-language checkout; exercised in toolchain interop CI",
+)
 
 
 def test_environment_can_report_pressure_with_its_own_identity(tmp_path):

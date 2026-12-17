@@ -138,7 +138,9 @@ def test_consumer_client_has_no_publication_method(tmp_path: Path) -> None:
         server.close()
 
 
-def test_family_graph_uses_configured_commons_root(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_family_graph_uses_configured_commons_root(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     monkeypatch.delenv("MNCS_FAMILY_GRAPH_PATH", raising=False)
     monkeypatch.setenv("MNCS_COMMONS_ROOT", str(Path(__file__).parents[1]))
     server, consumer, _operator = _start(tmp_path)

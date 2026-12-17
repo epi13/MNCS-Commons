@@ -10,7 +10,7 @@ Language, and Forge bootstrap contracts without importing their semantics.
 
 | fixture | source | source commit | Commons behavior |
 | --- | --- | --- | --- |
-| `forge/forge-cell-execution-0.1.json` | `mncs-forge-mcp/examples/forge-cell/execution-record.json` | `5a56917` | recognized Forge `schema_version=0.1`; execution `PASS` remains evidence |
+| `forge/forge-cell-execution-0.1.json` | `mncs-forge/examples/forge-cell/execution-record.json` | `5a56917` | recognized Forge `schema_version=0.1`; execution `PASS` remains evidence |
 | `fabric/*.json` | `mncs-fabric/schemas/*-v0.1.schema.json` | `fd6a1e1` | current execution, package binding, manifest, job, node, and cohort records remain inert |
 | `mnel/*.json` | `Machine-Native-Experimental-Learning/schemas/*` | `3a44380` | ledger and 0.4 provider portfolio records remain diagnostic evidence |
 | `ravel/*.json` | `RAVEL/ravel_versions/0.6/*` | `4b7c3c5` | matched-compute and transaction evidence retain UNKNOWN development boundaries |

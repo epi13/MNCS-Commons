@@ -5,6 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGE_ROOT = Path(os.environ.get("MNCS_LANGUAGE_CHECKOUT", ROOT.parent / "mncs-language"))
@@ -18,6 +19,8 @@ def test_native_remediation_contract_laws_are_executable() -> None:
     mncs = Path(os.environ.get("MNCS_BINARY", LANGUAGE_ROOT / "target/debug/mncs"))
     if not mncs.is_file():
         mncs = LANGUAGE_ROOT / "target/release/mncs"
+    if not mncs.is_file():
+        pytest.skip("requires a built mncs-language checkout; exercised in toolchain interop CI")
     environment = dict(os.environ)
     environment["MNCS_LIBRARY_PATH"] = ":".join(
         [str(LANGUAGE_ROOT / "library"), str(ROOT / "src/mncs_commons/mesh")]

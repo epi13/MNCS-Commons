@@ -156,7 +156,9 @@ def _repository_plan(
                 "lifecycle": "permanent",
                 "guarantee_domain": "integration",
                 "evidence_role": "canonical_regression",
-                "reason": "current evidence" if statuses.get(identity, "current") == "current" else "execution required",
+                "reason": "current evidence"
+                if statuses.get(identity, "current") == "current"
+                else "execution required",
                 "evidence_identities": [evidence_identity],
                 "test_case_identities": [],
                 "definition_identity": definition_identity,
@@ -196,7 +198,11 @@ def _repository_plan(
         "verification_plan_id": "verification-plan-fixture",
         "source": {"path": "library/std/process.mncs", "sha256": "a" * 64},
         "impact_identity": "impact-fixture",
-        "inventory": {"repository": repository_identity, "revision": 1, "identity": "inventory-fixture"},
+        "inventory": {
+            "repository": repository_identity,
+            "revision": 1,
+            "identity": "inventory-fixture",
+        },
         "repository": repository,
         "obligations": obligations,
         "excluded": [],
@@ -211,9 +217,13 @@ def _repository_plan(
     }
     if complete and all(statuses.get(identity, "current") == "current" for identity in required):
         plan["stop"]["sufficient_to_stop"] = True
-    if any(statuses.get(identity) in {"escalation_required", "stale", "new_execution_required"} for identity in selected_ids):
+    if any(
+        statuses.get(identity) in {"escalation_required", "stale", "new_execution_required"}
+        for identity in selected_ids
+    ):
         plan["stop"]["new_execution_required"] = [
-            identity for identity in selected_ids
+            identity
+            for identity in selected_ids
             if statuses.get(identity) in {"escalation_required", "stale", "new_execution_required"}
         ] + list(missing)
         plan["stop"]["sufficient_to_stop"] = False
@@ -247,7 +257,12 @@ def test_repository_fail_preserves_exact_obligation_identity() -> None:
     assert not validated["stop"]["sufficient_to_stop"]
     assert failing in validated["stop"]["new_execution_required"]
     assert selected["evidence_identities"] == [f"evidence:{failing}"]
-    assert next(item for item in validated["evidence"] if item.get("obligation_identity") == failing)["status"] == "FAIL"
+    assert (
+        next(item for item in validated["evidence"] if item.get("obligation_identity") == failing)[
+            "status"
+        ]
+        == "FAIL"
+    )
 
 
 def test_repository_timeout_unknown_preserves_reason_and_identity() -> None:
@@ -259,7 +274,9 @@ def test_repository_timeout_unknown_preserves_reason_and_identity() -> None:
         evidence_reasons={timed_out: reason},
     )
     validated = validate_obligation_plan(plan)
-    evidence = next(item for item in validated["evidence"] if item.get("obligation_identity") == timed_out)
+    evidence = next(
+        item for item in validated["evidence"] if item.get("obligation_identity") == timed_out
+    )
     assert not validated["stop"]["sufficient_to_stop"]
     assert timed_out in validated["stop"]["new_execution_required"]
     assert evidence["status"] == "UNKNOWN"
@@ -269,7 +286,9 @@ def test_repository_timeout_unknown_preserves_reason_and_identity() -> None:
 @pytest.mark.parametrize("field", ["repository_fingerprint", "invalidation_identity"])
 def test_repository_stale_identity_cannot_satisfy_current_status(field: str) -> None:
     identity = "fixture.repo.runtime"
-    plan = _repository_plan(fingerprint_override={identity: "z" * 64} if field == "repository_fingerprint" else None)
+    plan = _repository_plan(
+        fingerprint_override={identity: "z" * 64} if field == "repository_fingerprint" else None
+    )
     if field == "invalidation_identity":
         plan["evidence"][1][field] = "z" * 64
         plan["obligation_plan_id"] = obligation_plan_identity(plan)
@@ -286,28 +305,36 @@ def test_complete_current_repository_obligations_establish_sufficient_stop() -> 
 
 def test_executor_bound_host_grants_are_validated_and_preserved() -> None:
     plan = _repository_plan()
-    host_grants = [{
-        "test_case_identity": "mncs:0.2:test-case:fixture.process::cancel",
-        "grants": [{
-            "capability": "process_capability",
-            "locator": "/usr/bin/sleep",
-            "bytes": [],
-        }],
-    }]
+    host_grants = [
+        {
+            "test_case_identity": "mncs:0.2:test-case:fixture.process::cancel",
+            "grants": [
+                {
+                    "capability": "process_capability",
+                    "locator": "/usr/bin/sleep",
+                    "bytes": [],
+                }
+            ],
+        }
+    ]
     plan["obligations"][0]["executor"]["host_grants"] = host_grants
     plan["obligation_plan_id"] = obligation_plan_identity(plan)
     validated = validate_obligation_plan(plan)
     assert validated["obligations"][0]["executor"]["host_grants"] == host_grants
 
     invalid = _repository_plan()
-    invalid["obligations"][0]["executor"]["host_grants"] = [{
-        "test_case_identity": "mncs:0.2:test-case:fixture.process::cancel",
-        "grants": [{
-            "capability": "process_capability",
-            "locator": "/usr/bin/sleep",
-            "bytes": [256],
-        }],
-    }]
+    invalid["obligations"][0]["executor"]["host_grants"] = [
+        {
+            "test_case_identity": "mncs:0.2:test-case:fixture.process::cancel",
+            "grants": [
+                {
+                    "capability": "process_capability",
+                    "locator": "/usr/bin/sleep",
+                    "bytes": [256],
+                }
+            ],
+        }
+    ]
     invalid["obligation_plan_id"] = obligation_plan_identity(invalid)
     with pytest.raises(ObligationPlanError, match="between 0 and 255"):
         validate_obligation_plan(invalid)

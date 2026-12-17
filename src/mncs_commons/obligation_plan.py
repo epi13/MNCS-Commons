@@ -79,7 +79,9 @@ def _string(value: Any, path: str) -> str:
 
 def _strings(value: Any, path: str, *, allowed: Sequence[str] | None = None) -> list[str]:
     if not isinstance(value, list) or not all(isinstance(item, str) and item for item in value):
-        raise ObligationPlanError("TYPE_STRING_ARRAY", path, "must be an array of non-empty strings")
+        raise ObligationPlanError(
+            "TYPE_STRING_ARRAY", path, "must be an array of non-empty strings"
+        )
     result = list(value)
     if len(result) != len(set(result)):
         raise ObligationPlanError("DUPLICATE_IDENTITY", path, "must not contain duplicates")
@@ -109,8 +111,14 @@ def _optional_strings(value: Any, path: str) -> list[str]:
 
 
 def _ordered_strings(value: Any, path: str) -> list[str]:
-    if not isinstance(value, list) or not value or not all(isinstance(item, str) and item for item in value):
-        raise ObligationPlanError("TYPE_ARRAY", path, "must be a non-empty array of non-empty strings")
+    if (
+        not isinstance(value, list)
+        or not value
+        or not all(isinstance(item, str) and item for item in value)
+    ):
+        raise ObligationPlanError(
+            "TYPE_ARRAY", path, "must be a non-empty array of non-empty strings"
+        )
     if len(value) > 16:
         raise ObligationPlanError("BOUND_EXCEEDED", path, "must contain at most 16 arguments")
     return list(value)
@@ -121,10 +129,17 @@ def _validate_executor(value: Any, path: str) -> dict[str, Any]:
     provider = _string(executor.get("provider"), f"{path}.provider")
     kind = executor.get("kind")
     if kind not in EXECUTOR_KINDS:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.kind", f"unsupported executor kind {kind!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.kind", f"unsupported executor kind {kind!r}"
+        )
     entrypoint = _string(executor.get("entrypoint"), f"{path}.entrypoint")
     result = {"provider": provider, "kind": kind, "entrypoint": entrypoint}
-    for field in ("declaration_identities", "test_case_identities", "source_paths", "library_paths"):
+    for field in (
+        "declaration_identities",
+        "test_case_identities",
+        "source_paths",
+        "library_paths",
+    ):
         if field in executor:
             result[field] = _strings(executor[field], f"{path}.{field}")
     for field in ("verifier_identity", "target_identity", "working_directory"):
@@ -135,7 +150,9 @@ def _validate_executor(value: Any, path: str) -> dict[str, Any]:
     if "timeout_seconds" in executor:
         timeout = executor["timeout_seconds"]
         if not isinstance(timeout, int) or isinstance(timeout, bool) or not 1 <= timeout <= 3600:
-            raise ObligationPlanError("INTEGER_INVALID", f"{path}.timeout_seconds", "must be between 1 and 3600")
+            raise ObligationPlanError(
+                "INTEGER_INVALID", f"{path}.timeout_seconds", "must be between 1 and 3600"
+            )
         result["timeout_seconds"] = timeout
     if "host_grants" in executor:
         raw_grant_sets = executor["host_grants"]
@@ -221,16 +238,24 @@ def _validate_inventory_obligation(value: Any, index: int) -> dict[str, Any]:
     identity = _string(item.get("identity"), f"{path}.identity")
     domain = item.get("guarantee_domain")
     if domain not in GUARANTEE_DOMAINS:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.guarantee_domain", f"unsupported domain {domain!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.guarantee_domain", f"unsupported domain {domain!r}"
+        )
     role = item.get("evidence_role")
     if role not in EVIDENCE_ROLES:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.evidence_role", f"unsupported evidence role {role!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.evidence_role", f"unsupported evidence role {role!r}"
+        )
     lifecycle = item.get("lifecycle")
     if lifecycle not in LIFECYCLES:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.lifecycle", f"unsupported lifecycle {lifecycle!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.lifecycle", f"unsupported lifecycle {lifecycle!r}"
+        )
     scope = item.get("scope")
     if scope not in OBLIGATION_SCOPES:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.scope", f"unsupported scope {scope!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.scope", f"unsupported scope {scope!r}"
+        )
     result = {
         "identity": identity,
         "title": _string(item.get("title", identity), f"{path}.title"),
@@ -243,7 +268,9 @@ def _validate_inventory_obligation(value: Any, index: int) -> dict[str, Any]:
             item.get("invalidation_dependencies"), f"{path}.invalidation_dependencies"
         ),
         "executor": _validate_executor(item.get("executor"), f"{path}.executor"),
-        "evidence_identity": _validate_evidence_identity(item.get("evidence_identity"), f"{path}.evidence_identity"),
+        "evidence_identity": _validate_evidence_identity(
+            item.get("evidence_identity"), f"{path}.evidence_identity"
+        ),
     }
     if "backend_requirements" in item:
         backend = _object(item["backend_requirements"], f"{path}.backend_requirements")
@@ -256,13 +283,19 @@ def _validate_inventory_obligation(value: Any, index: int) -> dict[str, Any]:
         retirement = _object(item["retirement"], f"{path}.retirement")
         keep = retirement.get("retain_as")
         if keep not in {"delete", "reference_only", "scheduled"}:
-            raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.retirement.retain_as", f"unsupported disposition {keep!r}")
+            raise ObligationPlanError(
+                "VOCABULARY_UNKNOWN",
+                f"{path}.retirement.retain_as",
+                f"unsupported disposition {keep!r}",
+            )
         result["retirement"] = {
             "trigger": _string(retirement.get("trigger"), f"{path}.retirement.trigger"),
             "retain_as": keep,
         }
         if retirement.get("replacement") is not None:
-            result["retirement"]["replacement"] = _string(retirement["replacement"], f"{path}.retirement.replacement")
+            result["retirement"]["replacement"] = _string(
+                retirement["replacement"], f"{path}.retirement.replacement"
+            )
     if item.get("notes") is not None:
         result["notes"] = _string(item["notes"], f"{path}.notes")
     return result
@@ -271,7 +304,9 @@ def _validate_inventory_obligation(value: Any, index: int) -> dict[str, Any]:
 def validate_inventory(value: Any, *, repository: str | None = None) -> dict[str, Any]:
     root = _object(value, "<root>")
     if root.get("schema_version") != OBLIGATION_INVENTORY_SCHEMA:
-        raise ObligationPlanError("SCHEMA_UNSUPPORTED", "schema_version", f"must be {OBLIGATION_INVENTORY_SCHEMA}")
+        raise ObligationPlanError(
+            "SCHEMA_UNSUPPORTED", "schema_version", f"must be {OBLIGATION_INVENTORY_SCHEMA}"
+        )
     inventory_repository = _string(root.get("repository"), "repository")
     if repository is not None and inventory_repository != repository:
         raise ObligationPlanError("REPOSITORY_MISMATCH", "repository", f"must be {repository}")
@@ -279,10 +314,14 @@ def validate_inventory(value: Any, *, repository: str | None = None) -> dict[str
     raw_obligations = root.get("obligations")
     if not isinstance(raw_obligations, list):
         raise ObligationPlanError("TYPE_ARRAY", "obligations", "must be an array")
-    obligations = [_validate_inventory_obligation(item, index) for index, item in enumerate(raw_obligations)]
+    obligations = [
+        _validate_inventory_obligation(item, index) for index, item in enumerate(raw_obligations)
+    ]
     identities = [item["identity"] for item in obligations]
     if len(identities) != len(set(identities)):
-        raise ObligationPlanError("DUPLICATE_IDENTITY", "obligations", "obligation identities must be unique")
+        raise ObligationPlanError(
+            "DUPLICATE_IDENTITY", "obligations", "obligation identities must be unique"
+        )
     normalized = {
         "schema_version": OBLIGATION_INVENTORY_SCHEMA,
         "repository": inventory_repository,
@@ -293,7 +332,9 @@ def validate_inventory(value: Any, *, repository: str | None = None) -> dict[str
 
 
 def canonical_inventory_bytes(value: Mapping[str, Any]) -> bytes:
-    return json.dumps(dict(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(
+        dict(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
 
 
 def inventory_identity(value: Mapping[str, Any]) -> str:
@@ -308,7 +349,12 @@ def _canonical_plan_projection(value: Mapping[str, Any]) -> dict[str, Any]:
 
 def obligation_plan_identity(value: Mapping[str, Any]) -> str:
     return hashlib.sha256(
-        json.dumps(_canonical_plan_projection(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        json.dumps(
+            _canonical_plan_projection(value),
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
     ).hexdigest()
 
 
@@ -316,8 +362,15 @@ def _validate_evidence(value: Any, path: str) -> dict[str, Any]:
     evidence = _object(value, path)
     status = evidence.get("status")
     if status not in {"PASS", "FAIL", "UNKNOWN"}:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.status", f"unsupported evidence status {status!r}")
-    result = {"status": status, "evidence_identity": _string(evidence.get("evidence_identity"), f"{path}.evidence_identity")}
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.status", f"unsupported evidence status {status!r}"
+        )
+    result = {
+        "status": status,
+        "evidence_identity": _string(
+            evidence.get("evidence_identity"), f"{path}.evidence_identity"
+        ),
+    }
     for field in (
         "obligation_identity",
         "repository_identity",
@@ -341,16 +394,24 @@ def _validate_selected(value: Any, index: int) -> dict[str, Any]:
     item = _object(value, path)
     status = item.get("status")
     if status not in OBLIGATION_STATUSES:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.status", f"unsupported status {status!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.status", f"unsupported status {status!r}"
+        )
     lifecycle = item.get("lifecycle")
     if lifecycle not in LIFECYCLES:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.lifecycle", f"unsupported lifecycle {lifecycle!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.lifecycle", f"unsupported lifecycle {lifecycle!r}"
+        )
     domain = item.get("guarantee_domain")
     if domain not in GUARANTEE_DOMAINS:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.guarantee_domain", f"unsupported domain {domain!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.guarantee_domain", f"unsupported domain {domain!r}"
+        )
     role = item.get("evidence_role")
     if role not in EVIDENCE_ROLES:
-        raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.evidence_role", f"unsupported evidence role {role!r}")
+        raise ObligationPlanError(
+            "VOCABULARY_UNKNOWN", f"{path}.evidence_role", f"unsupported evidence role {role!r}"
+        )
     result = {
         "identity": _string(item.get("identity"), f"{path}.identity"),
         "scope": item.get("scope", "local"),
@@ -359,8 +420,12 @@ def _validate_selected(value: Any, index: int) -> dict[str, Any]:
         "guarantee_domain": domain,
         "evidence_role": role,
         "reason": _string(item.get("reason"), f"{path}.reason"),
-        "evidence_identities": _strings(item.get("evidence_identities", []), f"{path}.evidence_identities"),
-        "test_case_identities": _strings(item.get("test_case_identities", []), f"{path}.test_case_identities"),
+        "evidence_identities": _strings(
+            item.get("evidence_identities", []), f"{path}.evidence_identities"
+        ),
+        "test_case_identities": _strings(
+            item.get("test_case_identities", []), f"{path}.test_case_identities"
+        ),
     }
     if result["scope"] not in OBLIGATION_SCOPES:
         raise ObligationPlanError("VOCABULARY_UNKNOWN", f"{path}.scope", "unsupported scope")
@@ -382,10 +447,14 @@ def _validate_selected(value: Any, index: int) -> dict[str, Any]:
 def validate_obligation_plan(value: Any) -> dict[str, Any]:
     root = _object(value, "<root>")
     if root.get("schema_version") != OBLIGATION_PLAN_SCHEMA:
-        raise ObligationPlanError("SCHEMA_UNSUPPORTED", "schema_version", f"must be {OBLIGATION_PLAN_SCHEMA}")
+        raise ObligationPlanError(
+            "SCHEMA_UNSUPPORTED", "schema_version", f"must be {OBLIGATION_PLAN_SCHEMA}"
+        )
     plan_id = _string(root.get("obligation_plan_id"), "obligation_plan_id")
     if plan_id != obligation_plan_identity(root):
-        raise ObligationPlanError("IDENTITY_MISMATCH", "obligation_plan_id", "does not match canonical identity")
+        raise ObligationPlanError(
+            "IDENTITY_MISMATCH", "obligation_plan_id", "does not match canonical identity"
+        )
     _string(root.get("verification_plan_id"), "verification_plan_id")
     source = _object(root.get("source"), "source")
     _string(source.get("path"), "source.path")
@@ -393,7 +462,11 @@ def validate_obligation_plan(value: Any) -> dict[str, Any]:
     _string(root.get("impact_identity"), "impact_identity")
     if root.get("impact") is not None:
         impact = _object(root["impact"], "impact")
-        _strings(impact.get("guarantee_domains", []), "impact.guarantee_domains", allowed=GUARANTEE_DOMAINS)
+        _strings(
+            impact.get("guarantee_domains", []),
+            "impact.guarantee_domains",
+            allowed=GUARANTEE_DOMAINS,
+        )
         _strings(impact.get("change_kinds", []), "impact.change_kinds")
         _strings(impact.get("roots", []), "impact.roots")
     inventory = _object(root.get("inventory"), "inventory")
@@ -410,32 +483,75 @@ def validate_obligation_plan(value: Any) -> dict[str, Any]:
         _string(repository.get("inventory_identity"), "repository.inventory_identity")
         repository_scope = repository.get("scope")
         if repository_scope not in REPOSITORY_PLAN_SCOPES:
-            raise ObligationPlanError("VOCABULARY_UNKNOWN", "repository.scope", "unsupported repository proof scope")
+            raise ObligationPlanError(
+                "VOCABULARY_UNKNOWN", "repository.scope", "unsupported repository proof scope"
+            )
         if not isinstance(repository.get("complete"), bool):
             raise ObligationPlanError("TYPE_BOOLEAN", "repository.complete", "must be boolean")
-        required_repository = _strings(repository.get("required_obligation_identities"), "repository.required_obligation_identities")
-        selected_repository = _strings(repository.get("selected_obligation_identities"), "repository.selected_obligation_identities")
-        missing_repository = _strings(repository.get("missing_obligation_identities"), "repository.missing_obligation_identities")
+        required_repository = _strings(
+            repository.get("required_obligation_identities"),
+            "repository.required_obligation_identities",
+        )
+        selected_repository = _strings(
+            repository.get("selected_obligation_identities"),
+            "repository.selected_obligation_identities",
+        )
+        missing_repository = _strings(
+            repository.get("missing_obligation_identities"),
+            "repository.missing_obligation_identities",
+        )
         source_inventories = repository.get("compiler_test_inventories", [])
         if not isinstance(source_inventories, list):
-            raise ObligationPlanError("TYPE_ARRAY", "repository.compiler_test_inventories", "must be an array")
+            raise ObligationPlanError(
+                "TYPE_ARRAY", "repository.compiler_test_inventories", "must be an array"
+            )
         for index, source_inventory_value in enumerate(source_inventories):
-            source_inventory = _object(source_inventory_value, f"repository.compiler_test_inventories[{index}]")
-            _string(source_inventory.get("path"), f"repository.compiler_test_inventories[{index}].path")
+            source_inventory = _object(
+                source_inventory_value, f"repository.compiler_test_inventories[{index}]"
+            )
+            _string(
+                source_inventory.get("path"), f"repository.compiler_test_inventories[{index}].path"
+            )
             if source_inventory.get("scope") != "source_module":
-                raise ObligationPlanError("PROOF_BOUNDARY_INVALID", f"repository.compiler_test_inventories[{index}].scope", "compiler test inventories remain source_module scoped")
-            _string(source_inventory.get("identity"), f"repository.compiler_test_inventories[{index}].identity")
-            _strings(source_inventory.get("test_case_identities"), f"repository.compiler_test_inventories[{index}].test_case_identities")
-        if sorted(set(required_repository) - set(selected_repository)) != sorted(missing_repository):
-            raise ObligationPlanError("INVENTORY_MISMATCH", "repository.missing_obligation_identities", "must equal the declared required identities absent from the selected set")
-        if repository.get("complete") and (missing_repository or required_repository != selected_repository):
-            raise ObligationPlanError("PROOF_BOUNDARY_INVALID", "repository.complete", "complete closure must select every declared repository obligation")
+                raise ObligationPlanError(
+                    "PROOF_BOUNDARY_INVALID",
+                    f"repository.compiler_test_inventories[{index}].scope",
+                    "compiler test inventories remain source_module scoped",
+                )
+            _string(
+                source_inventory.get("identity"),
+                f"repository.compiler_test_inventories[{index}].identity",
+            )
+            _strings(
+                source_inventory.get("test_case_identities"),
+                f"repository.compiler_test_inventories[{index}].test_case_identities",
+            )
+        if sorted(set(required_repository) - set(selected_repository)) != sorted(
+            missing_repository
+        ):
+            raise ObligationPlanError(
+                "INVENTORY_MISMATCH",
+                "repository.missing_obligation_identities",
+                "must equal the declared required identities absent from the selected set",
+            )
+        if repository.get("complete") and (
+            missing_repository or required_repository != selected_repository
+        ):
+            raise ObligationPlanError(
+                "PROOF_BOUNDARY_INVALID",
+                "repository.complete",
+                "complete closure must select every declared repository obligation",
+            )
     obligations = root.get("obligations")
     if not isinstance(obligations, list):
         raise ObligationPlanError("TYPE_ARRAY", "obligations", "must be an array")
-    normalized_obligations = [_validate_selected(item, index) for index, item in enumerate(obligations)]
+    normalized_obligations = [
+        _validate_selected(item, index) for index, item in enumerate(obligations)
+    ]
     if len({item["identity"] for item in normalized_obligations}) != len(normalized_obligations):
-        raise ObligationPlanError("DUPLICATE_IDENTITY", "obligations", "selected identities must be unique")
+        raise ObligationPlanError(
+            "DUPLICATE_IDENTITY", "obligations", "selected identities must be unique"
+        )
     if root.get("excluded") is not None:
         excluded = root["excluded"]
         if not isinstance(excluded, list):
@@ -444,34 +560,62 @@ def validate_obligation_plan(value: Any) -> dict[str, Any]:
             entry = _object(item, f"excluded[{index}]")
             _string(entry.get("identity"), f"excluded[{index}].identity")
             if entry.get("lifecycle") not in LIFECYCLES:
-                raise ObligationPlanError("VOCABULARY_UNKNOWN", f"excluded[{index}].lifecycle", "unsupported lifecycle")
+                raise ObligationPlanError(
+                    "VOCABULARY_UNKNOWN", f"excluded[{index}].lifecycle", "unsupported lifecycle"
+                )
             _string(entry.get("reason"), f"excluded[{index}].reason")
     evidence = root.get("evidence", [])
     if not isinstance(evidence, list):
         raise ObligationPlanError("TYPE_ARRAY", "evidence", "must be an array")
-    normalized_evidence = [_validate_evidence(item, f"evidence[{index}]") for index, item in enumerate(evidence)]
+    normalized_evidence = [
+        _validate_evidence(item, f"evidence[{index}]") for index, item in enumerate(evidence)
+    ]
     stop = _object(root.get("stop"), "stop")
     if not isinstance(stop.get("sufficient_to_stop"), bool):
         raise ObligationPlanError("TYPE_BOOLEAN", "stop.sufficient_to_stop", "must be boolean")
-    required_stop = _strings(stop.get("required_obligation_identities"), "stop.required_obligation_identities")
+    required_stop = _strings(
+        stop.get("required_obligation_identities"), "stop.required_obligation_identities"
+    )
     _strings(stop.get("new_execution_required"), "stop.new_execution_required")
     _strings(stop.get("escalation_reasons"), "stop.escalation_reasons")
     _string(stop.get("boundary"), "stop.boundary")
     if repository_scope == "repository_canonical":
+        if repository is None:
+            raise ObligationPlanError(
+                "TYPE_OBJECT", "repository", "repository proof scope requires repository data"
+            )
         if not repository.get("complete") and stop.get("sufficient_to_stop"):
-            raise ObligationPlanError("PROOF_BOUNDARY_INVALID", "stop.sufficient_to_stop", "incomplete repository closure cannot establish a proof")
+            raise ObligationPlanError(
+                "PROOF_BOUNDARY_INVALID",
+                "stop.sufficient_to_stop",
+                "incomplete repository closure cannot establish a proof",
+            )
         if set(required_repository) != set(required_stop):
-            raise ObligationPlanError("INVENTORY_MISMATCH", "stop.required_obligation_identities", "must equal the repository-canonical obligation set")
+            raise ObligationPlanError(
+                "INVENTORY_MISMATCH",
+                "stop.required_obligation_identities",
+                "must equal the repository-canonical obligation set",
+            )
         if set(selected_repository) != set(required_stop) and stop.get("sufficient_to_stop"):
-            raise ObligationPlanError("PROOF_BOUNDARY_INVALID", "stop.sufficient_to_stop", "repository closure requires every declared obligation")
+            raise ObligationPlanError(
+                "PROOF_BOUNDARY_INVALID",
+                "stop.sufficient_to_stop",
+                "repository closure requires every declared obligation",
+            )
         by_identity = {item["identity"]: item for item in normalized_obligations}
         actual_selected_repository = [
             item["identity"]
             for item in normalized_obligations
             if item["scope"] == "repository_canonical"
         ]
-        if set(actual_selected_repository) != set(repository.get("selected_obligation_identities", [])):
-            raise ObligationPlanError("INVENTORY_MISMATCH", "repository.selected_obligation_identities", "must match the selected repository-canonical obligations")
+        if set(actual_selected_repository) != set(
+            repository.get("selected_obligation_identities", [])
+        ):
+            raise ObligationPlanError(
+                "INVENTORY_MISMATCH",
+                "repository.selected_obligation_identities",
+                "must match the selected repository-canonical obligations",
+            )
         evidence_by_id: dict[str, list[dict[str, Any]]] = {}
         for item in normalized_evidence:
             obligation_identity = item.get("obligation_identity")
@@ -479,10 +623,18 @@ def validate_obligation_plan(value: Any) -> dict[str, Any]:
                 evidence_by_id.setdefault(obligation_identity, []).append(item)
         for identity in stop["required_obligation_identities"]:
             selected = by_identity.get(identity)
-            if selected is None and identity in missing_repository and not repository.get("complete"):
+            if (
+                selected is None
+                and identity in missing_repository
+                and not repository.get("complete")
+            ):
                 continue
             if selected is None or selected["scope"] != "repository_canonical":
-                raise ObligationPlanError("INVENTORY_MISMATCH", "obligations", f"repository obligation {identity!r} is absent or has source-local scope")
+                raise ObligationPlanError(
+                    "INVENTORY_MISMATCH",
+                    "obligations",
+                    f"repository obligation {identity!r} is absent or has source-local scope",
+                )
             if selected.get("status") == "current":
                 exact_evidence = [
                     item
@@ -496,14 +648,37 @@ def validate_obligation_plan(value: Any) -> dict[str, Any]:
                     and item.get("verifier_identity") == selected.get("verifier_identity")
                     and item.get("invalidation_identity") == selected.get("invalidation_identity")
                 ]
-                if not exact_evidence or any(item.get("status") != "PASS" for item in exact_evidence):
-                    raise ObligationPlanError("EVIDENCE_STALE", f"obligations.{identity}", "current status lacks complete, current identity-bound PASS evidence")
-        if stop.get("sufficient_to_stop") and any(by_identity[identity]["status"] != "current" for identity in stop["required_obligation_identities"]):
-            raise ObligationPlanError("PROOF_BOUNDARY_INVALID", "stop.sufficient_to_stop", "all required repository obligations must be current PASS")
+                if not exact_evidence or any(
+                    item.get("status") != "PASS" for item in exact_evidence
+                ):
+                    raise ObligationPlanError(
+                        "EVIDENCE_STALE",
+                        f"obligations.{identity}",
+                        "current status lacks complete, current identity-bound PASS evidence",
+                    )
+        if stop.get("sufficient_to_stop") and any(
+            by_identity[identity]["status"] != "current"
+            for identity in stop["required_obligation_identities"]
+        ):
+            raise ObligationPlanError(
+                "PROOF_BOUNDARY_INVALID",
+                "stop.sufficient_to_stop",
+                "all required repository obligations must be current PASS",
+            )
     elif repository_scope == "source_module" and stop.get("sufficient_to_stop"):
-        raise ObligationPlanError("PROOF_BOUNDARY_INVALID", "stop.sufficient_to_stop", "source-module inventory cannot establish repository closure")
-    elif stop.get("sufficient_to_stop") and any(item["scope"] == "repository_canonical" for item in normalized_obligations):
-        raise ObligationPlanError("PROOF_BOUNDARY_INVALID", "stop.sufficient_to_stop", "repository-canonical obligations require an explicit repository closure object")
+        raise ObligationPlanError(
+            "PROOF_BOUNDARY_INVALID",
+            "stop.sufficient_to_stop",
+            "source-module inventory cannot establish repository closure",
+        )
+    elif stop.get("sufficient_to_stop") and any(
+        item["scope"] == "repository_canonical" for item in normalized_obligations
+    ):
+        raise ObligationPlanError(
+            "PROOF_BOUNDARY_INVALID",
+            "stop.sufficient_to_stop",
+            "repository-canonical obligations require an explicit repository closure object",
+        )
     return deepcopy(dict(root))
 
 

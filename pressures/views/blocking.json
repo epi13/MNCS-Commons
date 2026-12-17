@@ -490,10 +490,10 @@
       "id": "MNCS-TOOLING-CC5E9CCFA538",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-TOOLING-CC5E9CCFA538--OBS-135AC2332B96",
-        "observedAt": "2026-10-02T14:39:02Z",
+        "observationId": "MNCS-TOOLING-CC5E9CCFA538--OBS-92AA38EB13A9",
+        "observedAt": "2026-10-02T22:10:18Z",
         "repository": "mncs-environment",
-        "summary": "Warm entry routing eliminates repeated discovery: zero Git/native/provider processes and zero logical Store puts. Profile now locates warm latency in Store opening/verified historical payloads and snapshot decoding. Highest snapshot revision is selected before JSON decoding; no Store byte verification is bypassed."
+        "summary": "Recoverable CAS-safe Environment selection index reduces unchanged entry from 10 to 4 high-level Store reads and approximately 2.2 to 1.7 seconds while retaining zero Git/native/process launches and Store writes. Store admission cost remains; resident boundaries currently reopen Store and consume feed/LS cursors through the same router. This does not resolve all continuous supervisor startup latency."
       },
       "reporters": [
         "mncs-environment",
@@ -513,6 +513,37 @@
         "pass": 0,
         "unknown": 0
       }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-forge"
+      ],
+      "capability": "bounded_process_environment",
+      "classification": "UNRECONCILED",
+      "currentValidation": true,
+      "domain": "tooling.provider-runtime-binding",
+      "fallbackLanguages": [],
+      "id": "MNCS-TOOLING-FB775D7FEC85",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-forge"
+      ],
+      "revalidationRequired": false,
+      "severity": "blocking",
+      "status": "discovered",
+      "target": "tooling",
+      "title": "Selected process environment exceeds native wire capacity",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
     }
   ],
   "reconciliation": {
@@ -522,9 +553,9 @@
       "PARTIALLY_RESOLVED": 4,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 1,
-      "UNRECONCILED": 3
+      "UNRECONCILED": 4
     },
-    "unreconciled": 3
+    "unreconciled": 4
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "blocking"

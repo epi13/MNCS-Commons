@@ -5,8 +5,8 @@ import hashlib
 import pytest
 
 from mncs_commons.verification_plan import (
-    PLAN_SCHEMA,
     PLAN_ID_ALGORITHM,
+    PLAN_SCHEMA,
     VerificationPlanError,
     plan_identity,
     validate_plan,
@@ -71,9 +71,14 @@ def _plan() -> dict:
 
 def test_canonical_identity_is_lowercase_sha256_and_stable() -> None:
     plan = _plan()
-    assert plan["plan_id"] == hashlib.sha256(
-        __import__("mncs_commons.verification_plan", fromlist=["canonical_plan_bytes"]).canonical_plan_bytes(plan)
-    ).hexdigest()
+    assert (
+        plan["plan_id"]
+        == hashlib.sha256(
+            __import__(
+                "mncs_commons.verification_plan", fromlist=["canonical_plan_bytes"]
+            ).canonical_plan_bytes(plan)
+        ).hexdigest()
+    )
     assert PLAN_ID_ALGORITHM.startswith("sha256(")
     assert validate_plan(plan)["plan_id"] == plan["plan_id"]
 
@@ -145,7 +150,9 @@ def test_family_routing_scope_distinguishes_selected_consumers_from_family_proof
     assert validate_plan(plan)["selection"]["routing_scope"] == "selected_repositories"
 
     invalid = _plan()
-    invalid["selection"].update(routing_scope="local", selected_repositories=["consumer"], available_repository_count=1)
+    invalid["selection"].update(
+        routing_scope="local", selected_repositories=["consumer"], available_repository_count=1
+    )
     invalid["plan_id"] = plan_identity(invalid)
     with pytest.raises(VerificationPlanError) as error:
         validate_plan(invalid)
