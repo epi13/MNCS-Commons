@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -15,6 +16,30 @@ from mncs_commons.compatibility import (
     resolve_contract,
 )
 from mncs_commons.validation import validate_record
+
+
+def test_producer_contract_snapshot_matches_the_in_code_registry() -> None:
+    root = Path(__file__).resolve().parents[1]
+    snapshot = json.loads(
+        (root / "compat" / "producer-contracts.json").read_text(encoding="utf-8")
+    )
+
+    assert snapshot["contracts"] == [contract.as_dict() for contract in contracts()]
+
+
+def test_forge_family_producer_snapshot_uses_the_canonical_repository_identity() -> None:
+    root = Path(__file__).resolve().parents[1]
+    snapshot = json.loads(
+        (root / "compat" / "family-record-producers.json").read_text(encoding="utf-8")
+    )
+    forge = [
+        contract
+        for contract in snapshot["contracts"]
+        if contract["producer"] == "mncs-forge"
+    ]
+
+    assert len(forge) == 1
+    assert forge[0]["sourceRepository"] == "mncs-forge"
 
 
 def test_fabric_execution_preserves_execution_and_unknown_authority() -> None:
