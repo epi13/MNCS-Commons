@@ -3,6 +3,40 @@
   "pressures": [
     {
       "affectedRepositories": [
+        "mncs-doc",
+        "mncs-doctor",
+        "mncs-environment",
+        "mncs-forge"
+      ],
+      "capability": "aliased-imported-function-call-resolution",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "module-resolution",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-632E33C13C1A",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-doctor"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Doctor projection provider cannot call an aliased imported function in the production module closure",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 4,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-language"
       ],
@@ -2852,10 +2886,10 @@
       "id": "MNCS-TOOLING-9FEE08F6756E",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-TOOLING-9FEE08F6756E--OBS-2E1CADC30948",
-        "observedAt": "2026-10-02T14:36:03Z",
+        "observationId": "MNCS-TOOLING-9FEE08F6756E--OBS-F68CE3D883E6",
+        "observedAt": "2026-10-02T22:10:18Z",
         "repository": "mncs-environment",
-        "summary": "Incremental observations now bind actual executable/compiler/embed bytes and effective stdlib file content. Build-origin/ABI and producer-specific fresh inventory/environment applicability remain unestablished; cross-session Test/Debug/CI reuse and shared remote dispatch remain deferred."
+        "summary": "Commons now owns provider build/execution provenance vocabulary and native equality admission. Real Automation artifacts are owner-reconciled through native Doctor eligibility and Forge retained execution; compiler and executor bytes, dependency content, ABI/configuration and fresh function inventory are bound. Compiler build origin and Test/Debug/CI producer subject/obligation/environment provenance remain unestablished; domain evidence reuse and shared external dispatch remain deferred."
       },
       "reporters": [
         "mncs-environment"
@@ -3114,10 +3148,10 @@
       "id": "MNCS-TOOLING-CC5E9CCFA538",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-TOOLING-CC5E9CCFA538--OBS-135AC2332B96",
-        "observedAt": "2026-10-02T14:39:02Z",
+        "observationId": "MNCS-TOOLING-CC5E9CCFA538--OBS-92AA38EB13A9",
+        "observedAt": "2026-10-02T22:10:18Z",
         "repository": "mncs-environment",
-        "summary": "Warm entry routing eliminates repeated discovery: zero Git/native/provider processes and zero logical Store puts. Profile now locates warm latency in Store opening/verified historical payloads and snapshot decoding. Highest snapshot revision is selected before JSON decoding; no Store byte verification is bypassed."
+        "summary": "Recoverable CAS-safe Environment selection index reduces unchanged entry from 10 to 4 high-level Store reads and approximately 2.2 to 1.7 seconds while retaining zero Git/native/process launches and Store writes. Store admission cost remains; resident boundaries currently reopen Store and consume feed/LS cursors through the same router. This does not resolve all continuous supervisor startup latency."
       },
       "reporters": [
         "mncs-environment",
@@ -3303,9 +3337,9 @@
       "PARTIALLY_RESOLVED": 16,
       "RESOLVED": 19,
       "STILL_REPRODUCES": 16,
-      "UNRECONCILED": 24
+      "UNRECONCILED": 25
     },
-    "unreconciled": 24
+    "unreconciled": 25
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

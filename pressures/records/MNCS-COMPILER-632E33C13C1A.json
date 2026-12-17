@@ -1,0 +1,49 @@
+{
+  "affectedRepositories": [
+    "mncs-doc",
+    "mncs-doctor",
+    "mncs-environment",
+    "mncs-forge"
+  ],
+  "capability": "aliased-imported-function-call-resolution",
+  "contentDigest": "sha256:4c02041f72f6c31e725eb91037cefd50bd314b6c12aa4800366accee60601ed9",
+  "discoveredAt": "2026-12-17T21:17:06Z",
+  "discoveredBy": "mncs-doctor",
+  "domain": "module-resolution",
+  "id": "MNCS-COMPILER-632E33C13C1A",
+  "identity": {
+    "capability": "aliased-imported-function-call-resolution",
+    "domain": "module-resolution",
+    "reproducerSignature": "mncs-doctor projection_provider.mncs imports doctor.projection.v1 as projection and calls projection.health through the exact declared Forge ProviderArtifact closure",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "diagnostic": "MNE131: call target does not resolve to a function in this module",
+    "signature": "mncs-doctor projection_provider.mncs imports doctor.projection.v1 as projection and calls projection.health through the exact declared Forge ProviderArtifact closure",
+    "steps": [
+      "Use the Doctor projection-health provider and its declared module closure at the recorded Doctor, Forge, and Language revisions.",
+      "Invoke the bound provider through Forge ProviderArtifact with bounded projection facts.",
+      "Compare the production closure result with the standalone doctor.projection.v1 health function call; do not treat the standalone result as closure verification."
+    ]
+  },
+  "requiredBehavior": "When compiling a declared multi-module provider closure, resolve a function imported under an alias at its consumer call site. If the provider closure is invalid, report a source-accurate diagnostic without presenting the capability as successful or blocking unrelated reconciliation without a recorded reason.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "campaignId": "cmp_ecosystem_convergence_20261214",
+    "completionEvent": "evt_9ec30ec2ddd93c4a",
+    "evidence": "outputs/mncs-ecosystem-convergence-2026-12-14/generation4-doctor-provider-failure-2026-12-17.json",
+    "followupEvidence": "outputs/mncs-ecosystem-convergence-2026-12-14/generation4-doctor-provider-followup-2026-12-17.json",
+    "kind": "exploratory-production-provider-evidence",
+    "providerRequestId": "req_7b5c3786e6bf4969bd4a0ea6069b5ae8e95efffa57fcef72"
+  },
+  "summary": "The Doctor projection-health implementation succeeds when its function is compiled and called as a standalone module with the existing Language binary. The declared production ProviderArtifact closure fails at the aliased call projection.health(...) with compiler diagnostic MNE131, ‘call target does not resolve to a function in this module’. Environment entry independently fails the structure and health provider calls. This is exploratory production evidence, not Generation 4 acceptance evidence.",
+  "target": "compiler",
+  "title": "Doctor projection provider cannot call an aliased imported function in the production module closure",
+  "version": "1"
+}
