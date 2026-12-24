@@ -1217,6 +1217,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance"
+      ],
+      "capability": "profile-019-4096-execution-and-iterate-bound",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "profile.sequence-and-iterate-bounds",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-510A137D824C",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-rights-provenance"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Profile 0.19 4096-capacity execution conformance unestablished and iterate ceiling capped at 1024",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-engine",
         "mncs-language",
         "mncs-web"
@@ -1714,6 +1747,39 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance"
+      ],
+      "capability": "compiled-backend-structured-artifact-effects",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.structured-artifact-effects",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-6EADB5B43079",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-rights-provenance"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Profile 0.18 structured_read/structured_write/structured_digest are bytecode-only",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2843,6 +2909,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance"
+      ],
+      "capability": "module-level-const-declarations",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "syntax.module-constants",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-CB28F5A4290B",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-rights-provenance"
+      ],
+      "revalidationRequired": true,
+      "severity": "moderate",
+      "status": "discovered",
+      "target": "language",
+      "title": "No module-level const declarations in MNCS source profile",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-store"
       ],
       "capability": "legacy.p1-015.no-unique-identity-issuance-primitive-objectid-serials-are-host-issued",
@@ -3347,9 +3446,9 @@
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 31,
       "STILL_REPRODUCES": 26,
-      "UNRECONCILED": 3
+      "UNRECONCILED": 6
     },
-    "unreconciled": 3
+    "unreconciled": 6
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "unresolved-language"

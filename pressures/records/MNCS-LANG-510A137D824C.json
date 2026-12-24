@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-language",
+    "mncs-rights-provenance"
+  ],
+  "capability": "profile-019-4096-execution-and-iterate-bound",
+  "contentDigest": "sha256:ce739d909b06a29a7ab212a6e8e1a453fa276074105d8d12ff5f0a9aae5da2f4",
+  "discoveredAt": "2026-12-24T05:00:00Z",
+  "discoveredBy": "mncs-rights-provenance",
+  "domain": "profile.sequence-and-iterate-bounds",
+  "id": "MNCS-LANG-510A137D824C",
+  "identity": {
+    "capability": "profile-019-4096-execution-and-iterate-bound",
+    "domain": "profile.sequence-and-iterate-bounds",
+    "reproducerSignature": "rp-phase1:profile-019.4096-and-iterate-bound.v1",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": "0.19",
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "signature": "rp-phase1:profile-019.4096-and-iterate-bound.v1",
+    "text": "Inspect mncs-language@6fc0a13 crates/mncs-codegen/src/matrix.rs:134,179 and docs/source-profile-0.19.md:28."
+  },
+  "requiredBehavior": "Establish executable cross-backend conformance for Profile 0.19 4096-element sequences/views and raise or parameterize the literal iterate bound above 1024 to match sequence capacity.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {
+    "nativeConversionBlocked": true
+  },
+  "sourceRef": {
+    "languageCommit": "6fc0a13",
+    "languageRepository": "mncs-language",
+    "path": "docs/phase-1-relational-responsibility-audit.md",
+    "repository": "mncs-rights-provenance"
+  },
+  "summary": "mncs-language@6fc0a13 crates/mncs-codegen/src/matrix.rs:134,179 marks sequence_capacity_4096_execution unestablished across backends, and docs/source-profile-0.19.md:28 keeps the literal iterate bound at 1024, forcing manual 4x/8x chunked loops for manifests, SPDX expressions, and multi-claim sets (also affects mncs-stdlib).",
+  "target": "language",
+  "title": "Profile 0.19 4096-capacity execution conformance unestablished and iterate ceiling capped at 1024",
+  "version": "1"
+}

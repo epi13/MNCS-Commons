@@ -18,6 +18,9 @@
     "backend.region-reclamation": [
       "MNCS-LANG-4219A56741DB"
     ],
+    "backend.structured-artifact-effects": [
+      "MNCS-LANG-6EADB5B43079"
+    ],
     "backend.wasm-address-typing": [
       "MNCS-LANG-4F3798658F55"
     ],
@@ -28,8 +31,14 @@
       "MNCS-LANG-4F28CEEA0AD8",
       "MNCS-LANG-5E290D20B90B"
     ],
+    "cli.executable-identity-collision": [
+      "MNCS-TOOLING-010FFDB287DD"
+    ],
     "compiler.artifact-export-contract": [
       "MNCS-LANG-59894A2D6A3D"
+    ],
+    "compiler.assurance": [
+      "MNCS-COMPILER-F37AD881B406"
     ],
     "control-flow.iteration": [
       "MNCS-COMPILER-0D3D67141BA4",
@@ -230,11 +239,17 @@
       "MNCS-TOOLING-D695B014F6DB",
       "MNCS-TOOLING-E920D54703E3"
     ],
+    "profile.sequence-and-iterate-bounds": [
+      "MNCS-LANG-510A137D824C"
+    ],
     "project-state": [
       "MNCS-TOOLING-5F08653EB2A6"
     ],
     "provider.admission": [
       "MNCS-RUNTIME-356BE27FB865"
+    ],
+    "syntax.module-constants": [
+      "MNCS-LANG-CB28F5A4290B"
     ],
     "test-execution": [
       "MNCS-TOOLING-06EB8DF14CC3"
@@ -251,6 +266,9 @@
     ],
     "tooling.event-delivery": [
       "MNCS-TOOLING-BAC23EF05BCC"
+    ],
+    "tooling.provider-runtime-binding": [
+      "MNCS-TOOLING-FB775D7FEC85"
     ],
     "tooling.resource-safety": [
       "MNCS-TOOLING-AB4AB0BDD168"

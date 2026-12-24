@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:6c3c32412dc9b9bfbc0efdfbe80b483d58193ba1e830976282c9d50348543784",
+  "evidence": [],
+  "id": "MNCS-LANG-6EADB5B43079--OBS-ECD0FDA9CC8E",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-24T05:00:00Z",
+  "pressureId": "MNCS-LANG-6EADB5B43079",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "rp-phase1:structured-artifact-effects.compiled-backends.v1",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "mncs-language crates/mncs-codegen/src/matrix.rs:166-181 marks structured_artifact_effects (structured_read, structured_write, structured_digest) realized only on mncs-research-bytecode and unsupported on portable-wasm, c11, llvm-ir, and cranelift (also relevant to mncs-vm).",
+  "version": "1",
+  "workaround": {}
+}

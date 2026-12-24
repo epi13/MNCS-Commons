@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-language",
+    "mncs-rights-provenance"
+  ],
+  "capability": "module-level-const-declarations",
+  "contentDigest": "sha256:41d63aa2199c1218f3091eef3e522d5469afa6b8ecf47fa94fb4ccaab8a3fbe2",
+  "discoveredAt": "2026-12-24T05:00:00Z",
+  "discoveredBy": "mncs-rights-provenance",
+  "domain": "syntax.module-constants",
+  "id": "MNCS-LANG-CB28F5A4290B",
+  "identity": {
+    "capability": "module-level-const-declarations",
+    "domain": "syntax.module-constants",
+    "reproducerSignature": "rp-phase1:syntax.module-level-const.v1",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": "0.19",
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "signature": "rp-phase1:syntax.module-level-const.v1",
+    "text": "See mncs-rights-provenance docs/language-findings.md LF-3 and mncs-language@6fc0a13 crates/mncs-syntax/src/source.rs."
+  },
+  "requiredBehavior": "Support typed module-level const NAME: T = expr; items so native Rights & Provenance modules (validation, governance, policy, claims) can declare named constants without boilerplate or SSA bloat.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "moderate",
+  "signals": {
+    "nativeConversionBlocked": true
+  },
+  "sourceRef": {
+    "languageCommit": "6fc0a13",
+    "languageRepository": "mncs-language",
+    "path": "docs/language-findings.md",
+    "repository": "mncs-rights-provenance"
+  },
+  "summary": "Re-verification of LF-3 against mncs-language@6fc0a13 confirms top-level items still omit module-level const declarations; normative cores (rights_policy.mncs, rights_claims.mncs, rights_agent_governance.mncs) must inline magic integer tables or helper functions.",
+  "target": "language",
+  "title": "No module-level const declarations in MNCS source profile",
+  "version": "1"
+}

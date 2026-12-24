@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:43eac557fbd1071825ce6dc688d9cd174f17779fce84b64f0f0fd0436906cfb1",
+  "evidence": [],
+  "id": "MNCS-LANG-510A137D824C--OBS-52C52DEF8B6C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-24T05:00:00Z",
+  "pressureId": "MNCS-LANG-510A137D824C",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "rp-phase1:profile-019.4096-and-iterate-bound.v1",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "mncs-language@6fc0a13 crates/mncs-codegen/src/matrix.rs:134,179 marks sequence_capacity_4096_execution unestablished across backends, and docs/source-profile-0.19.md:28 keeps the literal iterate bound at 1024, forcing manual 4x/8x chunked loops for manifests, SPDX expressions, and multi-claim sets (also affects mncs-stdlib).",
+  "version": "1",
+  "workaround": {}
+}

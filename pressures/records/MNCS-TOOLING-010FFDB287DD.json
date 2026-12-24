@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "machine-native-complexity-standard",
+    "mncs-environment",
+    "mncs-language",
+    "mncs-rights-provenance"
+  ],
+  "capability": "disambiguated-language-vs-standard-mncs-cli",
+  "contentDigest": "sha256:728d8d9bae709bbf002f980fe652efb469d636653927d7f8aac2f80a4f66c19f",
+  "discoveredAt": "2026-12-24T05:00:00Z",
+  "discoveredBy": "mncs-rights-provenance",
+  "domain": "cli.executable-identity-collision",
+  "id": "MNCS-TOOLING-010FFDB287DD",
+  "identity": {
+    "capability": "disambiguated-language-vs-standard-mncs-cli",
+    "domain": "cli.executable-identity-collision",
+    "reproducerSignature": "rp-phase1:tooling.path-mncs-binary-collision.v1",
+    "target": "tooling"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "signature": "rp-phase1:tooling.path-mncs-binary-collision.v1",
+    "text": "Run python3 scripts/audit_ecosystem_relations.py in mncs-rights-provenance or python3 -m pytest tests/test_claims.py without MNCS_BIN set when /home/epi13/.local/bin/mncs is installed."
+  },
+  "requiredBehavior": "Disambiguate executable identities or bind exact toolchain artifact paths through Environment so consumers (license_action_runtime.py, tests/test_claims.py, mncs-env enter) never invoke the Standard CLI when expecting the Language compiler CLI.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {
+    "correctness": true
+  },
+  "sourceRef": {
+    "path": "evidence/phase-1-relational-responsibility-audit-20261224.json",
+    "repository": "mncs-rights-provenance"
+  },
+  "summary": "/home/epi13/.local/bin/mncs resolves to the Python machine-native-complexity-standard CLI (commands: init, validate, validate-bundle, ...) rather than the mncs-language compiler CLI (experiment run). On default PATH without MNCS_BIN, mncs-env enter silently degrades rights.action_guidance to partial (Native action classification unavailable) and pytest tests/test_claims.py fails 3/7 live tests.",
+  "target": "tooling",
+  "title": "PATH mncs binary name collision between Standard Python CLI and Language compiler CLI",
+  "version": "1"
+}

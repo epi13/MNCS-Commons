@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:1a7afeda2e56621ae22217c616117c799b498968c5fab1bf8360abc5d2e75093",
+  "evidence": [],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-8EF4BE534CB1",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-24T05:00:00Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "rp-phase1:syntax.module-level-const.v1",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "Re-verification of LF-3 against mncs-language@6fc0a13 confirms top-level items still omit module-level const declarations; normative cores (rights_policy.mncs, rights_claims.mncs, rights_agent_governance.mncs) must inline magic integer tables or helper functions.",
+  "version": "1",
+  "workaround": {}
+}

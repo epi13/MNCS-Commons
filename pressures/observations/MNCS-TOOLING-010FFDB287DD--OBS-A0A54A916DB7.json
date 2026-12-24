@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c3e1b2b24cd262bbd257efebd2e2ad51a13538a39cbbbaad024df60dd0120536",
+  "evidence": [],
+  "id": "MNCS-TOOLING-010FFDB287DD--OBS-A0A54A916DB7",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-24T05:00:00Z",
+  "pressureId": "MNCS-TOOLING-010FFDB287DD",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "rp-phase1:tooling.path-mncs-binary-collision.v1",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "/home/epi13/.local/bin/mncs resolves to the Python machine-native-complexity-standard CLI (commands: init, validate, validate-bundle, ...) rather than the mncs-language compiler CLI (experiment run). On default PATH without MNCS_BIN, mncs-env enter silently degrades rights.action_guidance to partial (Native action classification unavailable) and pytest tests/test_claims.py fails 3/7 live tests.",
+  "version": "1",
+  "workaround": {}
+}
