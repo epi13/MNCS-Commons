@@ -1,6 +1,6 @@
 """Rights & Provenance adapters: retain findings without inventing policy.
 
-These adapters project mncs-rights-provenance artifacts (v0.2 evidence
+These adapters project mncs-rights-provenance artifacts (v0.2 evidence, Forge v0.3 license
 records, validator reports) into inert Commons records so institutional
 reasoning about rights/provenance can be retained, related, and superseded
 using the standard family-record machinery.
@@ -12,6 +12,8 @@ active release decisions; use ``RelationType.SUPERSEDES`` and lifecycle states.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any, Mapping
 
 from ..models import Diagnostic
@@ -24,6 +26,38 @@ RIGHTS_VALIDATOR_OUTCOMES = frozenset(
 )
 
 
+def _forge_digest(value: object) -> str:
+    """Forge local JSON identity; never reinterpret it as an RP manifest ID."""
+    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False,
+                     separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _forge_license_matches(record: Mapping[str, Any], subject: str) -> bool:
+    # Validate the projection inputs and both producer identities. This
+    # establishes internal consistency only, never issuer authentication.
+    try:
+        identity = {k: record[k] for k in ("schema_version", "subject", "scan_inputs")}
+        key = "mncs-forge://license-evidence/" + _forge_digest(identity)[:32]
+        payload = {k: v for k, v in record.items() if k != "content_digest"}
+        return (
+            record["kind"] == "forge-analysis" and record["evidence_id"] == key
+            and record["producer"] == {"producer": "mncs-forge", "recordKind": "LicenseEvidence",
+                                       "schemaVersion": "0.3.0", "stableId": key}
+            and isinstance(record["subject"]["artifact_refs"], list)
+            and any(isinstance(ref, dict) and ref.get("id") == subject
+                    and ref.get("role") == "subject" for ref in record["subject"]["artifact_refs"])
+            and isinstance(record["context"]["timestamp"], str)
+            and all(isinstance(record[k], list) and all(isinstance(v, dict) for v in record[k])
+                    for k in ("scan_inputs", "observations", "claims"))
+            and bool(record["scan_inputs"]) and bool(record["claims"])
+            and isinstance(record["limitations"], list)
+            and record["content_digest"] == "sha256:" + _forge_digest(payload)
+        )
+    except (KeyError, TypeError, ValueError, RecursionError):
+        return False
+
+
 def from_rights_evidence_record(
     record: Mapping[str, Any],
     *,
@@ -34,14 +68,20 @@ def from_rights_evidence_record(
 ) -> AdapterResult:
     """Project an mncs-rights-provenance evidence record into an Observation.
 
-    The observation summary names the producer and claim kinds; claim content
-    is preserved in details verbatim. No confidence is upgraded: a claim with
+    The observation retains the producer and claim kinds. The original record
+    stays with its producer. No confidence is upgraded: a claim with
     ``insufficient-evidence`` stays unknown in Commons terms.
     """
 
     diagnostics: list[Diagnostic] = []
     schema_version = str(record.get("schema_version") or "")
-    if schema_version not in RIGHTS_EVIDENCE_SCHEMA_VERSIONS:
+    if schema_version == "0.3.0":
+        if not _forge_license_matches(record, subject_identity):
+            return AdapterResult(None, (Diagnostic(
+                "INVALID_FORGE_LICENSE_EVIDENCE", "evidence_id",
+                "expected internally consistent Forge license evidence 0.3.0",
+            ),), schema_version, recognized=True, unresolved_fields=("evidence_id",))
+    elif schema_version not in RIGHTS_EVIDENCE_SCHEMA_VERSIONS:
         diagnostics.append(
             Diagnostic(
                 "UNKNOWN_RIGHTS_SCHEMA_VERSION",
@@ -104,6 +144,9 @@ def from_rights_evidence_record(
         "rightsClaimKinds": claim_kinds,
         "rightsInsufficientEvidenceClaims": insufficient,
     }
+    if schema_version == "0.3.0":
+        details["forgeContentDigest"] = record["content_digest"]
+        details["forgeDigestProfile"] = "forge-local-json"
     if isinstance(record.get("limitations"), list):
         details["rightsLimitations"] = [str(item) for item in record["limitations"]]
 

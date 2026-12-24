@@ -85,3 +85,31 @@ def test_validator_report_summary_is_bounded_and_historical() -> None:
 
     bogus = rights_finding_summary({"outcome": "definitely-fine"})
     assert bogus["outcome"] == "invalid"
+
+
+def test_forge_license_source_binding_and_tamper():
+    import json
+    from pathlib import Path
+    fixture = Path(__file__).parent / "fixtures/forge-license-phase-iid.json"
+    evidence = json.loads(fixture.read_text())
+    def project():
+        return from_rights_evidence_record(evidence, subject_identity="project:fixture")
+    result = project()
+    assert result.record["details"]["forgeContentDigest"] == evidence["content_digest"]
+    assert result.record["details"]["outcome"] == "UNKNOWN"
+    assert result.record["details"]["claimVerificationStatus"] == "UNKNOWN"
+    evidence["claims"][0]["statement"] = "altered"
+    assert project().record is None
+    evidence = json.loads(fixture.read_text())
+    evidence["producer"]["stableId"] = "another"
+    assert project().record is None
+    evidence = dict(evidence_record(), schema_version="0.3.0")
+    assert project().record is None
+
+
+def test_forge_license_requires_the_bound_subject():
+    import json
+    from pathlib import Path
+    fixture = Path(__file__).parent / "fixtures/forge-license-phase-iid.json"
+    record = json.loads(fixture.read_text())
+    assert from_rights_evidence_record(record, subject_identity="project:other").record is None

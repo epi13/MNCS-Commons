@@ -1,0 +1,93 @@
+{
+  "schema_version": "0.3.0",
+  "evidence_id": "mncs-forge://license-evidence/11af2e1fca7c9caff2884c22f4288002",
+  "kind": "forge-analysis",
+  "producer": {
+    "producer": "mncs-forge",
+    "recordKind": "LicenseEvidence",
+    "schemaVersion": "0.3.0",
+    "stableId": "mncs-forge://license-evidence/11af2e1fca7c9caff2884c22f4288002"
+  },
+  "subject": {
+    "artifact_refs": [
+      {
+        "id": "project:fixture",
+        "role": "subject"
+      }
+    ]
+  },
+  "scan_inputs": [
+    {
+      "path": "pyproject.toml",
+      "status": "observed",
+      "resolved_path": "pyproject.toml",
+      "sha256": "dd14700b0d0cd97e1fad75ebed5f2737191ccd5191c26f5482717fa813b5e56c",
+      "byte_length": 24
+    },
+    {
+      "path": "package.json",
+      "status": "absent"
+    },
+    {
+      "path": "LICENSE",
+      "status": "absent"
+    },
+    {
+      "path": "LICENSE.md",
+      "status": "absent"
+    },
+    {
+      "path": "LICENSE.txt",
+      "status": "absent"
+    },
+    {
+      "path": "COPYING",
+      "status": "absent"
+    },
+    {
+      "path": "COPYING.txt",
+      "status": "absent"
+    },
+    {
+      "path": "NOTICE",
+      "status": "absent"
+    }
+  ],
+  "observations": [
+    {
+      "name": "pyproject.toml_license_declaration",
+      "value": {
+        "raw": "MIT",
+        "truncated": false
+      },
+      "source_ref": {
+        "path": "pyproject.toml",
+        "resolved_path": "pyproject.toml",
+        "sha256": "dd14700b0d0cd97e1fad75ebed5f2737191ccd5191c26f5482717fa813b5e56c",
+        "byte_length": 24,
+        "selector": "/project/license"
+      },
+      "observed_at": "2026-12-24T16:34:45Z"
+    }
+  ],
+  "claims": [
+    {
+      "claim_type": "license-declaration",
+      "statement": "pyproject.toml declares license metadata (MIT). Forge records the declaration without validating its authority or legal effect.",
+      "confidence": "observed-declaration",
+      "value": "MIT",
+      "supporting_observations": [
+        "pyproject.toml_license_declaration"
+      ]
+    }
+  ],
+  "context": {
+    "timestamp": "2026-12-24T16:34:45Z"
+  },
+  "limitations": [
+    "Keyword heuristics identify candidates, not verified license terms.",
+    "Metadata declarations are evidence supplied to Forge, not independent legal review.",
+    "Forge does not validate SPDX expression syntax or determine copyrightability, ownership, or compatibility."
+  ],
+  "content_digest": "sha256:93e19a3064c5ba335a40f29d87ed2dce79d930a69ce129a9854e6a09bb659c79"
+}
