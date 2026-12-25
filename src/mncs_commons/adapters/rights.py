@@ -20,10 +20,22 @@ from ..models import Diagnostic
 from ._common import observation_from_external
 from .contracts import AdapterResult
 
-RIGHTS_EVIDENCE_SCHEMA_VERSIONS = frozenset({"0.2.0"})
+RIGHTS_EVIDENCE_SCHEMA_VERSIONS = frozenset({"0.2.0", "0.3.0"})
+SUPPORTED_EVIDENCE_SCHEMA_VERSIONS = RIGHTS_EVIDENCE_SCHEMA_VERSIONS
 RIGHTS_VALIDATOR_OUTCOMES = frozenset(
     {"pass", "pass-with-findings", "review-required", "blocked", "invalid"}
 )
+
+
+def _is_forge_license_evidence(record: Mapping[str, Any]) -> bool:
+    producer = record.get("producer")
+    if isinstance(producer, Mapping):
+        if (
+            producer.get("producer") == "mncs-forge"
+            or producer.get("recordKind") == "LicenseEvidence"
+        ):
+            return True
+    return record.get("kind") == "forge-analysis"
 
 
 def _forge_digest(value: object) -> str:
@@ -75,13 +87,7 @@ def from_rights_evidence_record(
 
     diagnostics: list[Diagnostic] = []
     schema_version = str(record.get("schema_version") or "")
-    if schema_version == "0.3.0":
-        if not _forge_license_matches(record, subject_identity):
-            return AdapterResult(None, (Diagnostic(
-                "INVALID_FORGE_LICENSE_EVIDENCE", "evidence_id",
-                "expected internally consistent Forge license evidence 0.3.0",
-            ),), schema_version, recognized=True, unresolved_fields=("evidence_id",))
-    elif schema_version not in RIGHTS_EVIDENCE_SCHEMA_VERSIONS:
+    if schema_version not in RIGHTS_EVIDENCE_SCHEMA_VERSIONS:
         diagnostics.append(
             Diagnostic(
                 "UNKNOWN_RIGHTS_SCHEMA_VERSION",
@@ -96,6 +102,47 @@ def from_rights_evidence_record(
             recognized=True,
             unresolved_fields=("schema_version",),
         )
+
+    is_forge_license = _is_forge_license_evidence(record)
+    if is_forge_license and schema_version == "0.3.0":
+        if not _forge_license_matches(record, subject_identity):
+            return AdapterResult(
+                None,
+                (
+                    Diagnostic(
+                        "INVALID_FORGE_LICENSE_EVIDENCE",
+                        "evidence_id",
+                        "expected internally consistent Forge license evidence 0.3.0",
+                    ),
+                ),
+                schema_version,
+                recognized=True,
+                unresolved_fields=("evidence_id",),
+            )
+    else:
+        producer_meta = record.get("producer")
+        if isinstance(producer_meta, Mapping):
+            declared_producer_version = producer_meta.get("schemaVersion")
+            if (
+                declared_producer_version is not None
+                and str(declared_producer_version) != schema_version
+            ):
+                return AdapterResult(
+                    None,
+                    (
+                        Diagnostic(
+                            "RIGHTS_SCHEMA_VERSION_MISMATCH",
+                            "producer.schemaVersion",
+                            (
+                                f"record schema_version {schema_version!r} disagrees with "
+                                f"producer.schemaVersion {declared_producer_version!r}"
+                            ),
+                        ),
+                    ),
+                    schema_version,
+                    recognized=True,
+                    unresolved_fields=("schema_version", "producer.schemaVersion"),
+                )
 
     evidence_id = record.get("evidence_id")
     if not isinstance(evidence_id, str) or not evidence_id:
@@ -143,10 +190,17 @@ def from_rights_evidence_record(
         "rightsEvidenceId": evidence_id,
         "rightsClaimKinds": claim_kinds,
         "rightsInsufficientEvidenceClaims": insufficient,
+        "rightsSchemaNegotiation": {
+            "schemaVersion": schema_version,
+            "profile": "forge-license-0.3" if (is_forge_license and schema_version == "0.3.0") else f"rights-evidence-{schema_version}",
+            "supportedVersions": sorted(RIGHTS_EVIDENCE_SCHEMA_VERSIONS),
+        },
     }
-    if schema_version == "0.3.0":
+    if is_forge_license and schema_version == "0.3.0":
         details["forgeContentDigest"] = record["content_digest"]
         details["forgeDigestProfile"] = "forge-local-json"
+    elif isinstance(record.get("content_digest"), str) and record["content_digest"]:
+        details["rightsContentDigest"] = record["content_digest"]
     if isinstance(record.get("limitations"), list):
         details["rightsLimitations"] = [str(item) for item in record["limitations"]]
 
@@ -236,6 +290,7 @@ def independence_from_participant_assertion(
 __all__ = [
     "PARTICIPANT_ASSERTION_VERSIONS",
     "RIGHTS_EVIDENCE_SCHEMA_VERSIONS",
+    "SUPPORTED_EVIDENCE_SCHEMA_VERSIONS",
     "from_rights_evidence_record",
     "independence_from_participant_assertion",
     "rights_finding_summary",
