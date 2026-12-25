@@ -1,0 +1,43 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "58519d2538074fdabb12bbc135284ce972bbaa23"
+  },
+  "contentDigest": "sha256:bf3eb4f6141ffff658d2e3284a8ab25e205b3a7a212642d261620db2cfea724b",
+  "evidence": [
+    {
+      "id": "mncs-doctor:phase4c:nested-bounded-seq",
+      "kind": "test",
+      "ref": "mncs-doctor/mncs/doctor/discovery.mncs",
+      "status": "PASS",
+      "summary": "Fixed-width [byte; 64] workaround passes all 166 doctor tests on mncs-portable-wasm-mvp."
+    }
+  ],
+  "id": "MNCS-COMPILER-F124E232DEB3--OBS-283CBA687878",
+  "kind": "observation",
+  "languageProfile": "0.18",
+  "metadata": {},
+  "observedAt": "2026-12-24T15:45:00Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "repository": "mncs-doctor",
+  "reproduction": {
+    "instructions": "Compile doctor.discovery.v1 with TextView { bytes: [byte; up_to 64], length: u64 } to mncs-portable-wasm-mvp and run family-corpus.json discovery vectors.",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "commit": "8344c56",
+    "path": "mncs/doctor/discovery.mncs"
+  },
+  "summary": "doctor.discovery.v1::file_class returned FileClass.Ignore instead of FileClass.Source on WASM/Cranelift/C11 when TextView.bytes used [byte; up_to 64]; changing to fixed [byte; 64] passed 100% across all backends.",
+  "version": "1",
+  "workaround": {
+    "active": true,
+    "description": "Replaced [byte; up_to 64] with fixed-width padded [byte; 64] in TextView (matching architecture.mncs Text64).",
+    "locations": [
+      "mncs-doctor/mncs/doctor/discovery.mncs",
+      "mncs-doctor/mncs/doctor_family.mncs"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "58519d2538074fdabb12bbc135284ce972bbaa23"
+  },
+  "contentDigest": "sha256:889b2b57de6d9457e3a6e9553c364da88da02f8bde32ac45e9a174ceaef3e886",
+  "evidence": [
+    {
+      "id": "mncs-rights-provenance:phase4b:p-gen9-vm-02",
+      "kind": "test",
+      "ref": "mncs-vm/src/bin/mncs-vm.rs",
+      "status": "PASS",
+      "summary": "FactMemoProvider and serve/batch --provider tests pass; ed25519_verify CLI provider remains Gen 9 follow-up."
+    }
+  ],
+  "id": "MNCS-RUNTIME-EE3586E7680D--OBS-66B288F39C34",
+  "kind": "observation",
+  "languageProfile": "0.18",
+  "metadata": {},
+  "observedAt": "2026-12-24T15:45:00Z",
+  "pressureId": "MNCS-RUNTIME-EE3586E7680D",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "Inspect load_capabilities_with_artifact in mncs-vm/src/bin/mncs-vm.rs for supported provider schemas.",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "commit": "dc860c3",
+    "path": "src/mncs_rights_provenance/provider.py"
+  },
+  "summary": "mncs-vm serve/batch now support --provider CAP=FILE and FactMemoProvider, while Ed25519 signature verification stays in host cryptography adapter until ed25519_verify provider and output typing land.",
+  "version": "1",
+  "workaround": {
+    "active": true,
+    "description": "Host provider.py performs Ed25519 verification before feeding verified facts to retained mncs-vm serve.",
+    "locations": [
+      "mncs-rights-provenance/src/mncs_rights_provenance/provider.py"
+    ]
+  }
+}

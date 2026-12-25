@@ -323,27 +323,31 @@ fn profile_matches(row: PressureQueryRow, wanted: [byte; up_to 256]) -> (result:
     return found;
 }
 
-fn pressure_matches(row: PressureQueryRow, filter: PressureQueryFilter) -> (result: bool) {
-    let status: PressureStatus = pressure_lifecycle_status(row);
+fn pressure_matches_item(row: PressureQueryRow, item: PressureQueryItem, filter: PressureQueryFilter) -> (result: bool) {
+    let status: PressureStatus = item.status;
     let status_ok: bool = !filter.status_enabled || pressure_status_code(status) == pressure_status_code(filter.status);
-    let target_ok: bool = !filter.target_enabled || pressure_target_code(row.target) == pressure_target_code(filter.target);
-    let domain_ok: bool = !filter.domain_enabled || bytes_equal(row.domain_identity, filter.domain_identity);
-    let severity_ok: bool = severity_matches(filter.severities, row.severity);
+    let target_ok: bool = !filter.target_enabled || pressure_target_code(item.target) == pressure_target_code(filter.target);
+    let domain_ok: bool = !filter.domain_enabled || bytes_equal(item.domain_identity, filter.domain_identity);
+    let severity_ok: bool = severity_matches(filter.severities, item.severity);
     let repository_ok: bool = !filter.repository_enabled
-        || contains_repository(row.affected_repositories, filter.repository_identity)
-        || contains_repository(row.reporters, filter.repository_identity);
-    let unresolved_ok: bool = !filter.unresolved || status_unresolved(status);
-    let multi_repository_ok: bool = !filter.multi_repository || row.affected_repositories.len >= 2;
+        || contains_repository(item.affected_repositories, filter.repository_identity)
+        || contains_repository(item.reporters, filter.repository_identity);
+    let unresolved_ok: bool = !filter.unresolved || item.unresolved;
+    let multi_repository_ok: bool = !filter.multi_repository || item.affected_repositories.len >= 2;
     let awaiting_verification_ok: bool = !filter.awaiting_verification || pressure_status_code(status) == 4;
     let workaround_ok: bool = !filter.workaround_active || row.workaround_active;
     let profile_ok: bool = !filter.language_profile_enabled || profile_matches(row, filter.language_profile);
-    let rust_ok: bool = !filter.rust_fallback || row.fallback_rust;
-    let python_ok: bool = !filter.python_fallback || row.fallback_python;
-    let revalidation_required: bool = status_unresolved(status) && !row.current_validation;
-    let revalidation_ok: bool = !filter.needs_revalidation || revalidation_required;
+    let rust_ok: bool = !filter.rust_fallback || item.fallback_rust;
+    let python_ok: bool = !filter.python_fallback || item.fallback_python;
+    let revalidation_ok: bool = !filter.needs_revalidation || item.revalidation_required;
     return status_ok && target_ok && domain_ok && severity_ok && repository_ok
         && unresolved_ok && multi_repository_ok && awaiting_verification_ok
         && workaround_ok && profile_ok && rust_ok && python_ok && revalidation_ok;
+}
+
+fn pressure_matches(row: PressureQueryRow, filter: PressureQueryFilter) -> (result: bool) {
+    let item: PressureQueryItem = query_item(row);
+    return pressure_matches_item(row, item, filter);
 }
 
 fn query_item(row: PressureQueryRow) -> (result: PressureQueryItem) {
@@ -427,13 +431,13 @@ fn finish_query(builder: PressureQueryBuilder) -> (result: PressureQueryResult) 
 fn query_pressure_rows(request: PressureQueryRequest) -> (result: PressureQueryResult) {
     iterate i over request.rows carrying builder: PressureQueryBuilder = empty_query_builder() {
         let row: PressureQueryRow = request.rows[i];
-        next builder = push_query_item(builder, query_item(row), pressure_matches(row, request.filter));
+        let item: PressureQueryItem = query_item(row);
+        next builder = push_query_item(builder, item, pressure_matches_item(row, item, request.filter));
     }
     return finish_query(builder);
 }
 
-fn pressure_view_matches(row: PressureQueryRow, selector: PressureViewSelector) -> (result: bool) {
-    let item: PressureQueryItem = query_item(row);
+fn pressure_view_matches_item(item: PressureQueryItem, selector: PressureViewSelector) -> (result: bool) {
     return match selector {
         UNRESOLVED_LANGUAGE => pressure_target_code(item.target) == 0 && item.unresolved,
         BLOCKING => pressure_severity_code(item.severity) <= 2,
@@ -446,13 +450,18 @@ fn pressure_view_matches(row: PressureQueryRow, selector: PressureViewSelector) 
     };
 }
 
+fn pressure_view_matches(row: PressureQueryRow, selector: PressureViewSelector) -> (result: bool) {
+    return pressure_view_matches_item(query_item(row), selector);
+}
+
 fn query_pressure_view(request: PressureViewRequest) -> (result: PressureQueryResult) {
     iterate i over request.rows carrying builder: PressureQueryBuilder = empty_query_builder() {
         let row: PressureQueryRow = request.rows[i];
+        let item: PressureQueryItem = query_item(row);
         next builder = push_query_item(
             builder,
-            query_item(row),
-            pressure_view_matches(row, request.selector)
+            item,
+            pressure_view_matches_item(item, request.selector)
         );
     }
     return finish_query(builder);

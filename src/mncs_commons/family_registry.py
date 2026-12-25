@@ -176,16 +176,8 @@ def _repository_from_url(value: object) -> str | None:
     return f"{parts[0]}/{parts[1].removesuffix('.git')}"
 
 
-def canonical_project_identity(value: object) -> dict[str, str] | None:
-    """Resolve repository spellings and source aliases to one family identity."""
-
-    if not isinstance(value, str) or not value.strip():
-        return None
-    submitted = value.strip()
-    repository = _repository_from_url(submitted)
-    if repository is None and submitted.count("/") == 1:
-        repository = submitted.removesuffix(".git")
-    candidate = (repository or submitted).lower()
+def _build_canonical_alias_index() -> dict[str, tuple[str, str]]:
+    index: dict[str, tuple[str, str]] = {}
     for project_id, expected_repository in CANONICAL_FAMILY.items():
         aliases = {
             project_id,
@@ -198,13 +190,33 @@ def canonical_project_identity(value: object) -> dict[str, str] | None:
                 if target == project_id
             ),
         }
-        if candidate in {alias.lower() for alias in aliases}:
-            return {
-                "projectId": project_id,
-                "repository": expected_repository,
-                "submitted": submitted,
-            }
-    return None
+        for alias in aliases:
+            index[alias.lower()] = (project_id, expected_repository)
+    return index
+
+
+_CANONICAL_ALIAS_INDEX = _build_canonical_alias_index()
+
+
+def canonical_project_identity(value: object) -> dict[str, str] | None:
+    """Resolve repository spellings and source aliases to one family identity."""
+
+    if not isinstance(value, str) or not value.strip():
+        return None
+    submitted = value.strip()
+    repository = _repository_from_url(submitted)
+    if repository is None and submitted.count("/") == 1:
+        repository = submitted.removesuffix(".git")
+    candidate = (repository or submitted).lower()
+    hit = _CANONICAL_ALIAS_INDEX.get(candidate)
+    if hit is None:
+        return None
+    project_id, expected_repository = hit
+    return {
+        "projectId": project_id,
+        "repository": expected_repository,
+        "submitted": submitted,
+    }
 
 
 def validate_family_sources(

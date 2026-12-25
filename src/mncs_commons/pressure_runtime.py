@@ -68,6 +68,57 @@ def _source_tree_stamp(root: Path) -> tuple[tuple[str, tuple[int, int, int, int,
                  for path in sorted(root.rglob("*.mncs")) if path.is_file())
 
 
+def _select_embed_library_path(checkout: Path) -> Path | None:
+    requested = os.environ.get("MNCS_EMBED_LIBRARY")
+    candidates = [Path(requested).expanduser()] if requested else []
+    for profile in ("release", "debug"):
+        candidates.extend(
+            checkout / "target" / profile / name
+            for name in ("libmncs_embed.so", "libmncs_embed.dylib", "mncs_embed.dll")
+        )
+    return next((path for path in candidates if path.is_file()), None)
+
+
+def _select_compiler_binary(checkout: Path) -> Path:
+    for profile in ("release", "debug"):
+        candidate = checkout / "target" / profile / "mncs"
+        if candidate.is_file():
+            return candidate
+    return checkout / "target" / "debug" / "mncs"
+
+
+def _digest_file_cached(path: Path) -> str:
+    """Stat-verified SHA-256 cache for large immutable toolchain binaries."""
+    resolved = path.resolve()
+    stamp = _runtime_file_stamp(resolved)
+    if stamp is None:
+        return _digest_file(resolved)
+    cache_path = _cache_root() / "binary-digests-v1.json"
+    entries: dict[str, Any] = {}
+    try:
+        raw = json.loads(cache_path.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            entries = raw
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        entries = {}
+    key = str(resolved)
+    cached = entries.get(key)
+    if (
+        isinstance(cached, dict)
+        and cached.get("stamp") == list(stamp)
+        and isinstance(cached.get("sha256"), str)
+        and len(cached["sha256"]) == 64
+    ):
+        return cached["sha256"]
+    digest = _digest_file(resolved)
+    entries[key] = {"stamp": list(stamp), "sha256": digest}
+    try:
+        _atomic_cache_write(cache_path, json.dumps(entries, sort_keys=True).encode("utf-8"))
+    except OSError:
+        pass
+    return digest
+
+
 def _runtime_stamp(checkout: Path, source: Path,
                    source_digest: str) -> tuple[Any, ...]:
     """Cheaply notice selected compiler/runtime and library-root replacement.
@@ -78,16 +129,8 @@ def _runtime_stamp(checkout: Path, source: Path,
     selected_stdlib = Path(os.environ.get(
         "MNCS_STDLIB_ROOT", str(checkout.parent / "mncs-stdlib")
     )).expanduser()
-    embed_candidates = []
-    requested = os.environ.get("MNCS_EMBED_LIBRARY")
-    if requested:
-        embed_candidates.append(Path(requested).expanduser())
-    embed_candidates.extend(
-        checkout / "target" / "debug" / name
-        for name in ("libmncs_embed.so", "libmncs_embed.dylib", "mncs_embed.dll")
-    )
-    embed_path = next((path for path in embed_candidates if path.is_file()),
-                      embed_candidates[0] if embed_candidates else Path(""))
+    embed_path = _select_embed_library_path(checkout) or (checkout / "target" / "debug" / "libmncs_embed.so")
+    compiler_path = _select_compiler_binary(checkout)
     library_root = (selected_stdlib / "library"
                     if (selected_stdlib / "library").is_dir()
                     else selected_stdlib)
@@ -99,8 +142,8 @@ def _runtime_stamp(checkout: Path, source: Path,
     return (
         str(checkout.resolve()),
         source_digest,
-        str(checkout / "target" / "debug" / "mncs"),
-        _runtime_file_stamp(checkout / "target" / "debug" / "mncs"),
+        str(compiler_path),
+        _runtime_file_stamp(compiler_path),
         str(embed_path),
         _runtime_file_stamp(embed_path),
         str(library_root.resolve()),
@@ -111,6 +154,21 @@ def _runtime_stamp(checkout: Path, source: Path,
         os.environ.get("MNCS_PROFILE"),
         os.environ.get("MNCS_SOURCE_PROFILE"),
     )
+
+
+def pressure_kernel_stamp_identity() -> str | None:
+    """Fast deterministic stamp over toolchain/source inputs without loading libmncs_embed."""
+    checkout = find_toolchain()
+    if checkout is None:
+        return None
+    source = Path(__file__).resolve().parent / "mesh" / "mncs" / "commons" / "pressure" / "lifecycle.mncs"
+    if not source.is_file():
+        return None
+    source_digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    stamp = _runtime_stamp(checkout, source, source_digest)
+    return "sha256:" + hashlib.sha256(
+        json.dumps(stamp, default=str, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
 
 def _read_cached_artifact(cache_directory: Path, input_identity: str) -> bytes | None:
@@ -126,10 +184,6 @@ def _read_cached_artifact(cache_directory: Path, input_identity: str) -> bytes |
             or receipt.get("input_identity") != input_identity
             or len(artifact) > _MAX_CACHED_ARTIFACT_BYTES
             or receipt.get("artifact_sha256") != hashlib.sha256(artifact).hexdigest()):
-        return None
-    try:
-        json.loads(artifact)
-    except (UnicodeDecodeError, json.JSONDecodeError):
         return None
     return artifact
 
@@ -170,47 +224,41 @@ class _EmbedRuntime:
 
     @staticmethod
     def _load_library(checkout: Path) -> ctypes.CDLL:
-        requested = os.environ.get("MNCS_EMBED_LIBRARY")
-        candidates = [Path(requested)] if requested else []
-        candidates.extend(
-            checkout / "target" / "debug" / name
-            for name in ("libmncs_embed.so", "libmncs_embed.dylib", "mncs_embed.dll")
-        )
-        for candidate in candidates:
-            if candidate.is_file():
-                library = ctypes.CDLL(str(candidate.resolve()))
-                library.mncs_session_open.argtypes = [
-                    ctypes.POINTER(ctypes.c_ubyte), ctypes.c_size_t
-                ]
-                library.mncs_session_open.restype = ctypes.c_void_p
-                library.mncs_session_close.argtypes = [ctypes.c_void_p]
-                library.mncs_session_close.restype = None
-                for symbol in (
-                    "mncs_session_composite_types",
-                    "mncs_session_info",
-                ):
-                    getattr(library, symbol).argtypes = [ctypes.c_void_p]
-                    getattr(library, symbol).restype = ctypes.c_void_p
-                for symbol in (
-                    "mncs_session_project_value",
-                    "mncs_session_serialize_value",
-                    "mncs_session_call_batch",
-                ):
-                    getattr(library, symbol).argtypes = [ctypes.c_void_p, ctypes.c_char_p]
-                    getattr(library, symbol).restype = ctypes.c_void_p
-                library.mncs_response_text.argtypes = [ctypes.c_void_p]
-                library.mncs_response_text.restype = ctypes.c_char_p
-                library.mncs_response_free.argtypes = [ctypes.c_void_p]
-                library.mncs_response_free.restype = None
-                library.mncs_last_error.argtypes = []
-                library.mncs_last_error.restype = ctypes.c_char_p
-                return library
+        candidate = _select_embed_library_path(checkout)
+        if candidate is not None and candidate.is_file():
+            library = ctypes.CDLL(str(candidate.resolve()))
+            library.mncs_session_open.argtypes = [
+                ctypes.POINTER(ctypes.c_ubyte), ctypes.c_size_t
+            ]
+            library.mncs_session_open.restype = ctypes.c_void_p
+            library.mncs_session_close.argtypes = [ctypes.c_void_p]
+            library.mncs_session_close.restype = None
+            for symbol in (
+                "mncs_session_composite_types",
+                "mncs_session_info",
+            ):
+                getattr(library, symbol).argtypes = [ctypes.c_void_p]
+                getattr(library, symbol).restype = ctypes.c_void_p
+            for symbol in (
+                "mncs_session_project_value",
+                "mncs_session_serialize_value",
+                "mncs_session_call_batch",
+            ):
+                getattr(library, symbol).argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+                getattr(library, symbol).restype = ctypes.c_void_p
+            library.mncs_response_text.argtypes = [ctypes.c_void_p]
+            library.mncs_response_text.restype = ctypes.c_char_p
+            library.mncs_response_free.argtypes = [ctypes.c_void_p]
+            library.mncs_response_free.restype = None
+            library.mncs_last_error.argtypes = []
+            library.mncs_last_error.restype = ctypes.c_char_p
+            return library
         raise PressureKernelError(
             "mncs-embed library is unavailable; build mncs-embed or set MNCS_EMBED_LIBRARY"
         )
 
     def _compile_and_open(self) -> tuple[int, bytes]:
-        binary = self.checkout / "target" / "debug" / "mncs"
+        binary = _select_compiler_binary(self.checkout)
         if not binary.is_file():
             raise PressureKernelError(f"MNCS compiler is missing: {binary}")
         environment = dict(os.environ)
@@ -224,9 +272,9 @@ class _EmbedRuntime:
             "source": {"path": str(self.source.resolve()),
                        "sha256": self._source_digest},
             "compiler": {"path": str(binary.resolve()),
-                         "sha256": _digest_file(binary)},
+                         "sha256": _digest_file_cached(binary)},
             "embed_library": {"path": str(embed_path),
-                              "sha256": _digest_file(embed_path)},
+                              "sha256": _digest_file_cached(embed_path)},
             "selected_stdlib": {"path": str(selected_stdlib.resolve()),
                                 "source_identity": _source_tree_identity(stdlib)},
             "commons_mncs_library": {"path": str(mesh_mncs.resolve()),

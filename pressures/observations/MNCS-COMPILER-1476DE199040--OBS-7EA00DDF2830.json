@@ -1,0 +1,43 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "58519d2538074fdabb12bbc135284ce972bbaa23"
+  },
+  "contentDigest": "sha256:665429af1428277068469e6e380aa6ae65fe1493e48211544c661bed162db1ec",
+  "evidence": [
+    {
+      "id": "mncs-doctor:phase4c:wasm-interpreter-20kb",
+      "kind": "benchmark",
+      "ref": "mncs-doctor/docs/HEALTH-EPOCH.md",
+      "status": "PASS",
+      "summary": "Measured 147 ms on 2-file workspace vs 38,786 ms on 20 KiB source file."
+    }
+  ],
+  "id": "MNCS-COMPILER-1476DE199040--OBS-7EA00DDF2830",
+  "kind": "observation",
+  "languageProfile": "0.18",
+  "metadata": {},
+  "observedAt": "2026-12-24T15:45:00Z",
+  "pressureId": "MNCS-COMPILER-1476DE199040",
+  "repository": "mncs-doctor",
+  "reproduction": {
+    "instructions": "Run release mncs-doctor on a 20 KiB .mncs file with mncs-portable-wasm-mvp frozen family.backend.json.",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "commit": "8344c56",
+    "path": "src/mncs_runtime.rs"
+  },
+  "summary": "2-file release mncs-doctor dropped from 2065 ms cold to 147 ms warm on mncs-portable-wasm-mvp, but a 20 KiB file took 38,786 ms due to embedded WASM interpreter loop cost.",
+  "version": "1",
+  "workaround": {
+    "active": true,
+    "description": "Use compact WASM artifact plus incremental inventory cache for unchanged files.",
+    "locations": [
+      "mncs-doctor/src/mncs_runtime.rs",
+      "mncs-doctor/src/main.rs"
+    ]
+  }
+}

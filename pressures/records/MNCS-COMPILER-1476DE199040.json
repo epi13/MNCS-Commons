@@ -1,0 +1,34 @@
+{
+  "affectedRepositories": [
+    "mncs-doctor"
+  ],
+  "capability": "compact_jit_frozen_artifacts",
+  "contentDigest": "sha256:2a58fde7a12302589ac16aea2332d819d87475cd028896540816b025b96855bf",
+  "discoveredAt": "2026-12-24T15:45:00Z",
+  "discoveredBy": "mncs-doctor",
+  "domain": "codegen.performance",
+  "id": "MNCS-COMPILER-1476DE199040",
+  "identity": {
+    "capability": "compact_jit_frozen_artifacts",
+    "domain": "codegen.performance",
+    "reproducerSignature": "gen9:codegen:compact-jit-frozen-artifacts.v1",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "path": "mncs-doctor/src/mncs_runtime.rs",
+    "signature": "gen9:codegen:compact-jit-frozen-artifacts.v1"
+  },
+  "requiredBehavior": "Provide compact frozen artifacts (comparable to WASM binary size) with native/JIT execution speed for streaming byte-window workloads.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {},
+  "summary": "mncs-portable-wasm-mvp shrinks frozen policy artifacts by 95.9% (56.94 MiB -> 2.36 MiB), eliminating startup cost on small workloads, but executes on an un-JITted interpreter where 640 per-64B-chunk scanner calls on a 20 KiB source file take ~38.8 s; meanwhile mncs-cranelift embeds a ~60 MiB JSON SSA payload.",
+  "target": "compiler",
+  "title": "Compact frozen backend artifacts lack JIT execution throughput (WASM interpreter vs 60 MiB Cranelift SSA payload)",
+  "version": "1"
+}

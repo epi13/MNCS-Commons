@@ -34,6 +34,12 @@
     "cli.executable-identity-collision": [
       "MNCS-TOOLING-010FFDB287DD"
     ],
+    "codegen.lowering": [
+      "MNCS-COMPILER-F124E232DEB3"
+    ],
+    "codegen.performance": [
+      "MNCS-COMPILER-1476DE199040"
+    ],
     "compiler.artifact-export-contract": [
       "MNCS-LANG-59894A2D6A3D"
     ],
@@ -301,6 +307,9 @@
     ],
     "verification.scope-selection": [
       "MNCS-VERIFY-CF7230C4396D"
+    ],
+    "vm.capabilities": [
+      "MNCS-RUNTIME-EE3586E7680D"
     ]
   },
   "generatedFrom": "commons.mncs.dev/family-pressure/v1",

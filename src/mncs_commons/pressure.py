@@ -1569,8 +1569,13 @@ class PressureRegistry:
             transition_material,
         )
 
-    def projections(self, *, validate_lifecycle: bool = True) -> tuple[PressureProjection, ...]:
-        records, observations, events = self._documents()
+    def projections(
+        self,
+        *,
+        validate_lifecycle: bool = True,
+        _documents: tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]] | None = None,
+    ) -> tuple[PressureProjection, ...]:
+        records, observations, events = self._documents() if _documents is None else _documents
         transition_policy = None
         if validate_lifecycle and any(
             item.get("kind") == "PressureTransition" for item in events.values()
@@ -1581,13 +1586,27 @@ class PressureRegistry:
             from .pressure_runtime import pressure_kernel
 
             transition_policy = pressure_kernel().transition_allowed
+        obs_by_id: dict[str, list[dict[str, Any]]] = {}
+        for item in observations.values():
+            pid = item.get("pressureId")
+            if isinstance(pid, str):
+                obs_by_id.setdefault(pid, []).append(item)
+        events_by_id: dict[str, list[dict[str, Any]]] = {}
+        for item in events.values():
+            seen_ids: set[str] = set()
+            for field in ("pressureId", "sourcePressure", "targetPressure"):
+                pid = item.get(field)
+                if isinstance(pid, str) and pid not in seen_ids:
+                    seen_ids.add(pid)
+                    events_by_id.setdefault(pid, []).append(item)
+        all_ids = set(records)
         return tuple(
             self._project_one(
                 record_id,
                 records[record_id],
-                observations.values(),
-                events.values(),
-                set(records),
+                obs_by_id.get(record_id, ()),
+                events_by_id.get(record_id, ()),
+                all_ids,
                 validate_lifecycle=validate_lifecycle,
                 transition_policy=transition_policy,
             )
@@ -1641,7 +1660,10 @@ class PressureRegistry:
         )
 
     def validate(
-        self, *, _projections: tuple[PressureProjection, ...] | None = None
+        self,
+        *,
+        _projections: tuple[PressureProjection, ...] | None = None,
+        _documents: tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]] | None = None,
     ) -> PressureValidationReport:
         diagnostics: list[PressureDiagnostic] = []
         required_paths = (
@@ -1665,7 +1687,7 @@ class PressureRegistry:
             )
         try:
             repository_manifest = _read_json(self.root / "repositories.json")
-            records, observations, events = self._documents()
+            records, observations, events = self._documents() if _documents is None else _documents
         except PressureError as error:
             return PressureValidationReport(
                 (PressureDiagnostic("INVALID_JSON", str(self.root), str(error)),)

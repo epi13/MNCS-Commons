@@ -3,6 +3,68 @@
   "pressures": [
     {
       "affectedRepositories": [
+        "mncs-doctor"
+      ],
+      "capability": "compact_jit_frozen_artifacts",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "codegen.performance",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-1476DE199040",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-doctor"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Compact frozen backend artifacts lack JIT execution throughput (WASM interpreter vs 60 MiB Cranelift SSA payload)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-doctor"
+      ],
+      "capability": "nested_bounded_sequence_record_lowering",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "codegen.lowering",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-F124E232DEB3",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-doctor"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Compiled backends mis-lower bounded sequence views ([byte; up_to N]) nested inside records",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-environment"
       ],
       "capability": "pressure-kernel-bound-obligations",
@@ -2605,6 +2667,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-rights-provenance"
+      ],
+      "capability": "ed25519_verify_vm_provider_and_output_typing",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "vm.capabilities",
+      "fallbackLanguages": [],
+      "id": "MNCS-RUNTIME-EE3586E7680D",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-rights-provenance"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "runtime",
+      "title": "P-GEN9-VM-02 residual: native ed25519_verify CLI provider and verified provider output typing in mncs-vm",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs",
         "mncs-environment",
         "mncs-language",
@@ -3505,9 +3598,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 12,
-      "UNRECONCILED": 30
+      "UNRECONCILED": 33
     },
-    "unreconciled": 30
+    "unreconciled": 33
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

@@ -1,0 +1,34 @@
+{
+  "affectedRepositories": [
+    "mncs-doctor"
+  ],
+  "capability": "nested_bounded_sequence_record_lowering",
+  "contentDigest": "sha256:6d4faea5f4c452cffb14acb4c4ebdcac6ac22c427ee67bce36702d180d10206e",
+  "discoveredAt": "2026-12-24T15:45:00Z",
+  "discoveredBy": "mncs-doctor",
+  "domain": "codegen.lowering",
+  "id": "MNCS-COMPILER-F124E232DEB3",
+  "identity": {
+    "capability": "nested_bounded_sequence_record_lowering",
+    "domain": "codegen.lowering",
+    "reproducerSignature": "gen9:codegen:nested-up-to-seq-in-record.v1",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "path": "mncs-doctor/mncs/doctor/discovery.mncs",
+    "signature": "gen9:codegen:nested-up-to-seq-in-record.v1"
+  },
+  "requiredBehavior": "Bounded sequence fields nested inside records must lower with exact length/element parity across mncs-research-bytecode, mncs-portable-wasm-mvp, mncs-cranelift, and mncs-c11.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {},
+  "summary": "All three compiled backends (mncs-portable-wasm-mvp, mncs-cranelift, mncs-c11) return wrong results when a bounded sequence field ([byte; up_to 64]) is nested inside a record field (NameView { name: TextView, ext: TextView }) while mncs-research-bytecode evaluates correctly.",
+  "target": "compiler",
+  "title": "Compiled backends mis-lower bounded sequence views ([byte; up_to N]) nested inside records",
+  "version": "1"
+}
