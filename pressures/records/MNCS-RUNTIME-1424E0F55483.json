@@ -1,0 +1,39 @@
+{
+  "affectedRepositories": [
+    "mncs-fabric",
+    "mncs-index",
+    "mncs-rights-provenance"
+  ],
+  "capability": "musl-native-remote-worker-artifact-distribution",
+  "contentDigest": "sha256:4ec41934af611c281732306b58413e7ad3be47c6e3776f53e2a92bc8012d1126",
+  "discoveredAt": "2026-12-25T10:20:00Z",
+  "discoveredBy": "mncs-rights-provenance",
+  "domain": "fabric.native-artifact-distribution",
+  "id": "MNCS-RUNTIME-1424E0F55483",
+  "identity": {
+    "capability": "musl-native-remote-worker-artifact-distribution",
+    "domain": "fabric.native-artifact-distribution",
+    "reproducerSignature": "gen9:fabric:p-gen9-fabric-01-native-artifact-distribution.v1",
+    "target": "runtime"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "path": "mncs-index/evidence/fabric-scale-gate.json",
+    "signature": "gen9:fabric:p-gen9-fabric-01-native-artifact-distribution.v1"
+  },
+  "requiredBehavior": "Distribute content-addressed, Ed25519-verifiable native MNCS / musl partition execution artifacts to authorized Fabric workers while preserving existing worker resource ceilings, isolation boundaries, and independent consumer verification.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "docs/gen-9-entry-package.md",
+    "repository": "mncs-rights-provenance"
+  },
+  "summary": "Remote Fabric workers currently execute a portable Python admission wrapper that delegates semantic partition decisions back to native libmncs_embed.so when present. Distributing signed, self-contained musl-native MNCS partition artifacts to bounded remote Fabric workers requires a verified artifact-distribution contract without loosening memory, CPU, FD, or filesystem confinement.",
+  "target": "runtime",
+  "title": "P-GEN9-FABRIC-01: Native musl artifact distribution across remote Fabric workers without weakening resource restrictions",
+  "version": "1"
+}

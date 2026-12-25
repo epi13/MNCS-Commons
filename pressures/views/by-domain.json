@@ -105,6 +105,9 @@
     "evidence.identity": [
       "MNCS-TOOLING-9FEE08F6756E"
     ],
+    "fabric.native-artifact-distribution": [
+      "MNCS-RUNTIME-1424E0F55483"
+    ],
     "family.coherence": [
       "MNCS-TOOLING-608926A83401",
       "MNCS-TOOLING-660287B78610",

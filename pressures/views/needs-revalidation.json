@@ -2667,6 +2667,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-fabric",
+        "mncs-index",
+        "mncs-rights-provenance"
+      ],
+      "capability": "musl-native-remote-worker-artifact-distribution",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "fabric.native-artifact-distribution",
+      "fallbackLanguages": [],
+      "id": "MNCS-RUNTIME-1424E0F55483",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-rights-provenance"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "runtime",
+      "title": "P-GEN9-FABRIC-01: Native musl artifact distribution across remote Fabric workers without weakening resource restrictions",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-rights-provenance"
       ],
       "capability": "ed25519_verify_vm_provider_and_output_typing",
@@ -3598,9 +3631,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 12,
-      "UNRECONCILED": 33
+      "UNRECONCILED": 34
     },
-    "unreconciled": 33
+    "unreconciled": 34
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:05d60596d15c5832d7bdcb7a5af6c1c8945abf538c01bd16d3351315d1af4b28",
+  "evidence": [
+    {
+      "id": "mncs-rights-provenance:phase6e:zero-config-discovery",
+      "kind": "test",
+      "ref": "mncs-rights-provenance/tests/test_phase6_partition_hardening.py",
+      "status": "PASS",
+      "summary": "license_action_runtime._selected_binary() resolves mncs-language/target/release/mncs without MNCS_BIN."
+    }
+  ],
+  "id": "MNCS-TOOLING-010FFDB287DD--OBS-63F0A84EDC1E",
+  "kind": "observation",
+  "languageProfile": "0.18",
+  "metadata": {},
+  "observedAt": "2026-12-25T10:20:00Z",
+  "pressureId": "MNCS-TOOLING-010FFDB287DD",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "env -u MNCS_BIN -u MNCS -u MNCS_EMBED_LIB PYTHONPATH=src python3 -m pytest tests/test_phase6_partition_hardening.py -k zero_config",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "Phase VI-E added sibling mncs-language/target/{release,debug}/mncs and PATH-binary verification to mncs_rights_provenance.license_action_runtime, raising zero_config_native_invocation_rate from 0.5 (1/2) to 1.0 (2/2) with MNCS_BIN unset. The underlying ~/.local/bin/mncs executable-name collision between the Python Standard CLI and the Rust Language CLI remains open for Gen 9.",
+  "version": "1",
+  "workaround": {}
+}
