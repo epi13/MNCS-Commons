@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:9b6392fb80d82e4149ee8a66e6859882f25f229f76a9c00cc76255d820b3700a",
+  "evidence": [],
+  "id": "MNCS-RUNTIME-1424E0F55483--OBS-53D3BAAC36EA",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-25T10:20:00Z",
+  "pressureId": "MNCS-RUNTIME-1424E0F55483",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "gen9:fabric:p-gen9-fabric-01-native-artifact-distribution.v1",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "Remote Fabric workers currently execute a portable Python admission wrapper that delegates semantic partition decisions back to native libmncs_embed.so when present. Distributing signed, self-contained musl-native MNCS partition artifacts to bounded remote Fabric workers requires a verified artifact-distribution contract without loosening memory, CPU, FD, or filesystem confinement.",
+  "version": "1",
+  "workaround": {}
+}
