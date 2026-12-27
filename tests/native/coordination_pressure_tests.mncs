@@ -1,0 +1,59 @@
+mncs 0.19;
+
+module mncs.commons.tests.coordination_pressure;
+
+use mncs.test.assertions;
+use mncs.test.suite;
+use mncs.commons.coordination.v1 as cc;
+
+test pressure_lifecycle_fairness_and_agent_node_boundary() -> (result: TestResult) {
+    let empty_p: cc.PressureRecord = cc.PressureRecord {
+        pressure_id: 0, owner_surface: 0, stage: 0, affected_mask: 0,
+        qualified_mask: 0, duplicate_hits: 0, evidence_hash: 0, correction_hash: 0, committed: false
+    };
+    // Scenarios 1, 2, 3: Dedup across 2 consumers, CapabilityAvailable != resolved,
+    // Consumer A passes while Consumer B unresolved (stage=5), then Consumer B passes (stage=6).
+    let p1: cc.PressureRecord = cc.pressure_register_or_dedup(empty_p, 7001, 2, 1, 111);
+    let p2: cc.PressureRecord = cc.pressure_register_or_dedup(p1, 7001, 2, 2, 222);
+    let p_cap: cc.PressureRecord = cc.pressure_mark_capability_available(p2, 333);
+    let p_part: cc.PressureRecord = cc.pressure_record_consumer_qualification(p_cap, 1, true);
+    let p_done: cc.PressureRecord = cc.pressure_record_consumer_qualification(p_part, 2, true);
+    // New third affected consumer reopens FullyResolved -> PartiallyQualified (stage=5).
+    let p_reopen: cc.PressureRecord = cc.pressure_register_or_dedup(p_done, 7001, 2, 4, 444);
+
+    // Scenarios 4 & 5: Unverified model claim & raw exhaust rejected; replicated claim accepted.
+    let c_exh: cc.ContributionSubmission = cc.evaluate_contribution(1, 0, true, false, false);
+    let c_unv: cc.ContributionSubmission = cc.evaluate_contribution(2, 6, true, false, true);
+    let c_ok: cc.ContributionSubmission = cc.evaluate_contribution(3, 6, true, true, true);
+
+    // Controller-local Agent Node boundary.
+    let n_sub: cc.AgentNodeDecision = cc.authorize_agent_node_op(0, true, false);
+    let n_qry: cc.AgentNodeDecision = cc.authorize_agent_node_op(2, true, false);
+    let n_str: cc.AgentNodeDecision = cc.authorize_agent_node_op(3, true, false);
+    let n_sck: cc.AgentNodeDecision = cc.authorize_agent_node_op(4, true, false);
+    let n_op: cc.AgentNodeDecision = cc.authorize_agent_node_op(4, false, true);
+
+    // Scenario 9: Recovery retains committed record and rejects uncommitted partial write.
+    let p_uncomm: cc.PressureRecord = cc.PressureRecord {
+        pressure_id: 7002, owner_surface: 2, stage: 0, affected_mask: 1,
+        qualified_mask: 0, duplicate_hits: 0, evidence_hash: 0, correction_hash: 0, committed: false
+    };
+    let rec: cc.RecoverySummary = cc.recover_pressures(p_done, p_uncomm);
+
+    let ok1: bool = p2.duplicate_hits == 1 && p2.affected_mask == 3
+        && p_cap.stage == 4 && p_part.stage == 5 && p_done.stage == 6
+        && p_reopen.stage == 5 && p_reopen.affected_mask == 7;
+    let ok2: bool = !c_exh.accepted && c_exh.exhaust_rejected
+        && !c_unv.accepted && c_unv.unverified_promotion_blocked
+        && c_ok.accepted && c_ok.admitted_kind == 6;
+    let ok3: bool = n_sub.admitted && n_qry.admitted
+        && !n_str.admitted && n_str.boundary_violation_blocked
+        && !n_sck.admitted && n_sck.boundary_violation_blocked
+        && n_op.admitted;
+    let ok4: bool = rec.committed_retained == 1
+        && rec.uncommitted_rejected == 1
+        && rec.fully_resolved_pressures == 1;
+    let ok: bool = ok1 && ok2 && ok3 && ok4;
+
+    return from_assertion(equals_bool(true, ok, 99201));
+}

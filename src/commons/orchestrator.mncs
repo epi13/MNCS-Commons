@@ -1,0 +1,148 @@
+mncs 0.19;
+
+// Canonical MNCS-native Commons 10-Repository Ecosystem Orchestrator.
+//
+// Integrates MNCS-Commons with ALL 9 preceding Gen-10 native repositories:
+// - `RAVEL`            (adaptive selection, negative knowledge, tool-call savings)
+// - `mncs-atlas`       (semantic journal, pressure deduplication, bounded context capsule)
+// - `mncs-doctor`      (verified projection repair & diagnostic lifecycle)
+// - `mncs-debug`       (canonical VM execution & transition-digest inspection)
+// - `mncs-vm`          (direct MNCSVM01 bytecode execution)
+// - `mncs-environment` (Rights & Provenance preflight)
+// - `mncs-fabric`      (capability-aware placement for constrained ARM64 workers)
+// - `mncs-platform`    (capability contracts)
+// - `mncs-stdlib`      (SHA-256 content identity)
+//
+// Exposes:
+// - `parse_commons_command` (native CLI command parser)
+// - `commons_coordinate_cycle` (standalone native ELF entry point)
+module mncs.commons.orchestrator.v1;
+
+use mncs.commons.coordination.v1 as cc;
+use mncs.ravel.orchestrator.v1 as rorch;
+
+// CLI command codes:
+// 0=submit, 1=retrieve, 2=pressures, 3=dedup, 4=qualify,
+// 5=reconcile, 6=node, 7=status, 8=unknown
+record CommonsCommand {
+    code: u64,
+    valid: bool
+}
+
+record CommonsCycleOutcome {
+    pressure_stage_after_cap: u64,
+    pressure_stage_partial: u64,
+    pressure_stage_final: u64,
+    duplicate_pressures_prevented: u64,
+    unverified_claim_blocked: bool,
+    replicated_contrib_accepted: bool,
+    remote_store_access_blocked: bool,
+    remote_submit_admitted: bool,
+    recovery_committed: u64,
+    recovery_uncommitted_rejected: u64,
+    ravel_verdict: u64,
+    ravel_tool_calls_saved: u64,
+    doctor_repair_verified: bool,
+    worker_admitted: bool,
+    debug_transition_digest: u64
+}
+
+fn parse_commons_command(cmd: [byte; up_to 32]) -> (result: CommonsCommand) {
+    let w_sub: [byte; up_to 32] = [115, 117, 98, 109, 105, 116];
+    let w_ret: [byte; up_to 32] = [114, 101, 116, 114, 105, 101, 118, 101];
+    let w_prs: [byte; up_to 32] = [112, 114, 101, 115, 115, 117, 114, 101, 115];
+    let w_ded: [byte; up_to 32] = [100, 101, 100, 117, 112];
+    let w_qua: [byte; up_to 32] = [113, 117, 97, 108, 105, 102, 121];
+    let w_rec: [byte; up_to 32] = [114, 101, 99, 111, 110, 99, 105, 108, 101];
+    let w_nod: [byte; up_to 32] = [110, 111, 100, 101];
+    let w_sta: [byte; up_to 32] = [115, 116, 97, 116, 117, 115];
+    if cmd == w_sub { return CommonsCommand { code: 0, valid: true }; }
+    if cmd == w_ret { return CommonsCommand { code: 1, valid: true }; }
+    if cmd == w_prs { return CommonsCommand { code: 2, valid: true }; }
+    if cmd == w_ded { return CommonsCommand { code: 3, valid: true }; }
+    if cmd == w_qua { return CommonsCommand { code: 4, valid: true }; }
+    if cmd == w_rec { return CommonsCommand { code: 5, valid: true }; }
+    if cmd == w_nod { return CommonsCommand { code: 6, valid: true }; }
+    if cmd == w_sta { return CommonsCommand { code: 7, valid: true }; }
+    return CommonsCommand { code: 8, valid: false };
+}
+
+// Standalone native ELF entry point (13 params <= 16 Gen-10 parser limit).
+// Runs a complete 10-repository Commons coordination cycle:
+// 1. Invokes RAVEL adaptive cycle (Atlas + Doctor + Debug + VM + Environment + Fabric + Stdlib).
+// 2. Registers family pressure for Consumer A (bit 1) and deduplicates Consumer B (bit 2).
+// 3. Propagates verified Doctor correction -> CapabilityAvailable (stage=4).
+// 4. Qualifies Consumer A -> PartiallyQualified (stage=5, Consumer B still unresolved).
+// 5. Qualifies Consumer B -> FullyResolved (stage=6).
+// 6. Verifies contribution fairness (blocks unverified model claim, admits replicated claim)
+//    and controller-local Agent Node boundary (blocks remote direct store access).
+// 7. Verifies restart recovery (retaining committed pressure, rejecting uncommitted partial write).
+fn commons_coordinate_cycle(
+    compiler_gen: u64,
+    epoch: u64,
+    pressure_id: u64,
+    image: [byte; up_to 4096],
+    callable_hash: u64,
+    arg0: u64,
+    arg1: u64,
+    worker_presence: u64,
+    worker_caps: u64,
+    worker_mem_mib: u64,
+    requested_budget: u64,
+    remaining_budget: u64,
+    transfer_passed: bool
+) -> (result: CommonsCycleOutcome) {
+    // 1. Run 9-repository RAVEL adaptive cycle.
+    let rav: rorch.RavelCycleOutcome = rorch.ravel_adaptive_cycle(
+        compiler_gen, epoch, pressure_id, image, callable_hash, arg0, arg1,
+        worker_presence, worker_caps, worker_mem_mib, requested_budget, remaining_budget, transfer_passed
+    );
+
+    // 2. Family pressure registration + deduplication across two affected consumers.
+    let empty_p: cc.PressureRecord = cc.PressureRecord {
+        pressure_id: 0, owner_surface: 0, stage: 0, affected_mask: 0,
+        qualified_mask: 0, duplicate_hits: 0, evidence_hash: 0, correction_hash: 0, committed: false
+    };
+    let p_a: cc.PressureRecord = cc.pressure_register_or_dedup(empty_p, pressure_id, 2, 1, rav.debug_transition_digest);
+    let p_ab: cc.PressureRecord = cc.pressure_register_or_dedup(p_a, pressure_id, 2, 2, rav.debug_transition_digest);
+
+    // 3. Propagate verified correction -> CapabilityAvailable (stage=4, NOT yet resolved).
+    let p_cap: cc.PressureRecord = cc.pressure_mark_capability_available(p_ab, rav.debug_transition_digest);
+
+    // 4. Consumer A passes qualification while Consumer B remains unresolved -> PartiallyQualified (stage=5).
+    let p_part: cc.PressureRecord = cc.pressure_record_consumer_qualification(p_cap, 1, rav.doctor_repair_verified);
+
+    // 5. Consumer B passes qualification -> FullyResolved (stage=6).
+    let p_done: cc.PressureRecord = cc.pressure_record_consumer_qualification(p_part, 2, rav.worker_admitted);
+
+    // 6. Contribution verification & controller-local Agent Node boundary.
+    let c_unver: cc.ContributionSubmission = cc.evaluate_contribution(501, 6, false, false, true);
+    let c_repl: cc.ContributionSubmission = cc.evaluate_contribution(502, 6, true, true, true);
+    let n_bad: cc.AgentNodeDecision = cc.authorize_agent_node_op(3, true, false);
+    let n_ok: cc.AgentNodeDecision = cc.authorize_agent_node_op(0, true, false);
+
+    // 7. Recovery after interrupted write (committed p_done retained, uncommitted partial rejected).
+    let p_partial_uncommitted: cc.PressureRecord = cc.PressureRecord {
+        pressure_id: 9999, owner_surface: 3, stage: 0, affected_mask: 4,
+        qualified_mask: 0, duplicate_hits: 0, evidence_hash: 0, correction_hash: 0, committed: false
+    };
+    let rec: cc.RecoverySummary = cc.recover_pressures(p_done, p_partial_uncommitted);
+
+    return CommonsCycleOutcome {
+        pressure_stage_after_cap: p_cap.stage,
+        pressure_stage_partial: p_part.stage,
+        pressure_stage_final: p_done.stage,
+        duplicate_pressures_prevented: p_ab.duplicate_hits,
+        unverified_claim_blocked: c_unver.unverified_promotion_blocked,
+        replicated_contrib_accepted: c_repl.accepted,
+        remote_store_access_blocked: n_bad.boundary_violation_blocked,
+        remote_submit_admitted: n_ok.admitted,
+        recovery_committed: rec.committed_retained,
+        recovery_uncommitted_rejected: rec.uncommitted_rejected,
+        ravel_verdict: rav.authoritative_verdict,
+        ravel_tool_calls_saved: rav.tool_calls_saved,
+        doctor_repair_verified: rav.doctor_repair_verified,
+        worker_admitted: rav.worker_admitted,
+        debug_transition_digest: rav.debug_transition_digest
+    };
+}

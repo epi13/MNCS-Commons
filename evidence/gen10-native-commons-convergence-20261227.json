@@ -1,0 +1,108 @@
+{
+  "schema_version": "mncs.commons.convergence-evidence/1",
+  "campaign": "gen10-native-commons-20261227",
+  "repository": "epi13/MNCS-Commons",
+  "base_commit": "d0f2a8a",
+  "host_language_retirement": {
+    "retired_files": 146,
+    "retired_lines": 38664,
+    "remaining_host_files": 0,
+    "preserved_json_records": 1445
+  },
+  "native_mncs_inventory": {
+    "mncs_files": 26,
+    "preserved_existing_mncs_files": 22,
+    "new_gen10_files": [
+      "src/commons/coordination.mncs",
+      "src/commons/orchestrator.mncs",
+      "tests/native/coordination_pressure_tests.mncs",
+      "tests/native/orchestrator_ten_repo_tests.mncs"
+    ]
+  },
+  "verification": {
+    "commons_native_suites": {
+      "passed": 2,
+      "total": 2,
+      "suites": [
+        {
+          "suite": "tests/native/coordination_pressure_tests.mncs",
+          "runner": "mncs-gen10 test",
+          "verdict": "PASS"
+        },
+        {
+          "suite": "tests/native/orchestrator_ten_repo_tests.mncs",
+          "runner": "Gen-10 10-repository VM",
+          "verdict": "PASS",
+          "steps": 357349
+        }
+      ]
+    },
+    "commons_dependent_mncs_test_suites": {
+      "passed_suites": 3,
+      "total_suites": 3,
+      "passed_tests": 19,
+      "total_tests": 19,
+      "suites": [
+        {"suite": "mncs-test/tests/selection_contracts.mncs", "tests": 4, "verdict": "PASS"},
+        {"suite": "mncs-test/tests/coherence_contracts.mncs", "tests": 12, "verdict": "PASS"},
+        {"suite": "mncs-test/tests/recall_contracts.mncs", "tests": 3, "verdict": "PASS"}
+      ]
+    }
+  },
+  "standalone_elf": {
+    "entry": "mncs:0.2:function:mncs.commons.orchestrator.v1::commons_coordinate_cycle",
+    "vm_artifact_id": "sha256:b9d5445614d7aba965d53913a3e00ef5bd028ced01fd63d1879027620ee95071",
+    "vm_build_seconds": 13.706,
+    "c11_gcc_seconds": 52.226,
+    "elf_bytes": 717520,
+    "peak_rss_kib": 4524,
+    "zero_toolchain_avg_ms": 1.44,
+    "zero_toolchain_calls_per_sec": 693.1,
+    "debug_transition_digest": 2526640510994631183
+  },
+  "live_worker_qualification": [
+    {
+      "target": "alpine-musl-x86_64",
+      "worker_id": "collamore02-alpine",
+      "outcome": "PASS",
+      "exit_code": 0,
+      "receipt_identity": "8d11bf6afbd7372637721468c611dd0ba747cf2928dcffd0be220e0001f39f65",
+      "end_to_end_ms": 68368.3,
+      "retained_stdout_bytes": 98,
+      "execution_phase_env": "PATH=/nonexistent"
+    },
+    {
+      "target": "freebsd-amd64",
+      "worker_id": "worker-04",
+      "outcome": "PASS",
+      "exit_code": 0,
+      "receipt_identity": "d065c3006a7e388e3cffd3c46ed798d93489b7af2759d768a053bf2040bc3631",
+      "end_to_end_ms": 35596.5,
+      "retained_stdout_bytes": 97,
+      "execution_phase_env": "PATH=/nonexistent"
+    },
+    {
+      "target": "raspberry-pi-zero-2w-arm64",
+      "worker_id": "raspberry-pi",
+      "artifact": "compact-evaluate-contribution",
+      "vm_artifact_id": "sha256:989200f80ccd1b9893922919c40caeda85c22e15e35659da917bb6e5f9d0d958",
+      "c11_source_bytes": 15212,
+      "outcome": "PASS",
+      "exit_code": 0,
+      "receipt_identity": "b6455b15cf9a5c451000a245766a83ea97baba8c436839d40641bacaf19bb78d",
+      "end_to_end_ms": 6503.5,
+      "retained_stdout_bytes": 113,
+      "execution_phase_env": "PATH=/nonexistent"
+    }
+  ],
+  "external_blockers": [
+    {
+      "surface": ["mncs-language", "mncs-compiler", "mncs-platform"],
+      "summary": "Durable on-disk record store persistence and resident Agent Node daemon operation remain gated on native durable file I/O, atomic replace, and socket transport capability bindings."
+    },
+    {
+      "surface": ["mncs-compiler"],
+      "summary": "Standalone ELF construction remains transitional via C11 emission + GCC/Clang pending direct native machine-code emission."
+    }
+  ]
+}

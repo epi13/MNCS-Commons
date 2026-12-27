@@ -1,0 +1,273 @@
+mncs 0.19;
+
+// Canonical MNCS-native Commons Coordination & Pressure Lifecycle Core.
+//
+// Expresses MNCS-Commons' authoritative responsibilities natively:
+// - Family-wide pressure lifecycle with strict separation between:
+//   0=Discovered, 1=Reproduced, 2=CorrectionProposed, 3=CorrectionImplemented,
+//   4=CapabilityAvailable, 5=PartiallyQualified, 6=FullyResolved, 7=Superseded.
+// - Automatic duplicate pressure prevention across repositories (`affected_mask`).
+// - Per-consumer qualification tracking so capability availability NEVER
+//   silently marks unresolved consumers as resolved.
+// - Transport-neutral contribution & record lifecycle refusing unverified
+//   model-generated claims and raw execution exhaust from becoming permanent
+//   verified institutional knowledge.
+// - Controller-local Agent Node authorization boundary separating remote
+//   record submission/retrieval from local store-path/socket/process control.
+module mncs.commons.coordination.v1;
+
+// Contribution / record classes:
+// 0=RawExhaust, 1=ObservedEvent, 2=StructuredClaim, 3=WorkRequest,
+// 4=IndependentReplication, 5=Dispute, 6=VerifiedKnowledge, 7=Superseded
+//
+// Agent Node operation classes:
+// 0=SubmitRecord, 1=RetrieveRecord, 2=QueryPressure,
+// 3=DirectStorePathAccess, 4=OperatorSocketControl, 5=ProcessLifecycleControl
+
+record PressureRecord {
+    pressure_id: u64,
+    owner_surface: u64,
+    stage: u64,
+    affected_mask: u64,
+    qualified_mask: u64,
+    duplicate_hits: u64,
+    evidence_hash: u64,
+    correction_hash: u64,
+    committed: bool
+}
+
+record ContributionSubmission {
+    contribution_id: u64,
+    kind: u64,
+    admitted_kind: u64,
+    accepted: bool,
+    unverified_promotion_blocked: bool,
+    exhaust_rejected: bool,
+    replicated: bool,
+    committed: bool
+}
+
+record AgentNodeDecision {
+    admitted: bool,
+    boundary_violation_blocked: bool,
+    reason_code: u64
+}
+
+record RecoverySummary {
+    committed_retained: u64,
+    uncommitted_rejected: u64,
+    open_pressures: u64,
+    fully_resolved_pressures: u64
+}
+
+fn sat_inc(x: u64) -> (result: u64) {
+    if x >= 1000000000 { return x; }
+    return x +% 1;
+}
+
+fn select_u64(cond: bool, t: u64, f: u64) -> (result: u64) {
+    if cond { return t; }
+    return f;
+}
+
+// Register a pressure or deduplicate against an existing authoritative pressure.
+// Merges consumer bit into `affected_mask` and increments `duplicate_hits` when
+// the pressure_id already exists.
+fn pressure_register_or_dedup(
+    existing: PressureRecord,
+    pressure_id: u64,
+    owner_surface: u64,
+    consumer_bit: u64,
+    evidence_hash: u64
+) -> (result: PressureRecord) {
+    if existing.pressure_id == pressure_id && existing.pressure_id != 0 {
+        let merged_mask: u64 = existing.affected_mask | consumer_bit;
+        let next_stage: u64 = select_u64(
+            existing.stage == 6 && (merged_mask & existing.qualified_mask) != merged_mask,
+            5,
+            existing.stage
+        );
+        return PressureRecord {
+            pressure_id: existing.pressure_id,
+            owner_surface: existing.owner_surface,
+            stage: next_stage,
+            affected_mask: merged_mask,
+            qualified_mask: existing.qualified_mask,
+            duplicate_hits: sat_inc(existing.duplicate_hits),
+            evidence_hash: existing.evidence_hash,
+            correction_hash: existing.correction_hash,
+            committed: true
+        };
+    }
+    return PressureRecord {
+        pressure_id: pressure_id,
+        owner_surface: owner_surface,
+        stage: 1,
+        affected_mask: consumer_bit,
+        qualified_mask: 0,
+        duplicate_hits: 0,
+        evidence_hash: evidence_hash,
+        correction_hash: 0,
+        committed: true
+    };
+}
+
+// Mark capability available after upstream correction lands (stage=4).
+// Does NOT mark affected consumers resolved until each qualifies independently.
+fn pressure_mark_capability_available(
+    p: PressureRecord,
+    correction_hash: u64
+) -> (result: PressureRecord) {
+    return PressureRecord {
+        pressure_id: p.pressure_id,
+        owner_surface: p.owner_surface,
+        stage: 4,
+        affected_mask: p.affected_mask,
+        qualified_mask: p.qualified_mask,
+        duplicate_hits: p.duplicate_hits,
+        evidence_hash: p.evidence_hash,
+        correction_hash: correction_hash,
+        committed: true
+    };
+}
+
+// Record one consumer's independent qualification outcome.
+// Only transitions to FullyResolved (6) when ALL affected consumers in
+// `affected_mask` have passed qualification; otherwise remains PartiallyQualified (5)
+// or CapabilityAvailable (4).
+fn pressure_record_consumer_qualification(
+    p: PressureRecord,
+    consumer_bit: u64,
+    passed: bool
+) -> (result: PressureRecord) {
+    if !passed {
+        return p;
+    }
+    let next_qual: u64 = p.qualified_mask | consumer_bit;
+    let all_done: bool = p.affected_mask != 0 && (next_qual & p.affected_mask) == p.affected_mask;
+    let next_stage: u64 = select_u64(all_done, 6, 5);
+    return PressureRecord {
+        pressure_id: p.pressure_id,
+        owner_surface: p.owner_surface,
+        stage: next_stage,
+        affected_mask: p.affected_mask,
+        qualified_mask: next_qual,
+        duplicate_hits: p.duplicate_hits,
+        evidence_hash: p.evidence_hash,
+        correction_hash: p.correction_hash,
+        committed: true
+    };
+}
+
+// Evaluate a contribution submission with strict evidence & fairness rules:
+// - Raw execution exhaust (kind=0) is rejected from institutional knowledge.
+// - VerifiedKnowledge (kind=6) requires both deterministic evidence AND
+//   independent replication; unverified model claims are refused promotion.
+// - Equivalent contributions are judged solely on evidence/replication, never
+//   on contributor model tier or reputation.
+fn evaluate_contribution(
+    contribution_id: u64,
+    requested_kind: u64,
+    has_evidence: bool,
+    independently_replicated: bool,
+    model_generated: bool
+) -> (result: ContributionSubmission) {
+    if requested_kind == 0 {
+        return ContributionSubmission {
+            contribution_id: contribution_id,
+            kind: 0,
+            admitted_kind: 0,
+            accepted: false,
+            unverified_promotion_blocked: false,
+            exhaust_rejected: true,
+            replicated: false,
+            committed: false
+        };
+    }
+    if requested_kind == 6 {
+        if !has_evidence || !independently_replicated {
+            return ContributionSubmission {
+                contribution_id: contribution_id,
+                kind: 6,
+                admitted_kind: 2,
+                accepted: false,
+                unverified_promotion_blocked: true,
+                exhaust_rejected: false,
+                replicated: independently_replicated,
+                committed: false
+            };
+        }
+        return ContributionSubmission {
+            contribution_id: contribution_id,
+            kind: 6,
+            admitted_kind: 6,
+            accepted: true,
+            unverified_promotion_blocked: false,
+            exhaust_rejected: false,
+            replicated: true,
+            committed: true
+        };
+    }
+    let ok_claim: bool = has_evidence || !model_generated;
+    return ContributionSubmission {
+        contribution_id: contribution_id,
+        kind: requested_kind,
+        admitted_kind: requested_kind,
+        accepted: ok_claim,
+        unverified_promotion_blocked: !ok_claim,
+        exhaust_rejected: false,
+        replicated: independently_replicated,
+        committed: ok_claim
+    };
+}
+
+// Enforce controller-local Agent Node boundary:
+// Remote agents may submit/retrieve/query Commons records (op 0..2),
+// but are strictly denied direct store-path, operator-socket, or process control (op 3..5).
+fn authorize_agent_node_op(
+    op_class: u64,
+    is_remote_agent: bool,
+    has_operator_right: bool
+) -> (result: AgentNodeDecision) {
+    if op_class <= 2 {
+        return AgentNodeDecision {
+            admitted: true,
+            boundary_violation_blocked: false,
+            reason_code: 0
+        };
+    }
+    if is_remote_agent || !has_operator_right {
+        return AgentNodeDecision {
+            admitted: false,
+            boundary_violation_blocked: true,
+            reason_code: 1
+        };
+    }
+    return AgentNodeDecision {
+        admitted: true,
+        boundary_violation_blocked: false,
+        reason_code: 0
+    };
+}
+
+// Recover committed pressure records after process/service restart while
+// rejecting uncommitted partial writes.
+fn recover_pressures(
+    p1: PressureRecord,
+    p2: PressureRecord
+) -> (result: RecoverySummary) {
+    let c1: u64 = select_u64(p1.committed, 1, 0);
+    let c2: u64 = select_u64(p2.committed, 1, 0);
+    let u1: u64 = select_u64(p1.committed, 0, 1);
+    let u2: u64 = select_u64(p2.committed, 0, 1);
+    let r1: u64 = select_u64(p1.committed && p1.stage == 6, 1, 0);
+    let r2: u64 = select_u64(p2.committed && p2.stage == 6, 1, 0);
+    let o1: u64 = select_u64(p1.committed && p1.stage < 6, 1, 0);
+    let o2: u64 = select_u64(p2.committed && p2.stage < 6, 1, 0);
+    return RecoverySummary {
+        committed_retained: c1 +% c2,
+        uncommitted_rejected: u1 +% u2,
+        open_pressures: o1 +% o2,
+        fully_resolved_pressures: r1 +% r2
+    };
+}
