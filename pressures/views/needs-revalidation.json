@@ -438,6 +438,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "native-integer-literal-range",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-EBDA960DD998",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "blocking",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native compiler silently changes out-of-range integer literals",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-doctor"
       ],
       "capability": "nested_bounded_sequence_record_lowering",
@@ -4134,9 +4165,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 12,
-      "UNRECONCILED": 50
+      "UNRECONCILED": 51
     },
-    "unreconciled": 50
+    "unreconciled": 51
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

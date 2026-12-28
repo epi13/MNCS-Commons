@@ -72,7 +72,8 @@
     ],
     "compiler.frontend": [
       "MNCS-COMPILER-74A11C7ADBCF",
-      "MNCS-COMPILER-89053DBC555F"
+      "MNCS-COMPILER-89053DBC555F",
+      "MNCS-COMPILER-EBDA960DD998"
     ],
     "compiler.inference": [
       "MNCS-COMPILER-063FD4958AA9"

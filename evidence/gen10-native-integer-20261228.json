@@ -1,0 +1,42 @@
+{
+  "compiler": "d97e6ff65101e961f9d52ee7ab7b0c921ed56749cfbc13eaf8d24ec68318c6d0",
+  "vm": "94dddf6d10d20c743722994479959485e0bfeea64bf5c6d3988ba5802f102233",
+  "cases": [
+    {
+      "source": "mncs 0.19; module audit.integer; fn value() -> (r: u64) { return 18446744073709551615; }\n",
+      "artifact": "sha256:f7770dc5ed7431ee3f9a46e672f7502ed15e7a353651a4bafddcb60bd54a30fa",
+      "returned": "18446744073709551615",
+      "expected": "18446744073709551615"
+    },
+    {
+      "source": "mncs 0.19; module audit.integer; fn value() -> (r: i64) { return -9223372036854775808; }\n",
+      "artifact": "sha256:ccb6b6cfa121cecc9836d77bcf9f9d291f2e3ddaf4f6b263d36353e1dde08aa2",
+      "returned": "-9223372036854775808",
+      "expected": "-9223372036854775808"
+    },
+    {
+      "source": "mncs 0.19; module audit.integer; fn value() -> (r: u64) { return 18446744073709551616; }\n",
+      "artifact": "sha256:e2a2637cb8b351d61cd5850324e742c7362debef70f9883b1b0edca1363b8af7",
+      "returned": "1844674407370955161",
+      "expected": "reject"
+    },
+    {
+      "source": "mncs 0.19; module audit.integer; fn value() -> (r: i64) { return 9223372036854775808; }\n",
+      "artifact": "sha256:b93a2b38d7c5713121b61cb9a8a79e243a1b319b1fc211f523056ce3aff1e91a",
+      "returned": "-9223372036854775808",
+      "expected": "reject"
+    },
+    {
+      "source": "mncs 0.19; module audit.integer; fn value() -> (r: i64) { return -9223372036854775809; }\n",
+      "artifact": "sha256:d7825d6d14ce4d6adb98baf4561a37feb261f14168db7961e1d79e90ed1cdc88",
+      "returned": "9223372036854775807",
+      "expected": "reject"
+    },
+    {
+      "source": "mncs 0.19; module audit.integer; fn value() -> (r: u64) { return -1; }\n",
+      "artifact": "sha256:5642971b4ea9ea552948600efe3af4cd6fdd9a63f7a8fca9c5fbff1a4b79b139",
+      "returned": "18446744073709551615",
+      "expected": "reject"
+    }
+  ]
+}

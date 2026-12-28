@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "native-integer-literal-range",
+  "contentDigest": "sha256:3f4ba795ead971a76b2d41a5e8056b1a0abc1c0b2834759bbdabc29b4dc0b40c",
+  "discoveredAt": "2026-12-28T07:54:44Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.frontend",
+  "id": "MNCS-COMPILER-EBDA960DD998",
+  "identity": {
+    "capability": "native-integer-literal-range",
+    "domain": "compiler.frontend",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0041",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0041"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "evidence/gen10-native-integer-20261228.json",
+    "signature": "legacy:mncs-compiler:CP-0041"
+  },
+  "requiredBehavior": "Reject overflow and values outside the destination range before publishing an artifact. Preserve exact signed and unsigned boundary values through VM execution.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "blocking",
+  "signals": {},
+  "sourceRef": {
+    "path": "src/compiler/decl_prove.mncs",
+    "repository": "mncs-compiler",
+    "revision": "7d1a587a4660668713565c5dd3114c301c498d81"
+  },
+  "summary": "Native decimal.elf admits u64 18446744073709551616 as 1844674407370955161, i64 9223372036854775808 as its minimum, i64 -9223372036854775809 as its maximum and u64 -1 as its maximum. Valid u64 maximum and i64 minimum execute exactly. This occurs before frozen transport and is separate from wide interchange.",
+  "target": "compiler",
+  "title": "Native compiler silently changes out-of-range integer literals",
+  "version": "1"
+}

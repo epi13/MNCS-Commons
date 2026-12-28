@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:cc2756818272c8ece3d195ff6cad882acd89562730a8b06707f3bf2076538e2d",
+  "evidence": [
+    {
+      "id": "integer-boundaries-d97e6ff6",
+      "kind": "native-compiler",
+      "ref": "evidence/gen10-native-integer-20261228.json",
+      "status": "FAIL",
+      "summary": "Native decimal.elf admits u64 18446744073709551616 as 1844674407370955161, i64 9223372036854775808 as its minimum, i64 -9223372036854775809 as its maximum and u64 -1 as its maximum. Valid u64 maximum and i64 minimum execute exactly. This occurs before frozen transport and is separate from wide interchange."
+    }
+  ],
+  "id": "MNCS-COMPILER-EBDA960DD998--OBS-8A40836B40F5",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:54:44Z",
+  "pressureId": "MNCS-COMPILER-EBDA960DD998",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "FAIL"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native-integer-20261228.json"
+  },
+  "summary": "Native decimal.elf admits u64 18446744073709551616 as 1844674407370955161, i64 9223372036854775808 as its minimum, i64 -9223372036854775809 as its maximum and u64 -1 as its maximum. Valid u64 maximum and i64 minimum execute exactly. This occurs before frozen transport and is separate from wide interchange.",
+  "version": "1",
+  "workaround": {}
+}
