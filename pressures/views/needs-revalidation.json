@@ -560,10 +560,10 @@
       "id": "MNCS-COMPILER-F37AD881B406",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-D43BB39A498E",
-        "observedAt": "2026-12-28T19:40:04Z",
+        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-913D715D284B",
+        "observedAt": "2026-12-28T20:02:18Z",
         "repository": "mncs-commons",
-        "summary": "Compiler-derived inclusive reference bounds covered all 18 Commons cases and eight Web traces. A full 1024-byte token_valid invocation with a valid one-byte window returned at the predicted 81950 steps and exhausted at 81949. Repeated calls count separately. Unsupported cycles and arithmetic overflow yield no child estimate. General resource costs remain unresolved."
+        "summary": "Gen-10 iteration-steps now bounds successful entry-to-return interpreter costs, including early returns and child calls. All 18 Commons cases and eight Web traces fit. The compiler supplied the 81950-step Web token maximum directly. All 78 finite search cases matched their predicted extrema. Failure costs, backend costs and arbitrary cycles are outside this result."
       },
       "reporters": [
         "mncs-commons",

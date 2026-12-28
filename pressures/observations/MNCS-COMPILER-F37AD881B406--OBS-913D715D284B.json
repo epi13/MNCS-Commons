@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "e7583231fecbfdcc917b17a60f35888b4297090d"
+  },
+  "contentDigest": "sha256:788e77491803287a46604d401b83c335cd469a2d487f483dfd37eba221d06667",
+  "evidence": [
+    {
+      "id": "return-steps-e758323",
+      "kind": "verification",
+      "ref": "evidence/return-steps-e758323.json",
+      "status": "PASS",
+      "summary": "Gen-10 iteration-steps now bounds successful entry-to-return interpreter costs, including early returns and child calls. All 18 Commons cases and eight Web traces fit. The compiler supplied the 81950-step Web token maximum directly. All 78 finite search cases matched their predicted extrema. Failure costs, backend costs and arbitrary cycles are outside this result."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-913D715D284B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T20:02:18Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_iteration_steps.py",
+    "repository": "mncs-compiler",
+    "revision": "e7583231fecbfdcc917b17a60f35888b4297090d"
+  },
+  "summary": "Gen-10 iteration-steps now bounds successful entry-to-return interpreter costs, including early returns and child calls. All 18 Commons cases and eight Web traces fit. The compiler supplied the 81950-step Web token maximum directly. All 78 finite search cases matched their predicted extrema. Failure costs, backend costs and arbitrary cycles are outside this result.",
+  "version": "1",
+  "workaround": {}
+}

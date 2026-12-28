@@ -1,0 +1,102 @@
+{
+  "compiler": "e7583231fecbfdcc917b17a60f35888b4297090d",
+  "commons": "2a61412a4ddd9a19e39f890ad62d4947e4fd4f55",
+  "web": "922b4bb4aa173c64e451314431895b5b4f240094",
+  "summary": "Gen-10 iteration-steps now bounds successful entry-to-return interpreter costs, including early returns and child calls. All 18 Commons cases and eight Web traces fit. The compiler supplied the 81950-step Web token maximum directly. All 78 finite search cases matched their predicted extrema. Failure costs, backend costs and arbitrary cycles are outside this result.",
+  "command": "mncs iteration-steps <source>",
+  "commonsBounds": {
+    "advance_pressure_lifecycle": {
+      "exact": false,
+      "maxSteps": 729108,
+      "minSteps": 8
+    },
+    "bytes_equal": {
+      "exact": false,
+      "maxSteps": 2828,
+      "minSteps": 6
+    },
+    "contains_repository": {
+      "exact": false,
+      "maxSteps": 90823,
+      "minSteps": 7
+    },
+    "pressure_lifecycle_projection": {
+      "exact": false,
+      "maxSteps": 186653723,
+      "minSteps": 15
+    },
+    "profile_matches": {
+      "exact": false,
+      "maxSteps": 93693,
+      "minSteps": 16
+    },
+    "query_pressure_rows": {
+      "exact": false,
+      "maxSteps": 47854719795,
+      "minSteps": 51
+    },
+    "query_pressure_view": {
+      "exact": false,
+      "maxSteps": 47783401523,
+      "minSteps": 51
+    },
+    "severity_matches": {
+      "exact": false,
+      "maxSteps": 252,
+      "minSteps": 6
+    }
+  },
+  "webBounds": {
+    "token_valid": {
+      "exact": false,
+      "maxSteps": 81950,
+      "minSteps": 8
+    },
+    "key_eq": {
+      "exact": false,
+      "maxSteps": 24613,
+      "minSteps": 5
+    },
+    "pairs_valid": {
+      "exact": false,
+      "maxSteps": 111642,
+      "minSteps": 5
+    },
+    "query_value": {
+      "exact": false,
+      "maxSteps": 25299054,
+      "minSteps": 11
+    },
+    "split_target": {
+      "exact": false,
+      "maxSteps": 122941,
+      "minSteps": 14
+    },
+    "param_match": {
+      "exact": false,
+      "maxSteps": 52287,
+      "minSteps": 6
+    },
+    "prefix_eq": {
+      "exact": false,
+      "maxSteps": 27679,
+      "minSteps": 5
+    },
+    "route_match": {
+      "exact": false,
+      "maxSteps": 837501,
+      "minSteps": 12
+    }
+  },
+  "controls": [
+    "fixed 16 10 55",
+    "search 31 7 56",
+    "twice 31 18 116"
+  ],
+  "columns": [
+    "function",
+    "inputs",
+    "minimum",
+    "maximum"
+  ]
+}
