@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - 'pressures/records/**'
+      - 'pressures/views/by-repository.json'
+      - 'evidence/environment-pressure-heads.json'
       - 'pressures/observations/**'
       - 'evidence/environment-pressure-sources.json'
       - '.github/workflows/environment-pressure-coverage.yml'
@@ -14,7 +16,9 @@ permissions:
 jobs:
   coverage:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 25
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +40,7 @@ jobs:
           root = Path('pressures')
           links = defaultdict(set)
           records = set()
+          observations = {}
           for path in (root / 'records').glob('*.json'):
               record = json.loads(path.read_bytes())
               records.add(record['id'])
@@ -48,6 +53,9 @@ jobs:
               if key and obs['repository'] == 'mncs-environment':
                   if obs['pressureId'] not in records:
                       raise ValueError('dangling Environment observation')
+                  if path.stem != obs['id'] or obs['id'] in observations:
+                      raise ValueError('ambiguous observation identity')
+                  observations[obs['id']] = obs
                   links[key].add(obs['pressureId'])
 
           source = Path('environment/pressures/registry.json')
@@ -67,7 +75,7 @@ jobs:
               seen.add(key)
               if not owner.search(row['owner']):
                   continue
-              raw = json.dumps(row, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+              raw = json.dumps(row, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()
               digest = hashlib.sha256(raw).hexdigest()
               state = ('missing' if not links[key] else 'ambiguous' if len(links[key]) != 1
                        else 'changed' if baseline.get(key) != digest else 'mapped')
@@ -77,12 +85,97 @@ jobs:
           output = dict(environmentRevision=revision, reports=report)
           Path('pressure-coverage.json').write_text(json.dumps(output, sort_keys=True, indent=2) + '\n')
           print(json.dumps(output, sort_keys=True))
-          if not report or any(row['state'] != 'mapped' for row in report.values()):
+          heads = json.loads(Path('evidence/environment-pressure-heads.json').read_bytes())
+          if heads.keys() != baseline.keys():
+              raise ValueError('reviewed heads and source baseline disagree')
+          visible = json.loads((root/'views/by-repository.json').read_bytes())['repositories']['mncs-environment']
+          commons = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          inventory, accepted = [], []
+          for key in sorted(report):
+              if key in seen and 'sourceSha256' in report[key]:
+                  inventory.append(dict(repository='mncs-environment', path='pressures/registry.json',
+                                        identity=key, revision=revision, sha256=report[key]['sourceSha256']))
+              if key not in heads:
+                  continue
+              obs = observations[heads[key]]
+              ref, meta = obs['sourceRef'], obs['metadata']
+              if (meta['environmentPressureId'] != key or meta['sourceSha256'] != baseline[key]
+                      or ref['repository'] != 'mncs-environment' or ref['path'] != 'pressures/registry.json'
+                      or not re.fullmatch('[0-9a-f]{40}', ref['revision'])):
+                  raise ValueError('invalid reviewed Environment head')
+              source = dict(repository=ref['repository'], path=ref['path'], revision=ref['revision'],
+                            identity=key, sha256=meta['sourceSha256'])
+              accepted.append(dict(source=source, pressure=obs['pressureId'], accepted=True))
+          for name, payload in [
+              ('inventory', dict(schema_version='mncs.pressures/1', sources=inventory)),
+              ('commons', dict(schema_version='mncs.commons/1', revision=commons,
+                               observations=accepted, visible=visible)),
+          ]:
+              Path(name+'.json').write_text(json.dumps(payload, sort_keys=True)+'\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-environment
+          ref: c54e0bb3eb2011a2a7ac212189b3f2c4d1a522ca
+          path: replay/environment
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-stdlib
+          ref: f04c01fb8b7729b1fd00b4419b462c411f2c4413
+          path: replay/mncs-stdlib
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-compiler
+          ref: b002d1c754e71b5f3f034dc85e4a4073b98ab44d
+          path: compiler
+          persist-credentials: false
+          sparse-checkout: bootstrap/gen10
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-language
+          ref: f06513c35583ab74258b360ca4a903d9b487f14f
+          path: bootstrap
+          persist-credentials: false
+      - name: Build pinned Gen-10 comparison runtime
+        working-directory: bootstrap
+        run: |
+          bash ../compiler/bootstrap/gen10/apply-unix.sh
+          cargo build --locked --bin mncs
+      - name: Run native Environment and retain pending decisions
+        working-directory: replay/environment
+        run: |
+          set -eo pipefail
+          cp ../../inventory.json ../../commons.json .
+          result=0
+          ../../bootstrap/target/debug/mncs run-app native-applications/pressure-sync.json \
+            --grant-structured snapshot --step-budget 20000000 -- inventory.json commons.json plan.json || result=$?
+          [[ "$result" == 0 || "$result" == 5 ]] || exit "$result"
+          cp plan.json ../../pressure-plan.json
+          python3 - "$result" <<'PY'
+          import json, sys
+          from pathlib import Path
+          plan, inv, authority, coverage = [json.loads(Path(p).read_bytes()) for p in
+              ('plan.json','inventory.json','commons.json','../../pressure-coverage.json')]
+          sources = inv['sources']
+          codes = plan['decisions'][:len(sources)]
+          if (plan['schema_version'] != 'mncs.plan/1' or plan['sources'] != sources
+                  or plan['commons_revision'] != authority['revision'] or not sources
+                  or len(codes) != len(sources) or plan['current'] != codes.count(0)
+                  or any(code not in range(6) for code in codes)
+                  or (sys.argv[1] == '0') != (not any(codes))):
+              raise ValueError('invalid native reconciliation receipt')
+          if any(codes) or any(r['state'] != 'mapped' for r in coverage['reports'].values()):
               raise SystemExit('Environment pressure sources require Commons review')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: environment-pressure-coverage
-          path: pressure-coverage.json
+          path: |
+            pressure-coverage.json
+            inventory.json
+            commons.json
+            pressure-plan.json
           if-no-files-found: error

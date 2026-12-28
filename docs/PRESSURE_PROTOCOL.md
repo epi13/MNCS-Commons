@@ -288,8 +288,23 @@ revision, report IDs, individual source hashes and matching pressure IDs.
 Missing, ambiguous, changed, removed or reassigned reports fail the check.
 Review the original report, append the appropriate observation or record,
 and update `evidence/environment-pressure-sources.json` using the reviewed
-row's SHA-256 over sorted compact UTF-8 JSON. A hash pins a reviewed input
+row's SHA-256 over compact sorted-key JSON with ASCII escapes. Pin the
+corresponding observation ID in `evidence/environment-pressure-heads.json`.
+Its source reference must name the exact Environment commit and registry
+path. Set `metadata.sourceSha256` to the reviewed digest and keep prior
+observations intact. Even a revision-only change requires a new pin. A hash pins a reviewed input
 and grants no lifecycle authority. A missing report never closes a pressure.
+
+The job also projects the live rows into `inventory.json` and the reviewed
+observations and repository view into `commons.json`. It runs the pinned
+Environment pressure-sync application with the pinned Gen-10 runtime.
+Only the registry data comes from moving Environment main. Download
+`pressure-plan.json` alongside both inputs to inspect the decisions in
+source order. Codes 1 through 5 mean missing, stale, rejected, missing
+from the view and conflicting respectively. Zero means current and 6
+pads unused slots. A pending plan fails CI and remains available for
+review. The job has read access and cannot admit observations or change
+pressure status.
 
 The runner sees the committed registry only. Machine-local `mncs-env pressures`
 reports require a separate authorized reconciliation. Keep local paths,
