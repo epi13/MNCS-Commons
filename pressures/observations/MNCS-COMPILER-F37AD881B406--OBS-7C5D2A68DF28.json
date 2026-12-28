@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:56c2f147ef8b1d008a06df71256ce0e81cb6897f1778df1917a729498bc5a526",
+  "evidence": [
+    {
+      "id": "finish-query-8a98a59",
+      "kind": "verification",
+      "ref": "evidence/gen10-finish-query-8a98a59.json",
+      "status": "PASS",
+      "summary": "Commons finish_query rejects oversized builders before slicing. Gen-10 verifies the length of the same immutable record field. Kernel now has 117 PASS and 11 UNKNOWN, comprising eight exact iteration costs and three machine intents. The 237-pressure registry regenerated with current views."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-7C5D2A68DF28",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T11:54:20Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/static-proofs.patch",
+    "repository": "mncs-compiler",
+    "revision": "8a98a591210e0333bbc7ae0be84995b61405c3e1"
+  },
+  "summary": "Commons finish_query rejects oversized builders before slicing. Gen-10 verifies the length of the same immutable record field. Kernel now has 117 PASS and 11 UNKNOWN, comprising eight exact iteration costs and three machine intents. The 237-pressure registry regenerated with current views.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

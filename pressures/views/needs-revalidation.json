@@ -672,6 +672,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-commons",
         "mncs-compiler",
         "mncs-environment"
       ],
@@ -685,6 +686,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-commons",
         "mncs-compiler",
         "mncs-environment"
       ],
@@ -695,12 +697,12 @@
       "title": "Pressure kernel runtime agreement retains compilation obligations",
       "unresolved": true,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "unknown",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
-        "unknown": 0
+        "unknown": 1
       }
     },
     {

@@ -425,6 +425,7 @@ fn push_query_item(builder: PressureQueryBuilder, item: PressureQueryItem, inclu
 }
 
 fn finish_query(builder: PressureQueryBuilder) -> (result: PressureQueryResult) {
+    if builder.length > builder.values.len { fail isolated; }
     return PressureQueryResult { rows: builder.values[0..builder.length] };
 }
 

@@ -1,0 +1,85 @@
+{
+  "summary": "Commons finish_query rejects oversized builders before slicing. Gen-10 verifies the length of the same immutable record field. Kernel now has 117 PASS and 11 UNKNOWN, comprising eight exact iteration costs and three machine intents. The 237-pressure registry regenerated with current views.",
+  "compiler": "8a98a591210e0333bbc7ae0be84995b61405c3e1",
+  "sourceSha256": "81e590e6e1df9fd8b51612f0cabfe1e8c4d607469334f2f0c45d02ad5ed1cb6e",
+  "priorCompiler": "dc740364458e90f2cf28750b7aa998e128250c97",
+  "guardedPriorPass": 116,
+  "unguardedCurrentPass": 116,
+  "guardedCurrentPass": 117,
+  "proof": {
+    "schema_version": "0.2",
+    "identity": "mncs:0.2:obligation:body:view-range-valid:d5a1beddd7d731248bd6dc2657cf96aece52841514f6d886d6f4f70984da9e52",
+    "subject": "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::b3::%24mncs%24view%247",
+    "requirement": "mncs:0.2:requirement:view-range-valid:d5a1beddd7d731248bd6dc2657cf96aece52841514f6d886d6f4f70984da9e52",
+    "status": "PASS",
+    "method": "language-proven-view-span",
+    "assumptions": [],
+    "dependencies": [
+      "mncs:0.2:block:commons.pressure.lifecycle::finish_query::b1",
+      "mncs:0.2:block:commons.pressure.lifecycle::finish_query::b2",
+      "mncs:0.2:block:commons.pressure.lifecycle::finish_query::b3",
+      "mncs:0.2:block:commons.pressure.lifecycle::finish_query::entry",
+      "mncs:0.2:function:commons.pressure.lifecycle::finish_query",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::b3::%24mncs%24c%245",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::b3::%24mncs%24proj%244",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::b3::%24mncs%24proj%246",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::b3::%24mncs%24view%247",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::entry::%24mncs%24proj%240",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::entry::%24mncs%24proj%241",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::entry::%24mncs%24seqlen%242",
+      "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::entry::%24mncs%24v%243"
+    ],
+    "freshness": "current",
+    "fallback": null
+  },
+  "appendedProbe": "\nfn probe_finish(n: u64) -> (result: u64) {\n    let b: PressureQueryBuilder = empty_query_builder();\n    let q: PressureQueryResult = finish_query(PressureQueryBuilder { ..b, length: n });\n    return q.rows.len;\n}\n",
+  "backend": "mncs-research-bytecode",
+  "results": {
+    "0": [
+      {
+        "integer": {
+          "type": {
+            "bits": 64,
+            "signed": false
+          },
+          "value": 0
+        }
+      }
+    ],
+    "1": [
+      {
+        "integer": {
+          "type": {
+            "bits": 64,
+            "signed": false
+          },
+          "value": 1
+        }
+      }
+    ],
+    "255": [
+      {
+        "integer": {
+          "type": {
+            "bits": 64,
+            "signed": false
+          },
+          "value": 255
+        }
+      }
+    ],
+    "256": [
+      {
+        "integer": {
+          "type": {
+            "bits": 64,
+            "signed": false
+          },
+          "value": 256
+        }
+      }
+    ],
+    "257": "failure terminator reached: Isolated",
+    "18446744073709551615": "failure terminator reached: Isolated"
+  }
+}
