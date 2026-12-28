@@ -52,5 +52,29 @@ jobs:
           assert len(json_files) >= 1400, f"expected >= 1400 preserved JSON records, found {len(json_files)}"
           for jf in json_files:
               json.loads(jf.read_text(encoding="utf-8"))
+          # Pressure identities are descriptive. Never execute ledger content.
+          manifest = json.loads(Path("pressures/repositories.json").read_text())
+          for location in ("repositories.json", "src/mncs_commons/data/pressure-repositories-v1.json"):
+              if json.loads(Path(location).read_text()) != manifest:
+                  raise SystemExit(f"pressure repository inventory drift in {location}")
+          names, origins = {}, set()
+          for row in manifest["repositories"]:
+              owner = row["id"]
+              origin = row["repository"].casefold()
+              if owner.casefold() in names or origin in origins or row["authority"] != "descriptive-only":
+                  raise SystemExit(f"invalid or repeated pressure identity {owner}")
+              origins.add(origin)
+              for spelling in [owner, *row.get("aliases", [])]:
+                  if names.setdefault(spelling.casefold(), owner) != owner:
+                      raise SystemExit(f"ambiguous pressure identity {spelling}")
+          for folder in ("records", "observations", "events"):
+              for path in (Path("pressures") / folder).glob("*.json"):
+                  item = json.loads(path.read_text())
+                  participants = list(item.get("affectedRepositories", []))
+                  participants.extend(item[k] for k in ("repository", "discoveredBy", "actor") if k in item)
+                  for name in participants:
+                      if name.casefold() not in names:
+                          raise SystemExit(f"missing pressure participant {name} in {path}")
+          print(f"Verified {len(origins)} distinct pressure repositories.")
           print(f"Verified {len(required_mncs)} core native MNCS modules and {len(json_files)} intact JSON records.")
           PY

@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:e665e6dc8f7ebc88067eeadfebc846ad6ae4ac45ab4149a0ae0677bd6137d909",
+  "evidence": [
+    {
+      "id": "pressure-reporter-audit-20261228",
+      "kind": "inventory",
+      "ref": "evidence/gen10-reporter-coverage-20261228.json",
+      "status": "UNKNOWN",
+      "summary": "15 of 33 audited source checkouts were missing from the descriptive pressure inventory. All 33 now have exact names in the 50-entry inventory. Historical normalization still rejects 13 of the additions and rewrites mncs-control to mncs-control-mcp. Automated Environment publication remains unverified."
+    }
+  ],
+  "id": "MNCS-TOOLING-57B709C86480--OBS-B5DB24211E77",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:35:05Z",
+  "pressureId": "MNCS-TOOLING-57B709C86480",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-reporter-coverage-20261228.json"
+  },
+  "summary": "15 of 33 audited source checkouts were missing from the descriptive pressure inventory. All 33 now have exact names in the 50-entry inventory. Historical normalization still rejects 13 of the additions and rewrites mncs-control to mncs-control-mcp. Automated Environment publication remains unverified.",
+  "version": "1",
+  "workaround": {}
+}

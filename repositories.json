@@ -7,15 +7,42 @@
       "role": "family participant"
     },
     {
+      "aliases": [
+        "machine-native-complexity-standard"
+      ],
       "authority": "descriptive-only",
       "id": "mncs",
-      "repository": "epi13/mncs",
+      "repository": "epi13/machine-native-complexity-standard",
       "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-actions",
+      "repository": "epi13/mncs-actions",
+      "role": "automation transport and evidence"
     },
     {
       "authority": "descriptive-only",
       "id": "mncs-atlas",
       "repository": "epi13/mncs-atlas",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-atomic",
+      "repository": "epi13/mncs-atomic",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-automation",
+      "repository": "epi13/mncs-automation",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-cli",
+      "repository": "epi13/mncs-cli",
       "role": "family participant"
     },
     {
@@ -32,8 +59,20 @@
     },
     {
       "authority": "descriptive-only",
+      "id": "mncs-control",
+      "repository": "epi13/mncs-control",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
       "id": "mncs-control-mcp",
       "repository": "epi13/mncs-control-mcp",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-crypto",
+      "repository": "epi13/mncs-crypto",
       "role": "family participant"
     },
     {
@@ -44,21 +83,15 @@
     },
     {
       "authority": "descriptive-only",
-      "id": "mncs-actions",
-      "repository": "epi13/mncs-actions",
-      "role": "automation transport and evidence"
+      "id": "mncs-debug",
+      "repository": "epi13/mncs-debug",
+      "role": "canonical debugger provider"
     },
     {
       "authority": "descriptive-only",
       "id": "mncs-doc",
       "repository": "epi13/mncs-doc",
       "role": "document capability workload"
-    },
-    {
-      "authority": "descriptive-only",
-      "id": "mncs-debug",
-      "repository": "epi13/mncs-debug",
-      "role": "canonical debugger provider"
     },
     {
       "authority": "descriptive-only",
@@ -74,8 +107,26 @@
     },
     {
       "authority": "descriptive-only",
+      "id": "mncs-environment",
+      "repository": "epi13/mncs-environment",
+      "role": "environment composition consumer"
+    },
+    {
+      "authority": "descriptive-only",
       "id": "mncs-fabric",
       "repository": "epi13/mncs-fabric",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-fem",
+      "repository": "epi13/mncs-fem",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-fluid",
+      "repository": "epi13/mncs-fluid",
       "role": "family participant"
     },
     {
@@ -114,6 +165,12 @@
     },
     {
       "authority": "descriptive-only",
+      "id": "mncs-lab",
+      "repository": "epi13/mncs-lab",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
       "id": "mncs-language",
       "repository": "epi13/mncs-language",
       "role": "language owner"
@@ -126,6 +183,12 @@
     },
     {
       "authority": "descriptive-only",
+      "id": "mncs-learn",
+      "repository": "epi13/mncs-learn",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
       "id": "mncs-lineage",
       "repository": "epi13/mncs-lineage",
       "role": "family participant"
@@ -134,6 +197,18 @@
       "authority": "descriptive-only",
       "id": "mncs-math",
       "repository": "epi13/mncs-math",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-media",
+      "repository": "epi13/mncs-media",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-memory",
+      "repository": "epi13/mncs-memory",
       "role": "family participant"
     },
     {
@@ -162,8 +237,20 @@
     },
     {
       "authority": "descriptive-only",
+      "id": "mncs-service",
+      "repository": "epi13/mncs-service",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
       "id": "mncs-signal",
       "repository": "epi13/mncs-signal",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-stdlib",
+      "repository": "epi13/mncs-stdlib",
       "role": "family participant"
     },
     {
@@ -186,8 +273,20 @@
     },
     {
       "authority": "descriptive-only",
+      "id": "mncs-ui",
+      "repository": "epi13/mncs-ui",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
       "id": "mncs-validator-rs",
       "repository": "epi13/mncs-validator-rs",
+      "role": "family participant"
+    },
+    {
+      "authority": "descriptive-only",
+      "id": "mncs-vm",
+      "repository": "epi13/mncs-vm",
       "role": "family participant"
     },
     {

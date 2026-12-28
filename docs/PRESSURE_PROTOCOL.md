@@ -27,6 +27,20 @@ The JSON Schema is [`schemas/mncs-family-pressure-v1.schema.json`](../schemas/mn
 The Python validator adds cross-document and evidence-gated invariants that a
 structural schema cannot express.
 
+## Reporter identity
+
+The descriptive inventory in `pressures/repositories.json` must agree with
+`repositories.json` and the packaged `src/mncs_commons/data/pressure-repositories-v1.json`.
+CI checks participant names and aliases across declarations, observations
+and events. Membership grants no publication authority. Preserve the source
+revision and exact repository ID when submitting evidence. In particular,
+`mncs-control` and `mncs-control-mcp` have distinct origins. Stop if an
+older adapter rewrites one into the other.
+
+The [reporter audit](../evidence/gen10-reporter-coverage-20261228.json)
+records known historical adapter gaps. Updating these files alone does
+not establish automatic delivery from Environment.
+
 ## Global identities
 
 An id is generated from the stable tuple

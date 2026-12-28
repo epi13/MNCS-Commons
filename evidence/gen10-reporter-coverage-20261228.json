@@ -1,0 +1,91 @@
+{
+  "scope": "Exact descriptive repository IDs for all 33 audited checkouts. Each added origin matched epi13/<id> and the audited commit was present. No reporter authority granted.",
+  "source": "evidence/gen10-pressure-coverage-20261228.json",
+  "oldPressureEntries": 35,
+  "currentEntries": 50,
+  "additions": [
+    {
+      "id": "mncs-atomic",
+      "revision": "fb1949a31941b6d26bbafed2c1f862c79280bcfa",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-automation",
+      "revision": "beb4ef50d70d7ee77782b77d8f33abb68abb5726",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-cli",
+      "revision": "97857b5177dc0126270f6b131e198b8e2cd23ff2",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-control",
+      "revision": "17e30ab3399e2f29d96241c47049a17e7776f515",
+      "legacyNormalization": "mncs-control-mcp"
+    },
+    {
+      "id": "mncs-crypto",
+      "revision": "07c862b7664ed20c3ff314db76524e4cacd0e7fe",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-fem",
+      "revision": "8b06297eb33b101bdcb76edf1a36b2bd26a8d7e9",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-fluid",
+      "revision": "00b33a179fb6273ed68121574424c0b822eab87f",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-lab",
+      "revision": "6668cded56d89437c90438243af6988c6fa0e1d4",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-learn",
+      "revision": "24f4d25d547613eafbe428c363f3e0ef30c0cadb",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-media",
+      "revision": "0508a38c8f396d13efded22170a1d5182314b879",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-memory",
+      "revision": "6bbfd7f2c0d18d1eaa8b0a39bbbcaa0662bb1fbf",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-service",
+      "revision": "0b79baf31826cfa5a8c9b3c80e5991c717203d72",
+      "legacyNormalization": "mncs-service"
+    },
+    {
+      "id": "mncs-stdlib",
+      "revision": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-ui",
+      "revision": "fd3b330e4a58c3d4f3a57aabe58732bbb316e4ed",
+      "legacyNormalization": null
+    },
+    {
+      "id": "mncs-vm",
+      "revision": "3b54504212cc68374bd0948fdc5faad4ce299732",
+      "legacyNormalization": null
+    }
+  ],
+  "legacyAdapter": "d0f2a8a037588d8d439418851f485e65e23c0368",
+  "remaining": "Historical normalization is separate from descriptive membership. Never route mncs-control evidence to mncs-control-mcp. No automatic publication or write authorization follows from this inventory.",
+  "standardIdentity": {
+    "id": "mncs",
+    "repository": "epi13/machine-native-complexity-standard",
+    "source": "src/mncs_commons/data/family-registry-v0alpha1.json",
+    "verifiedRevision": "43a87948ee909273a56b2ea8f79d342de27556c3"
+  }
+}
