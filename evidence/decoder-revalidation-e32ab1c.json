@@ -1,0 +1,20 @@
+{
+  "compiler": "e32ab1ccd7bfea1188fd73036ea556feafce9c92",
+  "store": "1d66570c242008f117755ef7ac0a089ee67a42aa",
+  "platform": "Linux x86-64",
+  "producer": "Gen-10 bootstrap proof CLI",
+  "binarySha256": "17cd02fea206a69aceaeb5d658373b1be7faa1e7af35d98a2c731d41d777d7c0",
+  "commands": [
+    "python3 bootstrap/gen10/check_decoder.py mncs",
+    "python3 bootstrap/gen10/check_decoder_backends.py mncs"
+  ],
+  "results": [
+    "Verified 19 decoder obligations, four results and two retained traps",
+    "mncs-research-bytecode: 265 cases matched",
+    "mncs-c11: 265 cases matched",
+    "mncs-llvm-ir: 265 cases matched",
+    "mncs-cranelift: 265 cases matched",
+    "mncs-portable-wasm-mvp: 265 cases matched"
+  ],
+  "summary": "The checked object_namespace reproducer passes all six overflow obligations. Each of five backends matched 263 returns and two expected failures. Store still uses wrapping arithmetic in src/store/identity.mncs. Other production decoders remain outside this check."
+}

@@ -2694,17 +2694,17 @@
         "mncs-store"
       ],
       "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
-      "classification": "STILL_REPRODUCES",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
       "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-AED76C32EC2E",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-AED76C32EC2E--OBS-5CCA440C2CF1",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: Checked-arithmetic obligations have no discharge path for input-bounded values."
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-LANG-AED76C32EC2E--OBS-71EC71CAE212",
+        "observedAt": "2026-12-28T23:08:35Z",
+        "repository": "mncs-compiler",
+        "summary": "The checked object_namespace reproducer passes all six overflow obligations. Each of five backends matched 263 returns and two expected failures. Store still uses wrapping arithmetic in src/store/identity.mncs. Other production decoders remain outside this check."
       },
       "reporters": [
         "mncs-compiler",
@@ -3653,10 +3653,10 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 5,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 15,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 16,
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 31,
-      "STILL_REPRODUCES": 22,
+      "STILL_REPRODUCES": 21,
       "UNRECONCILED": 13
     },
     "unreconciled": 13

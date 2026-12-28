@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "e32ab1ccd7bfea1188fd73036ea556feafce9c92"
+  },
+  "contentDigest": "sha256:0d4c291af1150d076ba23df8ea47627433230eda7658e2e4a6d25b45d2b90ccc",
+  "evidence": [
+    {
+      "id": "checked-decoder-p1-021",
+      "kind": "verification",
+      "ref": "evidence/decoder-revalidation-e32ab1c.json",
+      "status": "PASS",
+      "summary": "The checked object_namespace reproducer passes all six overflow obligations. Each of five backends matched 263 returns and two expected failures. Store still uses wrapping arithmetic in src/store/identity.mncs. Other production decoders remain outside this check."
+    }
+  ],
+  "id": "MNCS-LANG-AED76C32EC2E--OBS-71EC71CAE212",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "currentRefs": {
+      "mncs-compiler": "e32ab1ccd7bfea1188fd73036ea556feafce9c92",
+      "mncs-store": "1d66570c242008f117755ef7ac0a089ee67a42aa"
+    }
+  },
+  "observedAt": "2026-12-28T23:08:35Z",
+  "pressureId": "MNCS-LANG-AED76C32EC2E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_decoder.py",
+    "repository": "mncs-compiler",
+    "revision": "e32ab1ccd7bfea1188fd73036ea556feafce9c92"
+  },
+  "summary": "The checked object_namespace reproducer passes all six overflow obligations. Each of five backends matched 263 returns and two expected failures. Store still uses wrapping arithmetic in src/store/identity.mncs. Other production decoders remain outside this check.",
+  "version": "1",
+  "workaround": {}
+}
