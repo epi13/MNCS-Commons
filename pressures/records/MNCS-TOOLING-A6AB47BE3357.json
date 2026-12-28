@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-doctor",
+    "mncs-environment",
+    "mncs-forge"
+  ],
+  "capability": "provider-artifact-execution",
+  "contentDigest": "sha256:89cea28098d119b924d863dbd24abd446e66a721d80eb64c5dbd58ef6218480e",
+  "discoveredAt": "2026-12-28T09:03:08Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "forge.provider",
+  "id": "MNCS-TOOLING-A6AB47BE3357",
+  "identity": {
+    "capability": "provider-artifact-execution",
+    "domain": "forge.provider",
+    "reproducerSignature": "mncs-forge.provider-artifact-execution/2 missing invocation path in Git tree",
+    "target": "tooling"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "signature": "mncs-forge.provider-artifact-execution/2 missing invocation path in Git tree"
+  },
+  "requiredBehavior": "Bind provider-artifact-execution/2 to a runnable native implementation with tracked fingerprint inputs. Reopen the Doctor artifact through the declared contract and verify execution and build receipts.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": ".mncs/project.json",
+    "repository": "mncs-forge",
+    "revision": "f21f2b869712d47dd9d1acc65c6715b72b95301b"
+  },
+  "summary": "Forge main declares provider-artifact-execution/2 through scripts/forge_runtime.py, absent from the declared revision. Doctor depends on that contract. Archived C ABI replay passes.",
+  "target": "tooling",
+  "title": "Forge provider artifact contract names a retired entry point",
+  "version": "1"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:a3b8ddecbd1e4fb79ed60237dc5dd1aac3f95f3dad61cc668d934690eea787c0",
+  "evidence": [
+    {
+      "id": "forge-entry-f21f2b8",
+      "kind": "verification",
+      "ref": "evidence/gen10-doctor-forge-retained-77.json#/currentForge",
+      "status": "FAIL",
+      "summary": "Forge main declares provider-artifact-execution/2 through scripts/forge_runtime.py, absent from the declared revision. Doctor depends on that contract. Archived C ABI replay passes."
+    }
+  ],
+  "id": "MNCS-TOOLING-A6AB47BE3357--OBS-9E0115A5F1EA",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:03:08Z",
+  "pressureId": "MNCS-TOOLING-A6AB47BE3357",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "FAIL"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".mncs/project.json",
+    "repository": "mncs-forge",
+    "revision": "f21f2b869712d47dd9d1acc65c6715b72b95301b"
+  },
+  "summary": "Forge main declares provider-artifact-execution/2 through scripts/forge_runtime.py, absent from the declared revision. Doctor depends on that contract. Archived C ABI replay passes.",
+  "version": "1",
+  "workaround": {}
+}

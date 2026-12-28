@@ -165,6 +165,9 @@
       "MNCS-TOOLING-660287B78610",
       "MNCS-TOOLING-B24EC76686BB"
     ],
+    "forge.provider": [
+      "MNCS-TOOLING-A6AB47BE3357"
+    ],
     "identity": [
       "MNCS-LANG-9DE65A412CF7",
       "MNCS-LANG-CD0DEF98FD10",

@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:4db1e7f5558b214ca984f0a02feeb2cf93b1ac6aedd6ee3710daf8b3c08079c6",
+  "evidence": [
+    {
+      "id": "doctor-retained-92d73bf",
+      "kind": "verification",
+      "ref": "evidence/gen10-doctor-forge-retained-77.json",
+      "status": "PASS",
+      "summary": "Doctor health returned 0, 9, 0 in one retained session and again after a process restart. The archived Forge transport built once and reused the exact receipt on reopen."
+    }
+  ],
+  "id": "MNCS-COMPILER-3ED14D656459--OBS-5BD5F1A8CA3A",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:03:08Z",
+  "pressureId": "MNCS-COMPILER-3ED14D656459",
+  "repository": "mncs-doctor",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".mncs/projection-artifact.json",
+    "repository": "mncs-doctor",
+    "revision": "92d73bfefb1d0bff8dc3b923f44c99d07b10a4c5"
+  },
+  "summary": "Doctor health returned 0, 9, 0 in one retained session and again after a process restart. The archived Forge transport built once and reused the exact receipt on reopen.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

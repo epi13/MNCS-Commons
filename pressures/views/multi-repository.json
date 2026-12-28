@@ -52,6 +52,7 @@
       },
       "reporters": [
         "mncs-compiler",
+        "mncs-doctor",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -65,7 +66,7 @@
       "verificationSummary": {
         "affected": 4,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },
@@ -3379,6 +3380,40 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-doctor",
+        "mncs-environment",
+        "mncs-forge"
+      ],
+      "capability": "provider-artifact-execution",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "forge.provider",
+      "fallbackLanguages": [],
+      "id": "MNCS-TOOLING-A6AB47BE3357",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "tooling",
+      "title": "Forge provider artifact contract names a retired entry point",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 4,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-actions",
         "mncs-debug",
         "mncs-forge"
@@ -3805,9 +3840,9 @@
       "PARTIALLY_RESOLVED": 16,
       "RESOLVED": 19,
       "STILL_REPRODUCES": 17,
-      "UNRECONCILED": 38
+      "UNRECONCILED": 39
     },
-    "unreconciled": 38
+    "unreconciled": 39
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

@@ -1,0 +1,303 @@
+{
+  "summary": "Doctor health returned 0, 9, 0 in one retained session and again after a process restart. The archived Forge transport built once and reused the exact receipt on reopen.",
+  "compilerBuild": "3000d41ce1fd60a6a5ebc4a55365c2300ab5b1dd",
+  "adapter": "ada0e5395f0c9cbd60886f2a6a87694d46cd10d9",
+  "inputs": {
+    "mncs-doctor": "92d73bfefb1d0bff8dc3b923f44c99d07b10a4c5",
+    "MNCS-Commons": "6b5d80bb5ce2a2945bae4a24cd3b4822fc41bee2",
+    "mncs-stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413"
+  },
+  "procedure": "Load the unchanged archived Forge src package. Instantiate ProviderArtifact with Doctor .mncs/projection-artifact.json, Doctor and Commons roots, matched Gen-10 CLI and libmncs_embed.so and a fresh cache. Call doctor.projection.provider.v1 health with eight u64 ones followed by 0, 1, 0 respectively. Repeat in another process using the same cache.",
+  "runs": {
+    "replay": [
+      {
+        "execution": "f1fbfa988f4e374cc08b79c36fb48ea947b867ef3d695c476a12dd7b0e2d769e",
+        "rebuilds": 1,
+        "result": {
+          "status": "returned",
+          "returned": [
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "steps": 40,
+          "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+          "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+          "backend": "mncs-research-bytecode",
+          "reused_session": true
+        }
+      },
+      {
+        "execution": "ba6746a6a7d1cd0a5a2c90bb96c137b75f596ee83afce3eee76b29633c201faa",
+        "rebuilds": 1,
+        "result": {
+          "status": "returned",
+          "returned": [
+            {
+              "integer": {
+                "value": 9,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "steps": 31,
+          "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+          "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+          "backend": "mncs-research-bytecode",
+          "reused_session": true
+        }
+      },
+      {
+        "execution": "f1fbfa988f4e374cc08b79c36fb48ea947b867ef3d695c476a12dd7b0e2d769e",
+        "rebuilds": 1,
+        "result": {
+          "status": "returned",
+          "returned": [
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "steps": 40,
+          "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+          "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+          "backend": "mncs-research-bytecode",
+          "reused_session": true
+        }
+      }
+    ],
+    "reopen": [
+      {
+        "execution": "f1fbfa988f4e374cc08b79c36fb48ea947b867ef3d695c476a12dd7b0e2d769e",
+        "rebuilds": 0,
+        "result": {
+          "status": "returned",
+          "returned": [
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "steps": 40,
+          "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+          "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+          "backend": "mncs-research-bytecode",
+          "reused_session": true
+        }
+      },
+      {
+        "execution": "ba6746a6a7d1cd0a5a2c90bb96c137b75f596ee83afce3eee76b29633c201faa",
+        "rebuilds": 0,
+        "result": {
+          "status": "returned",
+          "returned": [
+            {
+              "integer": {
+                "value": 9,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "steps": 31,
+          "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+          "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+          "backend": "mncs-research-bytecode",
+          "reused_session": true
+        }
+      },
+      {
+        "execution": "f1fbfa988f4e374cc08b79c36fb48ea947b867ef3d695c476a12dd7b0e2d769e",
+        "rebuilds": 0,
+        "result": {
+          "status": "returned",
+          "returned": [
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "steps": 40,
+          "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+          "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+          "backend": "mncs-research-bytecode",
+          "reused_session": true
+        }
+      }
+    ]
+  },
+  "build": {
+    "schema_version": "mncs.provider-build-receipt/1",
+    "identity": "837fee8cfead7190dfb555c31c1d5586c0eabc495d792c48294e15045f367abc",
+    "core": {
+      "inputs": {
+        "provider": {
+          "repository": "mncs-doctor",
+          "contract": "projection-health",
+          "version": "1"
+        },
+        "declaration_identity": "aad4473b71e7e505ecbe4a19b2e49be1686e6d3ab6f3b22c29b6511f206fbd9b",
+        "source_inputs": {
+          "mncs-doctor:mncs/doctor/projection/provider.mncs": "ef5b1a88cfe4ca26f33c7bdd929ac495a6b53073d6dd04960b9ffb1503779a8a",
+          "mncs-doctor:mncs/doctor/projection.mncs": "582cd94a18de854e6e5eb89e64c68a5be9e24d255865d9705920918159db9c02",
+          "mncs-doctor:.mncs/projection-artifact.json": "a7846b48a2b148668bf1bfe4a0730b472895e1efb68091c86f0b90e550f69b25",
+          "mncs-doctor:mncs/doctor/provider.mncs": "940e954723d1898f541ee79bb8d69320c8bb7850e21060f4e346cbaed2fff9e0",
+          "MNCS-Commons:src/mncs_commons/mesh/mncs/commons/family/provenance/v1.mncs": "afc6b0b0396f394f607851c39d5cbc8470dab797c90d914501757d3846d31fa1"
+        },
+        "compiler_artifact_sha256": "ade9aed1fcb9c6efd5dbf1a14fb605d3d915bdc1b97448a6310285e65a116fa6",
+        "build_transport_sha256": "b8a1cb64e8ab23cc5dd54d0ebdf311c80b49222d155773fa19ac8d78e5f2f033",
+        "configuration": {
+          "target": "mncs-research-bytecode",
+          "profile": "retained-bounded",
+          "effects": []
+        },
+        "dependency_roots": [
+          {
+            "repository": "mncs-doctor",
+            "path": "mncs",
+            "content_identity": "37716a11f9b338cfdadba1bb3a3dc954424b3b908b7449cff4406adc512fa70b"
+          },
+          {
+            "repository": "MNCS-Commons",
+            "path": "src/mncs_commons/mesh",
+            "content_identity": "689a90854356752b956d9f05a0cfde4afb1621f3bc0bc31fdcd9012b321f5229"
+          }
+        ],
+        "stdlib": {
+          "applicability": "not-consumed",
+          "evidence": "declared module closure contains only Automation, Commons provenance and Doctor provider modules"
+        },
+        "abi": {
+          "backend_schema": "0.6",
+          "runtime": "mncs-embed retained session C ABI",
+          "wire": "canonical MNCS value ABI"
+        }
+      },
+      "artifact": {
+        "address": "artifacts/3525330d3edd03f77fcc81f1610298d08ac0daba2906d742fb61ed4fe7cb691f.json",
+        "sha256": "3525330d3edd03f77fcc81f1610298d08ac0daba2906d742fb61ed4fe7cb691f",
+        "identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+        "payload_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+        "interface_identity": "57a8a51c3d89a5520a9988e659f751757bd5cd6538f3646dd336978832e1bcc4",
+        "schema_version": "0.6",
+        "backend": {
+          "identity": "mncs:compiler:backend:1f24243c2c15f1826cd129742e8217e09fab7a2911123043814f5c7ae5f16910",
+          "name": "mncs-research-bytecode",
+          "version": "0.1"
+        },
+        "target": "mncs:compiler:target-contract:7f5394766e6eb936b7f8d21f58e00f0d649917fe8e737bb2a2e2997a72c787ea"
+      },
+      "inventory_identity": "281a1d1c63ed6709da709ef771157da26f3a522d5a1ee92af649ba4ba5276317",
+      "build_capability": "mncs-doctor:projection-artifact-reconcile",
+      "build_invocation_identity": "7ce1fbb31e914d89e43910c0c7bb0e7754bd7da50a690d6da61686b7cbcebba5",
+      "remediation_admission": {
+        "artifact_identity": "mncs:compiler:backend-artifact:a31a8359682a72e69e99c11d273c8dc166851d24be4128e39f8a9d8f2cd7f898",
+        "artifact_sha256": "5c861dd9900cdc1151b684af530ec14bae8ec9afc46841fd11eb38f1e4e05e44",
+        "backend": "mncs-research-bytecode"
+      }
+    }
+  },
+  "executions": [
+    {
+      "schema_version": "mncs.provider-execution-provenance/1",
+      "identity": "f1fbfa988f4e374cc08b79c36fb48ea947b867ef3d695c476a12dd7b0e2d769e",
+      "core": {
+        "provider": {
+          "repository": "mncs-doctor",
+          "contract": "projection-health",
+          "version": "1"
+        },
+        "build_receipt": "837fee8cfead7190dfb555c31c1d5586c0eabc495d792c48294e15045f367abc",
+        "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+        "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+        "executor_sha256": "c99a568a93e57153e96ed2c2f68d7a98463caad1bb6b326ac133c23105a9b232",
+        "abi": {
+          "backend_schema": "0.6",
+          "runtime": "mncs-embed retained session C ABI",
+          "wire": "canonical MNCS value ABI"
+        },
+        "operation": "doctor.projection.provider.v1::health",
+        "subject_identity": "mncs.native-decision-input:e2ad9f7403a1f43a0158ee4279b436fe3ae80ed52c27a9ffcb1306c7e7167b02",
+        "input_identity": "cffad249671f0d64ee0fbe2b76fb5b4017c94b50e3e7f7b97dda855ed3b54ec2",
+        "inventory_identity": "281a1d1c63ed6709da709ef771157da26f3a522d5a1ee92af649ba4ba5276317",
+        "result_identity": "46413daf98961507ca33034dd471b84b93e24b41e05e02a44b56bee3559c5742"
+      }
+    },
+    {
+      "schema_version": "mncs.provider-execution-provenance/1",
+      "identity": "ba6746a6a7d1cd0a5a2c90bb96c137b75f596ee83afce3eee76b29633c201faa",
+      "core": {
+        "provider": {
+          "repository": "mncs-doctor",
+          "contract": "projection-health",
+          "version": "1"
+        },
+        "build_receipt": "837fee8cfead7190dfb555c31c1d5586c0eabc495d792c48294e15045f367abc",
+        "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+        "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+        "executor_sha256": "c99a568a93e57153e96ed2c2f68d7a98463caad1bb6b326ac133c23105a9b232",
+        "abi": {
+          "backend_schema": "0.6",
+          "runtime": "mncs-embed retained session C ABI",
+          "wire": "canonical MNCS value ABI"
+        },
+        "operation": "doctor.projection.provider.v1::health",
+        "subject_identity": "mncs.native-decision-input:8ef99d14e00306433a2a953524dd2086f4df69d5c7de322d3bf7431624c9a543",
+        "input_identity": "e898b5f2354ac46f0b28d5bb1ba9d541e67eeb3333186be0d1cf5fe42b5711cd",
+        "inventory_identity": "281a1d1c63ed6709da709ef771157da26f3a522d5a1ee92af649ba4ba5276317",
+        "result_identity": "b67fb88225f33b067c631dfad7e6c9c0fcecf79d7d5b1652fb62d7d891d18252"
+      }
+    }
+  ],
+  "currentForge": {
+    "revision": "f21f2b869712d47dd9d1acc65c6715b72b95301b",
+    "summary": "Forge main declares provider-artifact-execution/2 through scripts/forge_runtime.py, absent from the declared revision. Doctor depends on that contract. Archived C ABI replay passes.",
+    "missingFingerprintSources": [
+      "scripts/forge_runtime.py",
+      "scripts/compiler_vm_forge_workflow.py",
+      "scripts/compiler_vm_task.py",
+      "src/mncs_forge/compiler_vm.py",
+      "src/mncs_forge/mncs_native.py",
+      "src/mncs_forge/engine.py",
+      "src/mncs_forge/adapters.py",
+      "src/mncs_forge/resource_envelope.py",
+      "src/mncs_forge/execution.py",
+      "src/mncs_forge/execution_observations.py",
+      "src/mncs_forge/mncs_execution_receipt.py",
+      "src/mncs_forge/resources/native/forge/",
+      "src/mncs_forge/records.py",
+      "src/mncs_forge/record_store.py",
+      "src/mncs_forge/ports.py",
+      "src/mncs_forge/config.py",
+      "src/mncs_forge/application/workflows.py",
+      "src/mncs_forge/application/execution_receipts.py"
+    ],
+    "entry": "scripts/forge_runtime.py"
+  }
+}
