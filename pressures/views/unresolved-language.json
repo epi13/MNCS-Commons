@@ -1069,11 +1069,12 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p1-b01.c11-backend-traps-on-large-but-valid-u32-checked-products-backend-divergence",
       "classification": "BACKEND_ONLY",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "backend",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-4719D1B72215",
@@ -1085,9 +1086,10 @@
         "summary": "The current issue is a backend realization/portability boundary, not absence of the source contract: C11 backend traps on large-but-valid u32 checked products (backend divergence)."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "discovered",
       "target": "language",
@@ -1096,9 +1098,9 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },
@@ -2726,7 +2728,7 @@
       ],
       "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
       "classification": "STILL_REPRODUCES",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-AED76C32EC2E",
@@ -2741,7 +2743,7 @@
         "mncs-compiler",
         "mncs-store"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "discovered",
       "target": "language",

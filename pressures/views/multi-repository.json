@@ -831,6 +831,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-store"
+      ],
+      "capability": "legacy.p1-b01.c11-backend-traps-on-large-but-valid-u32-checked-products-backend-divergence",
+      "classification": "BACKEND_ONLY",
+      "currentValidation": true,
+      "domain": "backend",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-4719D1B72215",
+      "reconciliation": {
+        "classification": "BACKEND_ONLY",
+        "observationId": "MNCS-LANG-4719D1B72215--OBS-A93BDCD25A5B",
+        "observedAt": "2026-09-20T23:00:00Z",
+        "repository": "mncs-store",
+        "summary": "The current issue is a backend realization/portability boundary, not absence of the source contract: C11 backend traps on large-but-valid u32 checked products (backend divergence)."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-store"
+      ],
+      "revalidationRequired": false,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "C11 backend traps on large-but-valid u32 checked products (backend divergence)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-store"
       ],
@@ -2272,7 +2309,7 @@
       ],
       "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
       "classification": "STILL_REPRODUCES",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-AED76C32EC2E",
@@ -2287,7 +2324,7 @@
         "mncs-compiler",
         "mncs-store"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "discovered",
       "target": "language",
@@ -4079,7 +4116,7 @@
   ],
   "reconciliation": {
     "classificationCounts": {
-      "BACKEND_ONLY": 3,
+      "BACKEND_ONLY": 4,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 2,
       "CONSUMER_DEBT": 2,
       "OBSOLETE": 6,

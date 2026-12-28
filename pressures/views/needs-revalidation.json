@@ -1548,41 +1548,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-store"
-      ],
-      "capability": "legacy.p1-b01.c11-backend-traps-on-large-but-valid-u32-checked-products-backend-divergence",
-      "classification": "BACKEND_ONLY",
-      "currentValidation": false,
-      "domain": "backend",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-4719D1B72215",
-      "reconciliation": {
-        "classification": "BACKEND_ONLY",
-        "observationId": "MNCS-LANG-4719D1B72215--OBS-A93BDCD25A5B",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "The current issue is a backend realization/portability boundary, not absence of the source contract: C11 backend traps on large-but-valid u32 checked products (backend divergence)."
-      },
-      "reporters": [
-        "mncs-store"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "language",
-      "title": "C11 backend traps on large-but-valid u32 checked products (backend divergence)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-ingest"
       ],
       "capability": "legacy.ingest-p-009",
@@ -2737,43 +2702,6 @@
         "affected": 1,
         "fail": 0,
         "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-compiler",
-        "mncs-store"
-      ],
-      "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
-      "classification": "STILL_REPRODUCES",
-      "currentValidation": false,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-AED76C32EC2E",
-      "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-AED76C32EC2E--OBS-5CCA440C2CF1",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: Checked-arithmetic obligations have no discharge path for input-bounded values."
-      },
-      "reporters": [
-        "mncs-compiler",
-        "mncs-store"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "language",
-      "title": "Checked-arithmetic obligations have no discharge path for input-bounded values",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 2,
-        "fail": 0,
-        "pass": 1,
         "unknown": 0
       }
     },
@@ -4639,12 +4567,12 @@
   ],
   "reconciliation": {
     "classificationCounts": {
-      "BACKEND_ONLY": 2,
+      "BACKEND_ONLY": 1,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
-      "STILL_REPRODUCES": 12,
+      "STILL_REPRODUCES": 11,
       "UNRECONCILED": 65
     },
     "unreconciled": 65

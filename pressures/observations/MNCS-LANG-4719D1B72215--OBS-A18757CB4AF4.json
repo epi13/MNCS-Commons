@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:eef419f8ac1c9edae9b905271b9a0d51baa604e09475af676349d048a5655e25",
+  "evidence": [
+    {
+      "id": "decoder-backends-cf598e7",
+      "kind": "verification",
+      "ref": "evidence/gen10-decoder-backends-cf598e7.json",
+      "status": "PASS",
+      "summary": "Unchanged Store canary returned 4294967294 and 7 across five backends. The checked sequence decoder gate matched 263 typed returns and two runtime failures per backend, including C11. Store has removed the canary exception but retains wrapping in production."
+    }
+  ],
+  "id": "MNCS-LANG-4719D1B72215--OBS-A18757CB4AF4",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "currentValidation": true,
+    "storeRevision": "08a9f3bccf1e59a7e95976c55250868274022cc6"
+  },
+  "observedAt": "2026-12-28T11:15:39Z",
+  "pressureId": "MNCS-LANG-4719D1B72215",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_decoder_backends.py",
+    "repository": "mncs-compiler",
+    "revision": "cf598e7bace6f944dd82af41462423726df6f63b"
+  },
+  "summary": "Unchanged Store canary returned 4294967294 and 7 across five backends. The checked sequence decoder gate matched 263 typed returns and two runtime failures per backend, including C11. Store has removed the canary exception but retains wrapping in production.",
+  "version": "1",
+  "workaround": {
+    "removed": false
+  }
+}

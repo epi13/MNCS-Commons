@@ -1,0 +1,55 @@
+{
+  "compiler": "cf598e7bace6f944dd82af41462423726df6f63b",
+  "store": "08a9f3bccf1e59a7e95976c55250868274022cc6",
+  "storeSha256": {
+    "tests/fixtures/checked_arith_canary.mncs": "5f03163cc0b89cbc08b741e4a814bae83d414fec44875ca949d30f1e73b114cc",
+    "tests/corpora/canary-corpus.json": "00956b57c7ea3c3bec735fada8e1b6cec1c1f8ba6c3d59c554c65528502804fc"
+  },
+  "originalCanary": {
+    "mncs-research-bytecode": {
+      "experiment": "mncs:language:experiment:result:d39eed95d63e2df4e6f4b44dc624cf91678685696152bd5ed46ef1b939ac455d",
+      "values": {
+        "decode-plain-max": 4294967294,
+        "decode-plain-small": 7
+      }
+    },
+    "mncs-c11": {
+      "experiment": "mncs:language:experiment:result:9edb0c48a8a2d273259d31add3adcc893f7ea21e58ca6505e57782edac7c7c2f",
+      "values": {
+        "decode-plain-max": 4294967294,
+        "decode-plain-small": 7
+      }
+    },
+    "mncs-llvm-ir": {
+      "experiment": "mncs:language:experiment:result:4755a71e05ff66f464ae665553976afbbc30f186ca525c1f63dec8e5860ce725",
+      "values": {
+        "decode-plain-max": 4294967294,
+        "decode-plain-small": 7
+      }
+    },
+    "mncs-cranelift": {
+      "experiment": "mncs:language:experiment:result:6202b160e6c2a47c13d91217437d986df54b60bac0d8ae85d7fa0cce01d0968d",
+      "values": {
+        "decode-plain-max": 4294967294,
+        "decode-plain-small": 7
+      }
+    },
+    "mncs-portable-wasm-mvp": {
+      "experiment": "mncs:language:experiment:result:31e3da1a68e7a2cbfcf82dfd54c5b6e315e11fea9ebde1f64c4ff8500ca52283",
+      "values": {
+        "decode-plain-max": 4294967294,
+        "decode-plain-small": 7
+      }
+    }
+  },
+  "platform": "Linux x86_64",
+  "command": "python3 bootstrap/gen10/check_decoder_backends.py /absolute/path/to/mncs",
+  "outcomes": [
+    "mncs-research-bytecode: 265 cases matched",
+    "mncs-c11: 265 cases matched",
+    "mncs-llvm-ir: 265 cases matched",
+    "mncs-cranelift: 265 cases matched",
+    "mncs-portable-wasm-mvp: 265 cases matched"
+  ],
+  "summary": "Unchanged Store canary returned 4294967294 and 7 across five backends. The checked sequence decoder gate matched 263 typed returns and two runtime failures per backend, including C11. Store has removed the canary exception but retains wrapping in production."
+}
