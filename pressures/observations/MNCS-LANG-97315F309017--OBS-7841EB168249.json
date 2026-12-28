@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:584a6efad67dbf152935dca20ad798912c2c9edf504acad4ae563943ae061f00",
+  "evidence": [
+    {
+      "id": "prs_21cdeca1813f412e",
+      "kind": "historical-report",
+      "ref": "evidence/environment-source-refresh-fa304fc.json",
+      "status": "UNKNOWN",
+      "summary": "Reviewed Environment pressure-sync argument validation fix against the local coverage projection. The registry blob and individual report digest are unchanged. No new reproduction or resolution verdict."
+    }
+  ],
+  "id": "MNCS-LANG-97315F309017--OBS-7841EB168249",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_21cdeca1813f412e",
+    "sourceSha256": "bc363c366ec1bb67e8c8bd3fddb593cbde34933316605749cbffd60ceb22c092"
+  },
+  "observedAt": "2026-12-28T21:34:15Z",
+  "pressureId": "MNCS-LANG-97315F309017",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "fa304fc07382e79d749b3c4ca0fa54d398e68d87"
+  },
+  "summary": "Reviewed Environment pressure-sync argument validation fix against the local coverage projection. The registry blob and individual report digest are unchanged. No new reproduction or resolution verdict.",
+  "version": "1",
+  "workaround": {}
+}
