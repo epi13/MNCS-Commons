@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:27324ce97632857baa77ba7de70201da39e61feb1d17924565bcdce52e5e683c",
+  "evidence": [
+    {
+      "id": "jit-single-a2e138f",
+      "kind": "verification",
+      "ref": "evidence/gen10-cranelift-retention-a2e138f.json#/single",
+      "status": "PASS",
+      "summary": "Project compile_project<1024,1024> completed cold JIT finalization with 1/1 retained. Execution result digest comparison remains outstanding."
+    }
+  ],
+  "id": "MNCS-COMPILER-C1D26F36C7BF--OBS-BE40215AC571",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:44:23Z",
+  "pressureId": "MNCS-COMPILER-C1D26F36C7BF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressure/0024-single-session-jit-finalize-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "a2e138f8b0ab0179dfa8ffcd010e43ff01d9c238"
+  },
+  "summary": "Project compile_project<1024,1024> completed cold JIT finalization with 1/1 retained. Execution result digest comparison remains outstanding.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

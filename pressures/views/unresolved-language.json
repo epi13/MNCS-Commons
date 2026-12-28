@@ -2957,6 +2957,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -2970,7 +2971,7 @@
       "verificationSummary": {
         "affected": 3,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },

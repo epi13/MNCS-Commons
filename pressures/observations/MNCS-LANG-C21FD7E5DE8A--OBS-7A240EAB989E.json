@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:92a30369373e5a5f55e39a81120dcef473cb2705d92ca4b1be234ddaad1675bc",
+  "evidence": [
+    {
+      "id": "jit-dual-a2e138f",
+      "kind": "verification",
+      "ref": "evidence/gen10-cranelift-retention-a2e138f.json#/dual",
+      "status": "PASS",
+      "summary": "Project and SSA retained both Cranelift workers in one cold probe before and after four alternating calls. Distinct artifact identities stayed stable. Explicit missing or one-shot workers now fail admission with the module name."
+    }
+  ],
+  "id": "MNCS-LANG-C21FD7E5DE8A--OBS-7A240EAB989E",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:44:23Z",
+  "pressureId": "MNCS-LANG-C21FD7E5DE8A",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressure/0024-single-session-jit-finalize-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "a2e138f8b0ab0179dfa8ffcd010e43ff01d9c238"
+  },
+  "summary": "Project and SSA retained both Cranelift workers in one cold probe before and after four alternating calls. Distinct artifact identities stayed stable. Explicit missing or one-shot workers now fail admission with the module name.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

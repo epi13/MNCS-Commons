@@ -1,0 +1,67 @@
+{
+  "compiler": "a2e138f8b0ab0179dfa8ffcd010e43ff01d9c238",
+  "language": "6a3f6907e4acd4a98afd4a9421548a978ff266e6",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "platform": "Linux x86_64",
+  "build": "Precommit Stage-0 probe release profile opt-level 1, Cranelift 0.136.2",
+  "probeSha256": "41e2580a54e017bc7cac0ec61cb9580794960b19a64d91245cceaa1e02dbc0bb",
+  "instructions": "pressure/0024-single-session-jit-finalize-overflow.md",
+  "unitTests": 59,
+  "backendPolicyChecks": 7,
+  "missingModule": {
+    "backend": "cranelift",
+    "module": "mncs.compiler.absent.v1",
+    "reason": "module_not_loaded",
+    "schema_version": "mncs.compiler.probe-admission/1",
+    "status": "error"
+  },
+  "dual": {
+    "readySeconds": 457.5,
+    "cacheHits": 0,
+    "artifacts": {
+      "mncs.compiler.project.v1": "mncs:compiler:backend-artifact:b9049516a3800d4e671aea65808eb889ef0fcfa8f3628096aa7f1537817e5117",
+      "mncs.compiler.ssa.v1": "mncs:compiler:backend-artifact:11dd49bf57798b428a9f86965fda7e8e0334f0381710a5ef9e1478250c52f38b"
+    },
+    "calls": 4,
+    "status": {
+      "backend": "cranelift",
+      "compact_encoding_supported": true,
+      "modules": 2,
+      "retained_by_module": {
+        "mncs.compiler.project.v1": true,
+        "mncs.compiler.ssa.v1": true
+      },
+      "retained_sessions": 2
+    }
+  },
+  "single": {
+    "readySeconds": 542.1,
+    "cacheHits": 0,
+    "seeds": [
+      {
+        "module": "mncs.compiler.project.v1",
+        "function": "compile_project",
+        "type_arguments": [
+          {
+            "kind": "nat",
+            "value": 1024
+          },
+          {
+            "kind": "nat",
+            "value": 1024
+          }
+        ]
+      }
+    ],
+    "status": {
+      "backend": "cranelift",
+      "compact_encoding_supported": true,
+      "modules": 1,
+      "retained_by_module": {
+        "mncs.compiler.project.v1": true
+      },
+      "retained_sessions": 1
+    },
+    "resultDigestComparison": "UNKNOWN"
+  }
+}
