@@ -3850,7 +3850,8 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
-        "mncs-compiler"
+        "mncs-compiler",
+        "mncs-environment"
       ],
       "revalidationRequired": true,
       "severity": "major",
@@ -3859,12 +3860,12 @@
       "title": "Environment pressure updates lack a verified path into the Commons exchange",
       "unresolved": true,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "unknown",
       "verificationSummary": {
         "affected": 3,
         "fail": 0,
         "pass": 0,
-        "unknown": 0
+        "unknown": 1
       }
     },
     {

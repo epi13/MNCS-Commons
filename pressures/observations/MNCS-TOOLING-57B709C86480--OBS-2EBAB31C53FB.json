@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:16e29054fa5ba63d52849783e6aea15ca040d9c382d29fd7ea0de266033789f1",
+  "evidence": [
+    {
+      "id": "environment-replay-c54e0bb",
+      "kind": "verification",
+      "ref": "evidence/environment-pressure-replay-c54e0bb.json",
+      "status": "PASS",
+      "summary": "Native Environment comparison detected six stale revisions among 16 compiler and language owner rows. Session submitted six observations and reopened Commons. Both comparisons then matched all 16 rows with identical plans. Collection, snapshot projection and registry submission still require the session."
+    }
+  ],
+  "id": "MNCS-TOOLING-57B709C86480--OBS-2EBAB31C53FB",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T11:25:58Z",
+  "pressureId": "MNCS-TOOLING-57B709C86480",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "src/environment/pressure_sync.mncs",
+    "repository": "mncs-environment",
+    "revision": "c54e0bb3eb2011a2a7ac212189b3f2c4d1a522ca"
+  },
+  "summary": "Native Environment comparison detected six stale revisions among 16 compiler and language owner rows. Session submitted six observations and reopened Commons. Both comparisons then matched all 16 rows with identical plans. Collection, snapshot projection and registry submission still require the session.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

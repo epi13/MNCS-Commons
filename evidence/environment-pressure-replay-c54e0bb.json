@@ -1,0 +1,20 @@
+{
+  "summary": "Native Environment comparison detected six stale revisions among 16 compiler and language owner rows. Session submitted six observations and reopened Commons. Both comparisons then matched all 16 rows with identical plans. Collection, snapshot projection and registry submission still require the session.",
+  "environment": "c54e0bb3eb2011a2a7ac212189b3f2c4d1a522ca",
+  "commons": "b230da63d99d7c059c260e1826f46484206df53f",
+  "beforeCommons": "278e83a128f5d718734a49c255c107060d768b4b",
+  "operationalEnvironment": "41fe5bccc232f99d8be5862b4b351d9f5885412e",
+  "sourceScope": "Environment committed and machine-local compiler and language owners, including shared owners",
+  "sourceRefresh": "evidence/environment-source-refresh-c54e0bb.json",
+  "planSHA256": "0a8ce266905b671b08c894123c7ee74b426ee484dc7f6e5483047d236ea8a770",
+  "currentBefore": 10,
+  "currentAfter": 16,
+  "negativeControls": [
+    "rejected head",
+    "conflicting heads",
+    "missing view entry",
+    "missing head",
+    "duplicate source"
+  ],
+  "limitations": "Session projected accepted observations and views using a local transport. No automatic scheduling, collection, authentication or submission claimed."
+}
