@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:f056fb70fd58ce55401bc84650b0fb62b3e87ce43ef30468759aeb49333786fe",
+  "evidence": [
+    {
+      "id": "checkout-EBDA960DD998",
+      "kind": "verification",
+      "ref": "evidence/gen10-literals-972151c.json",
+      "status": "PASS",
+      "summary": "Linux x86-64 checkout successor c4c797ec0d32. The integer suite returned 20 expected values and rejected 22 invalid cases. This reconciles the resolved native literal report only."
+    }
+  ],
+  "id": "MNCS-COMPILER-EBDA960DD998--OBS-28B89C726B0D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "972151c3b39921e373582040592081afc59a9ec6"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T23:23:05Z",
+  "pressureId": "MNCS-COMPILER-EBDA960DD998",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/checkout-qualification.json",
+    "repository": "mncs-compiler",
+    "revision": "972151c3b39921e373582040592081afc59a9ec6"
+  },
+  "summary": "Linux x86-64 checkout successor c4c797ec0d32. The integer suite returned 20 expected values and rejected 22 invalid cases. This reconciles the resolved native literal report only.",
+  "version": "1",
+  "workaround": {}
+}

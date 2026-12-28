@@ -181,13 +181,17 @@
         "mncs-compiler"
       ],
       "capability": "native-binary64-literal-emission",
-      "classification": "UNRECONCILED",
+      "classification": "RESOLVED",
       "currentValidation": true,
       "domain": "compiler.frontend",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-89053DBC555F",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "RESOLVED",
+        "observationId": "MNCS-COMPILER-89053DBC555F--OBS-30C67EB6B185",
+        "observedAt": "2026-12-28T23:23:04Z",
+        "repository": "mncs-compiler",
+        "summary": "Linux x86-64 checkout successor c4c797ec0d32. Nine binary64 literals read back exactly and three VM scalar fixtures passed. This reconciles the resolved native literal report only."
       },
       "reporters": [
         "mncs-compiler"
@@ -348,13 +352,17 @@
         "mncs-compiler"
       ],
       "capability": "native-integer-literal-range",
-      "classification": "UNRECONCILED",
+      "classification": "RESOLVED",
       "currentValidation": true,
       "domain": "compiler.frontend",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-EBDA960DD998",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "RESOLVED",
+        "observationId": "MNCS-COMPILER-EBDA960DD998--OBS-28B89C726B0D",
+        "observedAt": "2026-12-28T23:23:05Z",
+        "repository": "mncs-compiler",
+        "summary": "Linux x86-64 checkout successor c4c797ec0d32. The integer suite returned 20 expected values and rejected 22 invalid cases. This reconciles the resolved native literal report only."
       },
       "reporters": [
         "mncs-compiler"
@@ -1448,11 +1456,11 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "PARTIALLY_RESOLVED": 1,
-      "RESOLVED": 24,
+      "RESOLVED": 26,
       "STILL_REPRODUCES": 1,
-      "UNRECONCILED": 13
+      "UNRECONCILED": 11
     },
-    "unreconciled": 13
+    "unreconciled": 11
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "recently-resolved"

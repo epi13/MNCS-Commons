@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:31508be883961bbadfb2bf17720e26a2226562940b43bddd98fcc19ebb4e3664",
+  "evidence": [
+    {
+      "id": "checkout-89053DBC555F",
+      "kind": "verification",
+      "ref": "evidence/gen10-literals-972151c.json",
+      "status": "PASS",
+      "summary": "Linux x86-64 checkout successor c4c797ec0d32. Nine binary64 literals read back exactly and three VM scalar fixtures passed. This reconciles the resolved native literal report only."
+    }
+  ],
+  "id": "MNCS-COMPILER-89053DBC555F--OBS-30C67EB6B185",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "972151c3b39921e373582040592081afc59a9ec6"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T23:23:04Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/checkout-qualification.json",
+    "repository": "mncs-compiler",
+    "revision": "972151c3b39921e373582040592081afc59a9ec6"
+  },
+  "summary": "Linux x86-64 checkout successor c4c797ec0d32. Nine binary64 literals read back exactly and three VM scalar fixtures passed. This reconciles the resolved native literal report only.",
+  "version": "1",
+  "workaround": {}
+}
