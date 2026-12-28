@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c11afa72cd85be30ef385c939733d6d1b98561911a1c1a0155bc7669de51967c",
+  "evidence": [
+    {
+      "id": "divmod-9adfec9-063FD4958AA9",
+      "kind": "verification",
+      "ref": "evidence/gen10-native-divmod-9adfec9.json",
+      "status": "PASS",
+      "summary": "Combined native producer passed 75 Boolean returns, 12 retained zero-divisor traps and eight pre-publication refusals. The u32 divisor overflow now diagnoses the dividend span. Installed discovery replay matched the recorded results."
+    }
+  ],
+  "id": "MNCS-COMPILER-063FD4958AA9--OBS-E689772A1720",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T12:30:13Z",
+  "pressureId": "MNCS-COMPILER-063FD4958AA9",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/divmod-rebuild.json",
+    "repository": "mncs-compiler",
+    "revision": "9adfec91fba5a5a5d93ca5cee2c78f043baa3b2c"
+  },
+  "summary": "Combined native producer passed 75 Boolean returns, 12 retained zero-divisor traps and eight pre-publication refusals. The u32 divisor overflow now diagnoses the dividend span. Installed discovery replay matched the recorded results.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

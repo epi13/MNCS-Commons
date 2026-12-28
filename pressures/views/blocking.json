@@ -42,7 +42,7 @@
       ],
       "capability": "native-binary64-literal-emission",
       "classification": "UNRECONCILED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "compiler.frontend",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-89053DBC555F",
@@ -52,18 +52,18 @@
       "reporters": [
         "mncs-compiler"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "blocking",
       "status": "discovered",
       "target": "compiler",
       "title": "Native Gen-10 compilation traps on nonzero binary64 literals",
       "unresolved": true,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "ready",
       "verificationSummary": {
         "affected": 1,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },
@@ -108,7 +108,7 @@
       ],
       "capability": "native-integer-literal-range",
       "classification": "UNRECONCILED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "compiler.frontend",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-EBDA960DD998",
@@ -118,18 +118,18 @@
       "reporters": [
         "mncs-compiler"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "blocking",
       "status": "discovered",
       "target": "compiler",
       "title": "Native compiler silently changes out-of-range integer literals",
       "unresolved": true,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "ready",
       "verificationSummary": {
         "affected": 1,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },

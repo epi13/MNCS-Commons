@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:f5360a44f218f36b21cbf06613d557802735f5a0023bf167b242df166c4df93d",
+  "evidence": [
+    {
+      "id": "divmod-9adfec9-89053DBC555F",
+      "kind": "verification",
+      "ref": "evidence/gen10-native-divmod-9adfec9.json",
+      "status": "PASS",
+      "summary": "Combined native producer passed nine exact binary64 literal readbacks including zero and three VM scalar tests."
+    }
+  ],
+  "id": "MNCS-COMPILER-89053DBC555F--OBS-1E8D551BB69F",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T12:30:14Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/divmod-rebuild.json",
+    "repository": "mncs-compiler",
+    "revision": "9adfec91fba5a5a5d93ca5cee2c78f043baa3b2c"
+  },
+  "summary": "Combined native producer passed nine exact binary64 literal readbacks including zero and three VM scalar tests.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

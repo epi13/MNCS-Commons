@@ -3,37 +3,6 @@
   "pressures": [
     {
       "affectedRepositories": [
-        "mncs-compiler"
-      ],
-      "capability": "literal-divmod",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "compiler.inference",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-063FD4958AA9",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "Literal dividends at narrow integer boundaries",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-doctor"
       ],
       "capability": "compact_jit_frozen_artifacts",
@@ -394,37 +363,6 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
-      "capability": "native-binary64-literal-emission",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "compiler.frontend",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-89053DBC555F",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "blocking",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "Native Gen-10 compilation traps on nonzero binary64 literals",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-compiler"
-      ],
       "capability": "c11-loop-sequence-storage",
       "classification": "UNRECONCILED",
       "currentValidation": false,
@@ -598,37 +536,6 @@
       "status": "discovered",
       "target": "compiler",
       "title": "Portable WASM execution stack on compiler workloads",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-compiler"
-      ],
-      "capability": "native-integer-literal-range",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "compiler.frontend",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-EBDA960DD998",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "blocking",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "Native compiler silently changes out-of-range integer literals",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -4576,9 +4483,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 11,
-      "UNRECONCILED": 65
+      "UNRECONCILED": 62
     },
-    "unreconciled": 65
+    "unreconciled": 62
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"
