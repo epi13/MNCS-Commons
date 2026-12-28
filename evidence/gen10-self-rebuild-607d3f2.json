@@ -1,0 +1,26 @@
+{
+  "compiler": "607d3f258f6b14ebc5a9887153df5359b3f16853",
+  "platform": "Linux x86_64",
+  "summary": "Gen-10 divmod producer rebuilt itself twice from the archived source closure without a Gen-9 compiler executable or compiler artifact. VM artifacts, C and ELF matched exactly. The pinned Gen-10 producer, archived helper artifacts, Python, VM and GCC remain required. Direct source-image independence remains open.",
+  "command": "tools/rebuild_decimal.py --self-rebuild",
+  "proof": "evidence/gen10-native/divmod-self-rebuild.json",
+  "proofSha256": "fd2107434f43dee54c9e13a18bd89059e8a500aa46a448669c4b1251a2c263c3",
+  "artifact": "sha256:50363b91e080eb54d050e588a60121e36f76a2c1ad74be54ec22fd33976b442b",
+  "elfSha256": "74539e1f056e6c5c77a741cfaff7613dc144ed9708705e4dfdd56f1e7cb35565",
+  "alpineReplaySha256": "7688481673e99265e355aaf1c55d0384755dba0d59af34c7be2a0df09d348a57",
+  "trials": [
+    {
+      "addressSpaceLimitKiB": 8388608,
+      "peakRssKiB": 8381912,
+      "compilerExit": 42,
+      "proofPublished": false
+    },
+    {
+      "addressSpaceLimitKiB": 12058624,
+      "peakRssKiB": 8654528,
+      "elapsedSeconds": 594.22,
+      "proofPublished": true
+    }
+  ],
+  "limits": "Per-process address space. GNU time peak RSS. Second attempt could reuse materialized helpers. No aggregate process-tree memory claim."
+}

@@ -413,12 +413,12 @@
       "title": "Native compiler construction still depends on the image producer",
       "unresolved": true,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "unknown",
       "verificationSummary": {
         "affected": 1,
         "fail": 0,
         "pass": 0,
-        "unknown": 0
+        "unknown": 1
       }
     },
     {

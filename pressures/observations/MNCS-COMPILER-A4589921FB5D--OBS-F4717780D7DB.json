@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:218a5975fd03d94cd2cc85632ef2120197ef4292e5129ce2a032b7f616378ed0",
+  "evidence": [
+    {
+      "id": "gen10-self-607d3f2",
+      "kind": "verification",
+      "ref": "evidence/gen10-self-rebuild-607d3f2.json",
+      "status": "PASS",
+      "summary": "Gen-10 divmod producer rebuilt itself twice from the archived source closure without a Gen-9 compiler executable or compiler artifact. VM artifacts, C and ELF matched exactly. The pinned Gen-10 producer, archived helper artifacts, Python, VM and GCC remain required. Direct source-image independence remains open."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-F4717780D7DB",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T12:47:06Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/GENERATION-10.md",
+    "repository": "mncs-compiler",
+    "revision": "607d3f258f6b14ebc5a9887153df5359b3f16853"
+  },
+  "summary": "Gen-10 divmod producer rebuilt itself twice from the archived source closure without a Gen-9 compiler executable or compiler artifact. VM artifacts, C and ELF matched exactly. The pinned Gen-10 producer, archived helper artifacts, Python, VM and GCC remain required. Direct source-image independence remains open.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
