@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:c2aaa30de0beabe86184092cf49ed3fe8e6ef9ef3a650c53c7f71d4fb281477b",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-F124E232DEB3--OBS-283CBA687878"
+  ],
+  "from": "discovered",
+  "id": "EVT-0CCF3A17CCC341CB",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:12:25Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "previousEvent": null,
+  "reason": "Original Doctor observation reproduced nested view misclassification.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "confirmed",
+  "version": "1"
+}

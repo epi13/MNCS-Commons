@@ -1,0 +1,76 @@
+{
+  "commons": "2a61412a4ddd9a19e39f890ad62d4947e4fd4f55",
+  "compiler": "2045e56f016d134ce3adba4d890733ab19dff9d8",
+  "currentDoctorWasm": {
+    "bytes_sha256": "c3ec5f6f7371b63d7d650fc727a8d667a1689ce3126e6163ecc1a455cedc9c9d",
+    "family": 10,
+    "nested": 9,
+    "status": "UNKNOWN",
+    "unresolved": [
+      "compilation retained required unresolved obligations"
+    ]
+  },
+  "doctor": "4a45fedec9a8cd3a9840ce61415dece64bb94554",
+  "focused": {
+    "mncs-c11": {
+      "bytes_sha256": "7e6c3cd30912525bfa7c81b395704d005dc8a284ecfd98713f9cb7c5a79320dc",
+      "discovery": "Source",
+      "nested": 9,
+      "status": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ]
+    },
+    "mncs-cranelift": {
+      "bytes_sha256": "c058548169560055c379c53be4e6fa4d55c6aa229ee6e92e537212412fa4edf2",
+      "discovery": "Source",
+      "nested": 9,
+      "status": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ]
+    },
+    "mncs-llvm-ir": {
+      "bytes_sha256": "9d5498d141dfd9b13c2c32db0d75fd51da5ec4da096548edc70572b74097ebca",
+      "discovery": "Source",
+      "nested": 9,
+      "status": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ]
+    },
+    "mncs-portable-wasm-mvp": {
+      "bytes_sha256": "d338eaa932b7c0633e3a406d2cfbf1cddeac166ff3ad12d7b4955862c29f0a10",
+      "discovery": "Source",
+      "nested": 9,
+      "status": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ]
+    },
+    "mncs-research-bytecode": {
+      "bytes_sha256": "75f1c09e169844cb9f938f04d0826e3e539251b0fdd1f6929c57bbaf66f128d3",
+      "discovery": "Source",
+      "nested": 9,
+      "status": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ]
+    }
+  },
+  "nativeDoctorSuites": {
+    "fallback": false,
+    "lifecycle_projection": 1,
+    "orchestrator_repair": 6,
+    "projection_cli": 3
+  },
+  "originalDoctor": "8344c568f4d6b53fb3b754138150fabbb96e8d42",
+  "pressure": "MNCS-COMPILER-F124E232DEB3",
+  "regression": {
+    "path": "bootstrap/gen10/check_doctor_views.py",
+    "revision": "3d83cb225bfeaa4c9ec56e440b66128aa571db97"
+  },
+  "scope": "Linux x86-64. Isolate discovery_code and its discovery import from the original family. Run the discovery corpus entry and execute the nine regression inputs against each saved artifact.",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "summary": "Doctor removed fixed-width padding. The original discovery wrapper and nine nested record cases matched on bytecode, WASM, C11, Cranelift and LLVM IR. The refreshed Doctor WASM artifact passed ten family and nine nested cases. Execution parity only. Required compilation obligations remain UNKNOWN."
+}

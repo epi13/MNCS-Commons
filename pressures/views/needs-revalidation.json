@@ -548,37 +548,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-doctor"
-      ],
-      "capability": "nested_bounded_sequence_record_lowering",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "codegen.lowering",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-F124E232DEB3",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-doctor"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "Compiled backends mis-lower bounded sequence views ([byte; up_to N]) nested inside records",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-commons",
         "mncs-compiler",
         "mncs-environment"
@@ -4483,9 +4452,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 11,
-      "UNRECONCILED": 62
+      "UNRECONCILED": 61
     },
-    "unreconciled": 62
+    "unreconciled": 61
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

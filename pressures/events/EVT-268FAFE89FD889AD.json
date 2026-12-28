@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-doctor",
+  "contentDigest": "sha256:bf2fbcaa6285d53ccf9256363ae3559d40c73ff40c57ef3b0e6ef48f8fefcb8c",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-F124E232DEB3--OBS-20F03D2D6A84"
+  ],
+  "from": "verifying",
+  "id": "EVT-268FAFE89FD889AD",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:12:39Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "previousEvent": "EVT-9E0211C892314786",
+  "reason": "Doctor removed fixed-width padding. The original discovery wrapper and nine nested record cases matched on bytecode, WASM, C11, Cranelift and LLVM IR. The refreshed Doctor WASM artifact passed ten family and nine nested cases. Execution parity only. Required compilation obligations remain UNKNOWN.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

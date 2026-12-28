@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:ec86336b22eb6192c3b4a6f0cb947acb103984226c956d79cbecc84d9f8740ad",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-F124E232DEB3--OBS-283CBA687878"
+  ],
+  "from": "confirmed",
+  "id": "EVT-E52211D5FCF80EBE",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:12:28Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "previousEvent": "EVT-0CCF3A17CCC341CB",
+  "reason": "Require bounded view length and element parity across the reported backends.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

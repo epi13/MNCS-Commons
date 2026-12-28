@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:7714c9184b0cace70916e4e6dbe5e7ca093bf496f072c3b27198b0bf1e9ad585",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-F124E232DEB3--OBS-283CBA687878"
+  ],
+  "from": "implementing",
+  "id": "EVT-2AB85D7CE417B484",
+  "implementation": {
+    "ref": "mncs-compiler@2045e56f016d134ce3adba4d890733ab19dff9d8"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:12:33Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "previousEvent": "EVT-7AC54F2C329DBE63",
+  "reason": "Gen-10 supports the unpadded Doctor consumer. Compiler regression at 3d83cb225bfeaa4c9ec56e440b66128aa571db97.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

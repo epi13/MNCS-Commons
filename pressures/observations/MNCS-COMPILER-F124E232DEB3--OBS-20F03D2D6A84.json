@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "2045e56f016d134ce3adba4d890733ab19dff9d8"
+  },
+  "contentDigest": "sha256:fe2b159958ccf92cfe26b63f2bd8020e4d75e0c08a051eeb948cbd0b77f3c79e",
+  "evidence": [
+    {
+      "id": "doctor-views-4a45fed",
+      "kind": "verification",
+      "ref": "evidence/doctor-bounded-views-4a45fed.json",
+      "status": "PASS",
+      "summary": "Doctor removed fixed-width padding. The original discovery wrapper and nine nested record cases matched on bytecode, WASM, C11, Cranelift and LLVM IR. The refreshed Doctor WASM artifact passed ten family and nine nested cases. Execution parity only. Required compilation obligations remain UNKNOWN."
+    }
+  ],
+  "id": "MNCS-COMPILER-F124E232DEB3--OBS-20F03D2D6A84",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T15:12:38Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "repository": "mncs-doctor",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs/doctor/discovery.mncs",
+    "repository": "mncs-doctor",
+    "revision": "4a45fedec9a8cd3a9840ce61415dece64bb94554"
+  },
+  "summary": "Doctor removed fixed-width padding. The original discovery wrapper and nine nested record cases matched on bytecode, WASM, C11, Cranelift and LLVM IR. The refreshed Doctor WASM artifact passed ten family and nine nested cases. Execution parity only. Required compilation obligations remain UNKNOWN.",
+  "version": "1",
+  "workaround": {
+    "removed": true
+  }
+}

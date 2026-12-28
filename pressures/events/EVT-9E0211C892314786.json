@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:8971e7f487438d288ffaed3d346ad0f4c8d07b007bcd073a8f4973673bc9c7ca",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-F124E232DEB3--OBS-283CBA687878"
+  ],
+  "from": "available",
+  "id": "EVT-9E0211C892314786",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:12:36Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "previousEvent": "EVT-2AB85D7CE417B484",
+  "reason": "Replay the refreshed Doctor family and native suites.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "verifying",
+  "version": "1"
+}

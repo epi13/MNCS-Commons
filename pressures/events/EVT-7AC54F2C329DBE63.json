@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:aefa967f2093a9a8bb80a854f7c586b82ad98f8363188664b6bc6db78ea3d0d5",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-F124E232DEB3--OBS-283CBA687878"
+  ],
+  "from": "accepted",
+  "id": "EVT-7AC54F2C329DBE63",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:12:31Z",
+  "pressureId": "MNCS-COMPILER-F124E232DEB3",
+  "previousEvent": "EVT-E52211D5FCF80EBE",
+  "reason": "Exercise original source and external nested inputs and remove fixed-width padding.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}
