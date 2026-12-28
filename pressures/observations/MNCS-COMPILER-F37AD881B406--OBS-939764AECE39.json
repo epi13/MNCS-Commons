@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "d8b46ee4a7b6be99d150bbce79197d324cffe302"
+  },
+  "contentDigest": "sha256:3a21af76c716a692a1cd4a0056b71f2b0230151d43fff788608a66932b13923c",
+  "evidence": [
+    {
+      "id": "selection-replay-d8b46ee",
+      "kind": "verification",
+      "ref": "evidence/selection-replay-d8b46ee.json",
+      "status": "PASS",
+      "summary": "All three Commons lifecycle and 37 Web scalar selections map to distinct x86-64 conditional moves within their respective objects. Inverting each LLVM predicate changed one opcode byte. The six -O0 ELF hashes and site reports agree across Fedora Clang 22 and Ubuntu Clang 21. Source machine intents, exact cost obligations and constant-time behavior remain unresolved."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-939764AECE39",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T18:50:56Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_web_selections.py",
+    "repository": "mncs-compiler",
+    "revision": "d8b46ee4a7b6be99d150bbce79197d324cffe302"
+  },
+  "summary": "All three Commons lifecycle and 37 Web scalar selections map to distinct x86-64 conditional moves within their respective objects. Inverting each LLVM predicate changed one opcode byte. The six -O0 ELF hashes and site reports agree across Fedora Clang 22 and Ubuntu Clang 21. Source machine intents, exact cost obligations and constant-time behavior remain unresolved.",
+  "version": "1",
+  "workaround": {}
+}

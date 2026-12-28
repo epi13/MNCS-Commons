@@ -1,0 +1,734 @@
+{
+  "compiler": "d8b46ee4a7b6be99d150bbce79197d324cffe302",
+  "commons": "2a61412a4ddd9a19e39f890ad62d4947e4fd4f55",
+  "web": "922b4bb4aa173c64e451314431895b5b4f240094",
+  "summary": "All three Commons lifecycle and 37 Web scalar selections map to distinct x86-64 conditional moves within their respective objects. Inverting each LLVM predicate changed one opcode byte. The six -O0 ELF hashes and site reports agree across Fedora Clang 22 and Ubuntu Clang 21. Source machine intents, exact cost obligations and constant-time behavior remain unresolved.",
+  "ciRun": "https://github.com/epi13/mncs-compiler/actions/runs/52360409704",
+  "artifact": "x86-selection-evidence/selections.json",
+  "runs": [
+    {
+      "clang": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)",
+      "sha256": "bbcb5eb5c23a9c4287e7f3a9bfa6852e8bcd21ccdd76d750889bd50880a27b7b"
+    },
+    {
+      "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "sha256": "4e94fb6b23a138307ca7a357db281a97d23bad35d563d31c780265526f69ab3a"
+    }
+  ],
+  "target": "x86_64-unknown-linux-gnu",
+  "optimization": "-O0",
+  "modules": {
+    "method": {
+      "llvmSelection": "PASS",
+      "machineCode": "UNKNOWN",
+      "constantTime": "UNKNOWN",
+      "llvmSha256": "59b6819fea7dcd87fd41b25fe39812bca3aa3d13cd85ac827164206a9530c8a0",
+      "ssaSha256": "d3f96a629c2af3d415fcbf82f936287b42022daf44a4691fafded6be793a4256",
+      "sites": [
+        {
+          "subject": "mncs:0.2:operation:web.method.v1::byte_at::b3::%24mncs%24sel%247",
+          "symbol": "mncs_web_method_v1__byte__at",
+          "block": 3,
+          "slots": [
+            8,
+            1,
+            9,
+            10
+          ],
+          "width": 64,
+          "predicate": "%selb19",
+          "offset": 232,
+          "instruction": "cmoveq\t(%rsp), %rax",
+          "opcodeFileOffset": 298
+        },
+        {
+          "subject": "mncs:0.2:operation:web.method.v1::token_valid::b6::%24mncs%24sel%2413",
+          "symbol": "mncs_web_method_v1__token__valid",
+          "block": 6,
+          "slots": [
+            15,
+            3,
+            16,
+            17
+          ],
+          "width": 64,
+          "predicate": "%selb32",
+          "offset": 19944,
+          "instruction": "cmoveq\t0xb8(%rsp), %rax",
+          "opcodeFileOffset": 20010
+        },
+        {
+          "subject": "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24sel%2430",
+          "symbol": "mncs_web_method_v1__token__valid",
+          "block": 14,
+          "slots": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "width": 64,
+          "predicate": "%selb71",
+          "offset": 20404,
+          "instruction": "cmoveq\t0x128(%rsp), %rax",
+          "opcodeFileOffset": 20470
+        },
+        {
+          "subject": "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24sel%2434",
+          "symbol": "mncs_web_method_v1__token__valid",
+          "block": 14,
+          "slots": [
+            30,
+            35,
+            36,
+            37
+          ],
+          "width": 32,
+          "predicate": "%selb84",
+          "offset": 20607,
+          "instruction": "cmovel\t0x138(%rsp), %eax",
+          "opcodeFileOffset": 20672
+        }
+      ],
+      "objectSha256": "974c3c57c362430ead22ff42f4e758bb2958dffa509ccae16fd75337644f64f9",
+      "sourceSha256": "0f167cd97234f9a90d95f109f0f9063c658df7641b563acd07e2d11a4a1212f8",
+      "conditionalMoveReplay": "PASS"
+    },
+    "version": {
+      "llvmSelection": "PASS",
+      "machineCode": "UNKNOWN",
+      "constantTime": "UNKNOWN",
+      "llvmSha256": "2b21af650abbc366ccc5077e044a727db78f5191d12ce2cd40fe2e5f2de5c5c3",
+      "ssaSha256": "6fc2bc8892d2515dfb22cbce739795de2e4525a6693659b2b96fbfbe4b01870d",
+      "sites": [
+        {
+          "subject": "mncs:0.2:operation:web.version.v1::byte_at::b3::%24mncs%24sel%247",
+          "symbol": "mncs_web_version_v1__byte__at",
+          "block": 3,
+          "slots": [
+            8,
+            1,
+            9,
+            10
+          ],
+          "width": 64,
+          "predicate": "%selb19",
+          "offset": 232,
+          "instruction": "cmoveq\t(%rsp), %rax",
+          "opcodeFileOffset": 298
+        }
+      ],
+      "objectSha256": "a2771d9bbc79e0d994e02dba3e6241c0880be839a1665f9a8ea4a5a09ef0cf08",
+      "sourceSha256": "65da4ea8d3c7f8c483c8eae9451f7186ad001a52cd5efee1ed188bb11b618a90",
+      "conditionalMoveReplay": "PASS"
+    },
+    "uri": {
+      "llvmSelection": "PASS",
+      "machineCode": "UNKNOWN",
+      "constantTime": "UNKNOWN",
+      "llvmSha256": "a7f599b818c933fbccc2c91aa437e01fca3fa22bc103005d87922af66d726f7e",
+      "ssaSha256": "1dcc9a373c1d5b8fbfc3952d80274d2c44e0879054991a55887d1a71caaac20e",
+      "sites": [
+        {
+          "subject": "mncs:0.2:operation:web.uri.v1::byte_at::b3::%24mncs%24sel%247",
+          "symbol": "mncs_web_uri_v1__byte__at",
+          "block": 3,
+          "slots": [
+            8,
+            1,
+            9,
+            10
+          ],
+          "width": 64,
+          "predicate": "%selb19",
+          "offset": 504,
+          "instruction": "cmoveq\t(%rsp), %rax",
+          "opcodeFileOffset": 570
+        },
+        {
+          "subject": "mncs:0.2:operation:web.uri.v1::split_target::b6::%24mncs%24sel%2414",
+          "symbol": "mncs_web_uri_v1__split__target",
+          "block": 6,
+          "slots": [
+            16,
+            3,
+            17,
+            18
+          ],
+          "width": 64,
+          "predicate": "%selb40",
+          "offset": 7978,
+          "instruction": "cmoveq\t0x1c0(%rsp), %rax",
+          "opcodeFileOffset": 8044
+        },
+        {
+          "subject": "mncs:0.2:operation:web.uri.v1::split_target::b17::%24mncs%24sel%2456",
+          "symbol": "mncs_web_uri_v1__split__target",
+          "block": 17,
+          "slots": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "width": 64,
+          "predicate": "%selb153",
+          "offset": 10441,
+          "instruction": "cmoveq\t0x280(%rsp), %rax",
+          "opcodeFileOffset": 10507
+        }
+      ],
+      "objectSha256": "4cbfd0b29619a114dd9c3c4c59337a3d5efe442beec2005f10aa5771f43f56bc",
+      "sourceSha256": "49968c267f5c09fa51cf00a19f2a27e1da31e2da4a05d9ac9ab0e8c8464ccb6b",
+      "conditionalMoveReplay": "PASS"
+    },
+    "query": {
+      "llvmSelection": "PASS",
+      "machineCode": "UNKNOWN",
+      "constantTime": "UNKNOWN",
+      "llvmSha256": "fab4d5e7355d0b358d6bfbc33a57aa5e6913e354a372a338806bd3c0425e917c",
+      "ssaSha256": "02d5bdae03a29f8dd0d2b41842b2552df79b256d1a17b32f9ee254f30f1b9ef5",
+      "sites": [
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::byte_at::b3::%24mncs%24sel%247",
+          "symbol": "mncs_web_query_v1__byte__at",
+          "block": 3,
+          "slots": [
+            8,
+            1,
+            9,
+            10
+          ],
+          "width": 64,
+          "predicate": "%selb19",
+          "offset": 232,
+          "instruction": "cmoveq\t(%rsp), %rax",
+          "opcodeFileOffset": 298
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::eval_pair::b3::%24mncs%24sel%243",
+          "symbol": "mncs_web_query_v1__eval__pair",
+          "block": 3,
+          "slots": [
+            7,
+            8,
+            3,
+            9
+          ],
+          "width": 64,
+          "predicate": "%selb13",
+          "offset": 955,
+          "instruction": "cmoveq\t0x108(%rsp), %rax",
+          "opcodeFileOffset": 1021
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::eval_pair::b6::%24mncs%24sel%2413",
+          "symbol": "mncs_web_query_v1__eval__pair",
+          "block": 6,
+          "slots": [
+            15,
+            18,
+            3,
+            19
+          ],
+          "width": 64,
+          "predicate": "%selb44",
+          "offset": 1490,
+          "instruction": "cmoveq\t0x108(%rsp), %rax",
+          "opcodeFileOffset": 1556
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::eval_pair::b6::%24mncs%24sel%2420",
+          "symbol": "mncs_web_query_v1__eval__pair",
+          "block": 6,
+          "slots": [
+            20,
+            24,
+            25,
+            26
+          ],
+          "width": 64,
+          "predicate": "%selb60",
+          "offset": 1705,
+          "instruction": "cmoveq\t0x1a0(%rsp), %rax",
+          "opcodeFileOffset": 1771
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::key_eq::b6::%24mncs%24sel%2415",
+          "symbol": "mncs_web_query_v1__key__eq",
+          "block": 6,
+          "slots": [
+            19,
+            1,
+            20,
+            21
+          ],
+          "width": 64,
+          "predicate": "%selb37",
+          "offset": 3416,
+          "instruction": "cmoveq\t0x70(%rsp), %rax",
+          "opcodeFileOffset": 3482
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::key_eq::b6::%24mncs%24sel%2419",
+          "symbol": "mncs_web_query_v1__key__eq",
+          "block": 6,
+          "slots": [
+            23,
+            5,
+            24,
+            25
+          ],
+          "width": 64,
+          "predicate": "%selb47",
+          "offset": 3492,
+          "instruction": "cmoveq\t0x60(%rsp), %rax",
+          "opcodeFileOffset": 3558
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::key_eq::b14::%24mncs%24sel%2441",
+          "symbol": "mncs_web_query_v1__key__eq",
+          "block": 14,
+          "slots": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "width": 64,
+          "predicate": "%selb99",
+          "offset": 4056,
+          "instruction": "cmoveq\t0x130(%rsp), %rax",
+          "opcodeFileOffset": 4122
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::key_eq::b14::%24mncs%24sel%2445",
+          "symbol": "mncs_web_query_v1__key__eq",
+          "block": 14,
+          "slots": [
+            48,
+            39,
+            49,
+            50
+          ],
+          "width": 64,
+          "predicate": "%selb109",
+          "offset": 4157,
+          "instruction": "cmoveq\t0x128(%rsp), %rax",
+          "opcodeFileOffset": 4223
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::key_eq::b14::%24mncs%24sel%2450",
+          "symbol": "mncs_web_query_v1__key__eq",
+          "block": 14,
+          "slots": [
+            40,
+            53,
+            54,
+            55
+          ],
+          "width": 32,
+          "predicate": "%selb128",
+          "offset": 4420,
+          "instruction": "cmovel\t0x13c(%rsp), %eax",
+          "opcodeFileOffset": 4485
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::pairs_valid::b6::%24mncs%24sel%2410",
+          "symbol": "mncs_web_query_v1__pairs__valid",
+          "block": 6,
+          "slots": [
+            12,
+            1,
+            13,
+            14
+          ],
+          "width": 64,
+          "predicate": "%selb26",
+          "offset": 5092,
+          "instruction": "cmoveq\t0xd0(%rsp), %rax",
+          "opcodeFileOffset": 5158
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::pairs_valid::b11::%24mncs%24sel%2430",
+          "symbol": "mncs_web_query_v1__pairs__valid",
+          "block": 11,
+          "slots": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "width": 64,
+          "predicate": "%selb72",
+          "offset": 5592,
+          "instruction": "cmoveq\t0x158(%rsp), %rax",
+          "opcodeFileOffset": 5658
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::pairs_valid::b11::%24mncs%24sel%2434",
+          "symbol": "mncs_web_query_v1__pairs__valid",
+          "block": 11,
+          "slots": [
+            30,
+            35,
+            36,
+            37
+          ],
+          "width": 32,
+          "predicate": "%selb90",
+          "offset": 5851,
+          "instruction": "cmovel\t0x164(%rsp), %eax",
+          "opcodeFileOffset": 5916
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::query_value::b6::%24mncs%24sel%2419",
+          "symbol": "mncs_web_query_v1__query__value",
+          "block": 6,
+          "slots": [
+            23,
+            1,
+            24,
+            25
+          ],
+          "width": 64,
+          "predicate": "%selb52",
+          "offset": 8204,
+          "instruction": "cmoveq\t0x1d0(%rsp), %rax",
+          "opcodeFileOffset": 8270
+        },
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::query_value::b11::%24mncs%24sel%2445",
+          "symbol": "mncs_web_query_v1__query__value",
+          "block": 11,
+          "slots": [
+            47,
+            48,
+            49,
+            50
+          ],
+          "width": 64,
+          "predicate": "%selb116",
+          "offset": 9210,
+          "instruction": "cmoveq\t0x2d0(%rsp), %rax",
+          "opcodeFileOffset": 9276
+        }
+      ],
+      "objectSha256": "3afd3932fc44ff2f4c5d1a7df7bfbff6a49ba516f1909d01dd5b2efb57950728",
+      "sourceSha256": "763a5acb4a2e15e36b5bc444ebb01ff6f7c9ef76721ff1f13a2f7a74a0114184",
+      "conditionalMoveReplay": "PASS"
+    },
+    "router": {
+      "llvmSelection": "PASS",
+      "machineCode": "UNKNOWN",
+      "constantTime": "UNKNOWN",
+      "llvmSha256": "f9364675374bc37c07a0ee76588ff146f793d836c9d878df182e00cf43af56d8",
+      "ssaSha256": "d7ead4bb71f73d2101a70f4ea5312fd4c0d2a4a3828d5e2a9ba54ab061d7bff6",
+      "sites": [
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::byte_at::b3::%24mncs%24sel%247",
+          "symbol": "mncs_web_router_v1__byte__at",
+          "block": 3,
+          "slots": [
+            8,
+            1,
+            9,
+            10
+          ],
+          "width": 64,
+          "predicate": "%selb19",
+          "offset": 2696,
+          "instruction": "cmoveq\t(%rsp), %rax",
+          "opcodeFileOffset": 2762
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::fold_route::b4::%24mncs%24sel%2418",
+          "symbol": "mncs_web_router_v1__fold__route",
+          "block": 4,
+          "slots": [
+            24,
+            20,
+            25,
+            26
+          ],
+          "width": 64,
+          "predicate": "%selb50",
+          "offset": 7493,
+          "instruction": "cmoveq\t0x1f0(%rsp), %rax",
+          "opcodeFileOffset": 7559
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::fold_route::b4::%24mncs%24sel%2423",
+          "symbol": "mncs_web_router_v1__fold__route",
+          "block": 4,
+          "slots": [
+            27,
+            29,
+            30,
+            31
+          ],
+          "width": 64,
+          "predicate": "%selb62",
+          "offset": 7682,
+          "instruction": "cmoveq\t0x1e8(%rsp), %rax",
+          "opcodeFileOffset": 7748
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::make_route::entry::%24mncs%24sel%243",
+          "symbol": "mncs_web_router_v1__make__route",
+          "block": 0,
+          "slots": [
+            7,
+            2,
+            8,
+            9
+          ],
+          "width": 64,
+          "predicate": "%selb8",
+          "offset": 8965,
+          "instruction": "cmoveq\t0x50(%rsp), %rax",
+          "opcodeFileOffset": 9031
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::make_route::entry::%24mncs%24sel%245",
+          "symbol": "mncs_web_router_v1__make__route",
+          "block": 0,
+          "slots": [
+            10,
+            4,
+            9,
+            11
+          ],
+          "width": 64,
+          "predicate": "%selb14",
+          "offset": 9010,
+          "instruction": "cmoveq\t0x40(%rsp), %rax",
+          "opcodeFileOffset": 9076
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::make_route::entry::%24mncs%24sel%246",
+          "symbol": "mncs_web_router_v1__make__route",
+          "block": 0,
+          "slots": [
+            3,
+            11,
+            9,
+            12
+          ],
+          "width": 64,
+          "predicate": "%selb18",
+          "offset": 9033,
+          "instruction": "cmoveq\t0x40(%rsp), %rax",
+          "opcodeFileOffset": 9099
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::param_match::b3::%24mncs%24sel%247",
+          "symbol": "mncs_web_router_v1__param__match",
+          "block": 3,
+          "slots": [
+            10,
+            2,
+            11,
+            12
+          ],
+          "width": 64,
+          "predicate": "%selb19",
+          "offset": 10244,
+          "instruction": "cmoveq\t0x108(%rsp), %rax",
+          "opcodeFileOffset": 10310
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::param_match::b17::%24mncs%24sel%2437",
+          "symbol": "mncs_web_router_v1__param__match",
+          "block": 17,
+          "slots": [
+            39,
+            34,
+            40,
+            41
+          ],
+          "width": 64,
+          "predicate": "%selb95",
+          "offset": 11350,
+          "instruction": "cmoveq\t0x188(%rsp), %rax",
+          "opcodeFileOffset": 11416
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::param_match::b17::%24mncs%24sel%2443",
+          "symbol": "mncs_web_router_v1__param__match",
+          "block": 17,
+          "slots": [
+            39,
+            45,
+            46,
+            47
+          ],
+          "width": 32,
+          "predicate": "%selb111",
+          "offset": 11550,
+          "instruction": "cmovel\t0x194(%rsp), %eax",
+          "opcodeFileOffset": 11615
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::prefix_eq::b6::%24mncs%24sel%2414",
+          "symbol": "mncs_web_router_v1__prefix__eq",
+          "block": 6,
+          "slots": [
+            17,
+            2,
+            18,
+            19
+          ],
+          "width": 64,
+          "predicate": "%selb34",
+          "offset": 23679,
+          "instruction": "cmoveq\t0x68(%rsp), %rax",
+          "opcodeFileOffset": 23745
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::prefix_eq::b14::%24mncs%24sel%2434",
+          "symbol": "mncs_web_router_v1__prefix__eq",
+          "block": 14,
+          "slots": [
+            36,
+            31,
+            37,
+            38
+          ],
+          "width": 64,
+          "predicate": "%selb78",
+          "offset": 24217,
+          "instruction": "cmoveq\t0x138(%rsp), %rax",
+          "opcodeFileOffset": 24283
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::prefix_eq::b14::%24mncs%24sel%2440",
+          "symbol": "mncs_web_router_v1__prefix__eq",
+          "block": 14,
+          "slots": [
+            41,
+            42,
+            43,
+            44
+          ],
+          "width": 64,
+          "predicate": "%selb94",
+          "offset": 24357,
+          "instruction": "cmoveq\t0x130(%rsp), %rax",
+          "opcodeFileOffset": 24423
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::prefix_eq::b14::%24mncs%24sel%2446",
+          "symbol": "mncs_web_router_v1__prefix__eq",
+          "block": 14,
+          "slots": [
+            32,
+            48,
+            49,
+            50
+          ],
+          "width": 32,
+          "predicate": "%selb114",
+          "offset": 24668,
+          "instruction": "cmovel\t0x144(%rsp), %eax",
+          "opcodeFileOffset": 24733
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::route_match::b3::%24mncs%24sel%2413",
+          "symbol": "mncs_web_router_v1__route__match",
+          "block": 3,
+          "slots": [
+            17,
+            2,
+            18,
+            19
+          ],
+          "width": 64,
+          "predicate": "%selb38",
+          "offset": 25861,
+          "instruction": "cmoveq\t0x2c8(%rsp), %rax",
+          "opcodeFileOffset": 25927
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::route_match::b8::%24mncs%24sel%2450",
+          "symbol": "mncs_web_router_v1__route__match",
+          "block": 8,
+          "slots": [
+            53,
+            44,
+            54,
+            55
+          ],
+          "width": 64,
+          "predicate": "%selb129",
+          "offset": 27629,
+          "instruction": "cmoveq\t0x210(%rsp), %rax",
+          "opcodeFileOffset": 27695
+        }
+      ],
+      "objectSha256": "79e185c3342f31ef04d9273af6200d2f0bd3047c8e97c84d794c045ad8c1be84",
+      "sourceSha256": "82d99333530f270d8f299669af5c4bb7c3e02058517eb42a1e4e75e5e5587d8f",
+      "conditionalMoveReplay": "PASS"
+    },
+    "lifecycle": {
+      "llvmSelection": "PASS",
+      "machineCode": "UNKNOWN",
+      "constantTime": "UNKNOWN",
+      "llvmSha256": "4cb2709b262ce3ee0e2ea40dd33cfaeb53110c40dc7cd39ee47a13b86678670e",
+      "ssaSha256": "6abc2059755a5ab9e712e74789492c111dda2e42a45226baebe2ecba8e9c99e6",
+      "sites": [
+        {
+          "subject": "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b7::%24mncs%24sel%2432",
+          "symbol": "mncs_commons_pressure_lifecycle__advance__pressure__lifecycle",
+          "block": 7,
+          "slots": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "width": 64,
+          "predicate": "%selb77",
+          "offset": 1592,
+          "instruction": "cmoveq\t0x2b8(%rsp), %rax",
+          "opcodeFileOffset": 1658
+        },
+        {
+          "subject": "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b10::%24mncs%24sel%2464",
+          "symbol": "mncs_commons_pressure_lifecycle__advance__pressure__lifecycle",
+          "block": 10,
+          "slots": [
+            63,
+            64,
+            65,
+            66
+          ],
+          "width": 64,
+          "predicate": "%selb155",
+          "offset": 3526,
+          "instruction": "cmoveq\t0x410(%rsp), %rax",
+          "opcodeFileOffset": 3592
+        },
+        {
+          "subject": "mncs:0.2:operation:commons.pressure.lifecycle::query_item::entry::%24mncs%24sel%244",
+          "symbol": "mncs_commons_pressure_lifecycle__query__item",
+          "block": 0,
+          "slots": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "width": 32,
+          "predicate": "%selb11",
+          "offset": 70212,
+          "instruction": "cmovel\t0x1fc(%rsp), %eax",
+          "opcodeFileOffset": 70277
+        }
+      ],
+      "objectSha256": "faab92ebe4515102a88a0c07e0b3265d361b87ae350a690595730fcf6d75f4b2",
+      "sourceSha256": "81e590e6e1df9fd8b51612f0cabfe1e8c4d607469334f2f0c45d02ad5ed1cb6e",
+      "conditionalMoveReplay": "PASS"
+    }
+  }
+}

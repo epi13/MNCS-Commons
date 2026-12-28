@@ -282,13 +282,17 @@
         "mncs-environment"
       ],
       "capability": "pressure-kernel-bound-obligations",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "compiler.assurance",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-F37AD881B406",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-939764AECE39",
+        "observedAt": "2026-12-28T18:50:56Z",
+        "repository": "mncs-commons",
+        "summary": "All three Commons lifecycle and 37 Web scalar selections map to distinct x86-64 conditional moves within their respective objects. Inverting each LLVM predicate changed one opcode byte. The six -O0 ELF hashes and site reports agree across Fedora Clang 22 and Ubuntu Clang 21. Source machine intents, exact cost obligations and constant-time behavior remain unresolved."
       },
       "reporters": [
         "mncs-commons",
@@ -4160,12 +4164,12 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 3,
       "CONSUMER_DEBT": 2,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 18,
+      "PARTIALLY_RESOLVED": 19,
       "RESOLVED": 19,
       "STILL_REPRODUCES": 15,
-      "UNRECONCILED": 46
+      "UNRECONCILED": 45
     },
-    "unreconciled": 46
+    "unreconciled": 45
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"
