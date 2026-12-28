@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "backend-value-arena-ceiling",
+  "contentDigest": "sha256:2d9b84e182b2b71fc2ddc8691bb16e093c3ed7d6a3391b0fdc95ef91a7fe9b04",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.memory",
+  "id": "MNCS-COMPILER-1A1BC5D903BF",
+  "identity": {
+    "capability": "backend-value-arena-ceiling",
+    "domain": "backend.memory",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0023",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0023"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0023-backend-value-arena-ceiling.md",
+    "signature": "legacy:mncs-compiler:CP-0023"
+  },
+  "requiredBehavior": "Qualify the complete project within a bounded per-request arena and retain refusal on exhaustion. A single declaration parse does not cover the project.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0023-backend-value-arena-ceiling.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0023 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Native backend value arena at whole-project scale",
+  "version": "1"
+}

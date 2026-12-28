@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:88900d1b95b49af0ddebe26342e5089790e983fb039fc6bbed36a97147ec272b",
+  "evidence": [],
+  "id": "MNCS-COMPILER-D61AE6C2F0E0--OBS-9C5D68DE15C7",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "legacy:mncs-compiler:CP-0039",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "The Index workload uses a private directory view and an external locking convention. Parallel input reads alone do not cover the application lifetime.",
+  "version": "1",
+  "workaround": {}
+}

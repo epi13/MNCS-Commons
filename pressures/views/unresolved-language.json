@@ -1505,6 +1505,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-web"
       ],
@@ -1522,6 +1523,7 @@
         "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-web"
       ],
@@ -1534,7 +1536,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2617,6 +2619,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
@@ -2633,6 +2636,7 @@
         "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: Checked-arithmetic obligations have no discharge path for input-bounded values."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -2644,7 +2648,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3333,6 +3337,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "language-verified-fact-reuse",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "verification.reuse",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-F369D16A95B9",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Changed snapshots repeat frontend work after verified unit reuse",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-web"
       ],
@@ -3446,9 +3481,9 @@
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 31,
       "STILL_REPRODUCES": 26,
-      "UNRECONCILED": 6
+      "UNRECONCILED": 7
     },
-    "unreconciled": 6
+    "unreconciled": 7
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "unresolved-language"

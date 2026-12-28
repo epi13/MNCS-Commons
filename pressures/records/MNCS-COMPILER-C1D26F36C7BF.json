@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "single-session-jit-finalize-overflow",
+  "contentDigest": "sha256:4299f56df6fcdda54974b3d605ef7506313fe4137d1658fba0e774f3b2068bbd",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.jit",
+  "id": "MNCS-COMPILER-C1D26F36C7BF",
+  "identity": {
+    "capability": "single-session-jit-finalize-overflow",
+    "domain": "backend.jit",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0024",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0024"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0024-single-session-jit-finalize-overflow.md",
+    "signature": "legacy:mncs-compiler:CP-0024"
+  },
+  "requiredBehavior": "Recheck the original single-session workload through finalization with the selected backend and compare result digests.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0024-single-session-jit-finalize-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0024 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Single-session JIT finalization overflow",
+  "version": "1"
+}

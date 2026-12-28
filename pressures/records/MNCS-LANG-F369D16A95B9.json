@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "language-verified-fact-reuse",
+  "contentDigest": "sha256:34e9f34232d62d171572eec0ec1e63189151fef7a56434735b840253f6e94b4a",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "verification.reuse",
+  "id": "MNCS-LANG-F369D16A95B9",
+  "identity": {
+    "capability": "language-verified-fact-reuse",
+    "domain": "verification.reuse",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0027",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0027"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0027-language-verified-fact-reuse.md",
+    "signature": "legacy:mncs-compiler:CP-0027"
+  },
+  "requiredBehavior": "Reuse unchanged frontend facts under checked dependency identities while invalidating affected units.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0027-language-verified-fact-reuse.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0027 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "language",
+  "title": "Changed snapshots repeat frontend work after verified unit reuse",
+  "version": "1"
+}

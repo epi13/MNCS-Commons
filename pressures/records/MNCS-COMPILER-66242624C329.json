@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "ssa-slot-equality-diagnostic",
+  "contentDigest": "sha256:44f9358c367eda12c0fa4a26f93046d164f4cee47390a2dcadaa57eac65a6cd0",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.diagnostics",
+  "id": "MNCS-COMPILER-66242624C329",
+  "identity": {
+    "capability": "ssa-slot-equality-diagnostic",
+    "domain": "compiler.diagnostics",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0037",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0037"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0037-ssa-slot-equality.md",
+    "signature": "legacy:mncs-compiler:CP-0037"
+  },
+  "requiredBehavior": "Identify the failing source location, operator and operand types even when general sequence equality is unsupported.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0037-ssa-slot-equality.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "A comparison between bounded u64 lists reports a numeric VM emission failure.",
+  "target": "compiler",
+  "title": "SSA slot equality refusal lacks the source operator and operand types",
+  "version": "1"
+}

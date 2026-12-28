@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:42f8232a51aaf830bec0afcb3688104d5c97da4560e347325e3f9aa7f27836bc",
+  "evidence": [],
+  "id": "MNCS-LANG-F369D16A95B9--OBS-C276DE6E69D4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-LANG-F369D16A95B9",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "legacy:mncs-compiler:CP-0027",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "Compiler ledger CP-0027 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "version": "1",
+  "workaround": {}
+}

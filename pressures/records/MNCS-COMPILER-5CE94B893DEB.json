@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "store-publication",
+  "contentDigest": "sha256:0748a4a340e1819498e67d2af3f82db41e29ed2e59cb390b55a803b76d4486ca",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.filesystem",
+  "id": "MNCS-COMPILER-5CE94B893DEB",
+  "identity": {
+    "capability": "store-publication",
+    "domain": "compiler.filesystem",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0038",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0038"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0038-store-publication.md",
+    "signature": "legacy:mncs-compiler:CP-0038"
+  },
+  "requiredBehavior": "Revalidate the direct provider with 69 and 134 byte components, separate directory grants, collision preservation and traversal refusal. Keep private transport evidence distinct.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0038-store-publication.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0038 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Direct component width and scoped generation publication",
+  "version": "1"
+}

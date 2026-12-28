@@ -15,11 +15,26 @@
       "MNCS-TOOLING-01C791D9EFF4",
       "MNCS-TOOLING-F20E1933C004"
     ],
+    "backend.c11": [
+      "MNCS-COMPILER-90347CD7D11A"
+    ],
+    "backend.jit": [
+      "MNCS-COMPILER-C1D26F36C7BF"
+    ],
+    "backend.memory": [
+      "MNCS-COMPILER-1A1BC5D903BF"
+    ],
     "backend.region-reclamation": [
       "MNCS-LANG-4219A56741DB"
     ],
+    "backend.stack": [
+      "MNCS-COMPILER-7A8C6A945AC5"
+    ],
     "backend.structured-artifact-effects": [
       "MNCS-LANG-6EADB5B43079"
+    ],
+    "backend.wasm": [
+      "MNCS-COMPILER-DC0B399B1CB4"
     ],
     "backend.wasm-address-typing": [
       "MNCS-LANG-4F3798658F55"
@@ -45,6 +60,31 @@
     ],
     "compiler.assurance": [
       "MNCS-COMPILER-F37AD881B406"
+    ],
+    "compiler.bootstrap": [
+      "MNCS-COMPILER-A4589921FB5D"
+    ],
+    "compiler.diagnostics": [
+      "MNCS-COMPILER-66242624C329"
+    ],
+    "compiler.filesystem": [
+      "MNCS-COMPILER-5CE94B893DEB"
+    ],
+    "compiler.frontend": [
+      "MNCS-COMPILER-74A11C7ADBCF",
+      "MNCS-COMPILER-89053DBC555F"
+    ],
+    "compiler.inference": [
+      "MNCS-COMPILER-063FD4958AA9"
+    ],
+    "compiler.lowering": [
+      "MNCS-COMPILER-C5C9D413346F"
+    ],
+    "compiler.runtime": [
+      "MNCS-COMPILER-D61AE6C2F0E0"
+    ],
+    "compiler.succession": [
+      "MNCS-TOOLING-EBAB4FF41A89"
     ],
     "control-flow.iteration": [
       "MNCS-COMPILER-0D3D67141BA4",
@@ -266,6 +306,9 @@
     "tooling.bootstrap": [
       "MNCS-COMPILER-2B5AD318F5E5"
     ],
+    "tooling.coordination": [
+      "MNCS-TOOLING-57B709C86480"
+    ],
     "tooling.environment-delivery": [
       "MNCS-TOOLING-8FADA73A7A55"
     ],
@@ -307,6 +350,9 @@
       "MNCS-LANG-8D86843C5F1C",
       "MNCS-LANG-A24150CD4D89",
       "MNCS-LANG-C20E8604EB31"
+    ],
+    "verification.reuse": [
+      "MNCS-LANG-F369D16A95B9"
     ],
     "verification.scope-selection": [
       "MNCS-VERIFY-CF7230C4396D"

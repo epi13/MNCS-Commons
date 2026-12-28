@@ -36,6 +36,38 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-index"
+      ],
+      "capability": "index-application-lease",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.runtime",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-D61AE6C2F0E0",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Recursive Index reads and application-wide directory leases",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language",
@@ -68,6 +100,39 @@
         "affected": 4,
         "fail": 0,
         "pass": 4,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment"
+      ],
+      "capability": "pressure-kernel-bound-obligations",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.assurance",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-F37AD881B406",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Pressure kernel runtime agreement retains compilation obligations",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
         "unknown": 0
       }
     },
@@ -1056,6 +1121,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-web"
       ],
@@ -1073,6 +1139,7 @@
         "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-web"
       ],
@@ -1085,7 +1152,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -1914,6 +1981,43 @@
       "status": "confirmed",
       "target": "language",
       "title": "No generic numeric arithmetic",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-store"
+      ],
+      "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
+      "classification": "STILL_REPRODUCES",
+      "currentValidation": false,
+      "domain": "language-semantics",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-AED76C32EC2E",
+      "reconciliation": {
+        "classification": "STILL_REPRODUCES",
+        "observationId": "MNCS-LANG-AED76C32EC2E--OBS-5CCA440C2CF1",
+        "observedAt": "2026-09-20T23:00:00Z",
+        "repository": "mncs-store",
+        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: Checked-arithmetic obligations have no discharge path for input-bounded values."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-store"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Checked-arithmetic obligations have no discharge path for input-bounded values",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -2862,6 +2966,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-commons",
+        "mncs-compiler",
+        "mncs-environment"
+      ],
+      "capability": "environment-commons-pressure-reconciliation",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "tooling.coordination",
+      "fallbackLanguages": [],
+      "id": "MNCS-TOOLING-57B709C86480",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "tooling",
+      "title": "Environment pressure updates lack a verified path into the Commons exchange",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-language-service"
       ],
@@ -3468,10 +3605,10 @@
       "OBSOLETE": 6,
       "PARTIALLY_RESOLVED": 16,
       "RESOLVED": 19,
-      "STILL_REPRODUCES": 16,
-      "UNRECONCILED": 29
+      "STILL_REPRODUCES": 17,
+      "UNRECONCILED": 32
     },
-    "unreconciled": 29
+    "unreconciled": 32
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

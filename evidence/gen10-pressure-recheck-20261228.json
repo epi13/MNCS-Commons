@@ -1,0 +1,125 @@
+{
+  "binaryDigest": "sha256:216df3f098426baee67b3b2080d36d595a5993decba168e5512d1c790c2d40a8",
+  "command": "mncs-gen10 obligations SOURCE",
+  "compiler": "c76f0d8ffe760d18f35b67d7b5e372f525a53074",
+  "nativeLiteralProbe": {
+    "command": "python3 -B tools/gen9.py --compiler .build/gen10/stage3.elf --vm ../mncs-vm/target/release/mncs-vm --target mncs:0.2:function:mncs.vm.pressure.float_lit::repro --output OUTPUT SOURCE",
+    "compilerSha256": "2d5cafde157349630f77c4b1b6e13f4ffc6b091ce4c897bb43668b6bb4e37c6c",
+    "outcomes": {
+      "0.0": {
+        "artifact": "sha256:7dc543978a1d678d28bc92904d64db103ecb942d65142bf1352692caefcc8d9b",
+        "exit": 0
+      },
+      "0.5": {
+        "exit": 42
+      },
+      "1.0": {
+        "exit": 42
+      },
+      "1.5": {
+        "exit": 42
+      },
+      "2.0": {
+        "exit": 42
+      }
+    },
+    "sourceTemplate": "mncs 0.19;\nmodule mncs.vm.pressure.float_lit;\nfn repro() -> (result: f64) { return LITERAL; }\n"
+  },
+  "probes": {
+    "kernel": {
+      "counts": {
+        "PASS": 115,
+        "UNKNOWN": 13
+      },
+      "outputDigest": "sha256:5607771430ac6094f32cff2c70d4875dfc48449b4ba019856030861c2b8c518f",
+      "path": "src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs",
+      "repository": "MNCS-Commons",
+      "revision": "54d891186501cc4e7a107194ac7ef507fb9f57df",
+      "sourceDigest": "sha256:048d6615b59b07164adbc5c1cea319103bccf7285b2ec79b794a6e5476ddcb73",
+      "unknown": [
+        "mncs:0.2:iteration:commons.pressure.lifecycle::advance_pressure_lifecycle::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::bytes_equal::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::query_pressure_view::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::contains_repository::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::profile_matches::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::query_pressure_rows::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::pressure_lifecycle_projection::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:commons.pressure.lifecycle::severity_matches::i iteration-exact-resource-cost",
+        "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b7::%24mncs%24sel%2432 machine-intent",
+        "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b10::%24mncs%24sel%2464 machine-intent",
+        "mncs:0.2:operation:commons.pressure.lifecycle::query_item::entry::%24mncs%24sel%244 machine-intent",
+        "mncs:0.2:operation:commons.pressure.lifecycle::push_query_item::b3::%24mncs%24rep%2410 sequence-replace-bounds",
+        "mncs:0.2:operation:commons.pressure.lifecycle::finish_query::entry::%24mncs%24view%243 view-range-valid"
+      ]
+    },
+    "plain": {
+      "calls": [
+        {
+          "backend": "mncs-research-bytecode",
+          "inputHex": "000000000000000000000000",
+          "result": 0
+        },
+        {
+          "backend": "mncs-research-bytecode",
+          "inputHex": "800000000000000000000000",
+          "result": 2147483648
+        },
+        {
+          "backend": "mncs-research-bytecode",
+          "inputHex": "ffffffff0000000000000000",
+          "result": 4294967295
+        }
+      ],
+      "counts": {
+        "PASS": 6
+      },
+      "derivation": "Isolate object_namespace, remove comments and use ordinary multiplication and addition in place of wrapping operators.",
+      "outputDigest": "sha256:5d5b483cbd272acc0edbeab3dde1c4589f3fe59f0dbfe27e3ed5d11a575d1ad1",
+      "path": "src/store/identity.mncs",
+      "repository": "mncs-store",
+      "revision": "08a9f3bccf1e59a7e95976c55250868274022cc6",
+      "source": "mncs 0.13;\nmodule probes.store;\nfn object_namespace(id: [byte; 12]) -> (result: u32) {\n    let high: u32 = ((id[0] as u32) * 16777216)\n        + ((id[1] as u32) * 65536)\n        + ((id[2] as u32) * 256);\n    return high + (id[3] as u32);\n}\n",
+      "sourceDigest": "sha256:4e4ced0f8910b903bb86a81680ef4fac8cf5768487bc57a3bee9a9d383c0f909",
+      "unknown": []
+    },
+    "store": {
+      "counts": {
+        "PASS": 97,
+        "UNKNOWN": 6
+      },
+      "outputDigest": "sha256:692c4523b5425a742c3aea337e810d45da7659d63f569462e523b305a46e15c1",
+      "path": "src/store/identity.mncs",
+      "repository": "mncs-store",
+      "revision": "08a9f3bccf1e59a7e95976c55250868274022cc6",
+      "sourceDigest": "sha256:4e4ced0f8910b903bb86a81680ef4fac8cf5768487bc57a3bee9a9d383c0f909",
+      "unknown": [
+        "mncs:0.2:iteration:store.identity.v1::object_is_zero::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:store.identity.v1::content_equal::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:store.identity.v1::content_less::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:store.identity.v1::object_equal::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:store.identity.v1::content_is_zero::i iteration-exact-resource-cost",
+        "mncs:0.2:iteration:store.identity.v1::digest_matches::i iteration-exact-resource-cost"
+      ]
+    },
+    "web": {
+      "counts": {
+        "PASS": 54,
+        "UNKNOWN": 7
+      },
+      "outputDigest": "sha256:8ed71e309b37406cd632bce871e4529fcd53813ef3a48b4e538d0dbcc5539387",
+      "path": "src/web/method.mncs",
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceDigest": "sha256:0f167cd97234f9a90d95f109f0f9063c658df7641b563acd07e2d11a4a1212f8",
+      "unknown": [
+        "mncs:0.2:iteration:web.method.v1::token_valid::i iteration-exact-resource-cost",
+        "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24sel%2434 machine-intent",
+        "mncs:0.2:operation:web.method.v1::token_valid::b6::%24mncs%24sel%2413 machine-intent",
+        "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24sel%2430 machine-intent",
+        "mncs:0.2:operation:web.method.v1::byte_at::b3::%24mncs%24sel%247 machine-intent",
+        "mncs:0.2:operation:web.method.v1::byte_at::b4::%24mncs%24elem%249 sequence-index-bounds",
+        "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24elem%2431 sequence-index-bounds"
+      ]
+    }
+  }
+}

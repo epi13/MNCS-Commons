@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "native-binary64-literal-emission",
+  "contentDigest": "sha256:afbe44ed80a404777944d043c61ecf1ec3b61dc0867043901b26ed7f17c7a14c",
+  "discoveredAt": "2026-12-28T07:31:32Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.frontend",
+  "id": "MNCS-COMPILER-89053DBC555F",
+  "identity": {
+    "capability": "native-binary64-literal-emission",
+    "domain": "compiler.frontend",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-GEN10-FLOAT-LIT",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-GEN10-FLOAT-LIT"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-GEN10-FLOAT-LIT.md",
+    "signature": "legacy:mncs-vm:P-VM-GEN10-FLOAT-LIT"
+  },
+  "requiredBehavior": "Compile the VM literal fixture through the native producer and verify emitted binary64 bits and execution, including the zero control.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "blocking",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressures/P-VM-GEN10-FLOAT-LIT.md",
+    "repository": "mncs-vm",
+    "revision": "3b54504212cc68374bd0948fdc5faad4ce299732"
+  },
+  "summary": "Reported by mncs-vm and independently reproduced in mncs-compiler. The pinned native Gen-10 compiler accepts 0.0 and exits 42 for 0.5, 1.0, 1.5 and 2.0. The bootstrap proof CLI exercises a different producer.",
+  "target": "compiler",
+  "title": "Native Gen-10 compilation traps on nonzero binary64 literals",
+  "version": "1"
+}

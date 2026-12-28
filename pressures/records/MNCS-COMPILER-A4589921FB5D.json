@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "native-source-construction",
+  "contentDigest": "sha256:9af66c90913bca103d659daf015b3c9f89562baa3ac603156c9e84c0bfb592f2",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.bootstrap",
+  "id": "MNCS-COMPILER-A4589921FB5D",
+  "identity": {
+    "capability": "native-source-construction",
+    "domain": "compiler.bootstrap",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0040",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0040"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0040-native-construction.md",
+    "signature": "legacy:mncs-compiler:CP-0040"
+  },
+  "requiredBehavior": "Construct and check the source image under a measured memory budget without relying on the pinned image producer.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Executing admitted images and constructing them independently from source are separate milestones. The compiler ledger records remaining bootstrap and storage limits.",
+  "target": "compiler",
+  "title": "Native compiler construction still depends on the image producer",
+  "version": "1"
+}

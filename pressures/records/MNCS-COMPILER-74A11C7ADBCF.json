@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "real-flow-hir-prelude-reconstruction",
+  "contentDigest": "sha256:0136baa7e8d0d39487388af629aa10a5ba7a70545439b12560f78e2f6f9ae385",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.frontend",
+  "id": "MNCS-COMPILER-74A11C7ADBCF",
+  "identity": {
+    "capability": "real-flow-hir-prelude-reconstruction",
+    "domain": "compiler.frontend",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0026",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0026"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0026-real-flow-hir-prelude-reconstruction.md",
+    "signature": "legacy:mncs-compiler:CP-0026"
+  },
+  "requiredBehavior": "Measure preparation and admission through a complete project result with the original workload.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0026-real-flow-hir-prelude-reconstruction.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0026 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Real-Flow HIR reconstruction and retained-session admission",
+  "version": "1"
+}

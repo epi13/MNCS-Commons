@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:bdc48c9dd63eb7c0d5714ea22168259fa311ff44d3124e3834b87d1c0bb85e55",
+  "evidence": [],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-6DD127CC477F",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "legacy:mncs-compiler:CP-0040",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "Executing admitted images and constructing them independently from source are separate milestones. The compiler ledger records remaining bootstrap and storage limits.",
+  "version": "1",
+  "workaround": {}
+}

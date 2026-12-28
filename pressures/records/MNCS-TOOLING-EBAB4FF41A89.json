@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "compiler-succession-runtime-window",
+  "contentDigest": "sha256:d5ec878e77b0c7f4730cbe0eaacd3fdbeea8d9c5c993f82ec5477957a7a3e179",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.succession",
+  "id": "MNCS-TOOLING-EBAB4FF41A89",
+  "identity": {
+    "capability": "compiler-succession-runtime-window",
+    "domain": "compiler.succession",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0031",
+    "target": "tooling"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0031"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0031-compiler-succession-runtime-window.md",
+    "signature": "legacy:mncs-compiler:CP-0031"
+  },
+  "requiredBehavior": "Provide resumable, observable execution through fixed-point qualification and preserve artifact identity across restarts.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0031-compiler-succession-runtime-window.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0031 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "tooling",
+  "title": "Long compiler succession runs exceed the terminal window",
+  "version": "1"
+}

@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:08afd360d8a1046a48d365a47870ab50fb191fde13606cbcce8031a4aa6db085",
+  "evidence": [],
+  "id": "MNCS-TOOLING-57B709C86480--OBS-FF889C947DF9",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-TOOLING-57B709C86480",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "environment.commons.family-pressure-reconciliation",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "The native knowledge demo deduplicates a local 16-byte record. This does not verify delivery of family declarations or observations to Commons. The checked-in exchange had only 15 scoped compiler CP aliases for 40 numbered files.",
+  "version": "1",
+  "workaround": {}
+}

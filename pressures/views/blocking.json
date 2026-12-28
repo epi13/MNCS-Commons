@@ -40,6 +40,37 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
+      "capability": "native-binary64-literal-emission",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-89053DBC555F",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "blocking",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native Gen-10 compilation traps on nonzero binary64 literals",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
       "capability": "legacy.cp-0014",
       "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
       "currentValidation": true,
@@ -553,9 +584,9 @@
       "PARTIALLY_RESOLVED": 4,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 1,
-      "UNRECONCILED": 4
+      "UNRECONCILED": 5
     },
-    "unreconciled": 4
+    "unreconciled": 5
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "blocking"

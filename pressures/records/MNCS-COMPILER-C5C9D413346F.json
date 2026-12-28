@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "imported-crypto-call-type-mismatch",
+  "contentDigest": "sha256:a8b70e11bc193e4dc53c86dd2b80ad6573cc646caf3a30a1873705ae7fef0523",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.lowering",
+  "id": "MNCS-COMPILER-C5C9D413346F",
+  "identity": {
+    "capability": "imported-crypto-call-type-mismatch",
+    "domain": "compiler.lowering",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0033",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0033"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0033-imported-crypto-call-type-mismatch.md",
+    "signature": "legacy:mncs-compiler:CP-0033"
+  },
+  "requiredBehavior": "Recheck effectful calls with matching lowering, artifact requirements and provider admission. Keep pure constructor results separate.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0033-imported-crypto-call-type-mismatch.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0033 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Imported effectful call refuses before execution",
+  "version": "1"
+}

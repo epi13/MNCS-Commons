@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-index"
+  ],
+  "capability": "index-application-lease",
+  "contentDigest": "sha256:50488db28a0bfd82f1f092a2bcb503946496ee8eed912c3dd168fac32231b7d1",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.runtime",
+  "id": "MNCS-COMPILER-D61AE6C2F0E0",
+  "identity": {
+    "capability": "index-application-lease",
+    "domain": "compiler.runtime",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0039",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0039"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0039-index-recursive-grant.md",
+    "signature": "legacy:mncs-compiler:CP-0039"
+  },
+  "requiredBehavior": "Verify compiler-owned leases across the full application call and bounded worker supervision on persistent Index generations.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0039-index-recursive-grant.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "The Index workload uses a private directory view and an external locking convention. Parallel input reads alone do not cover the application lifetime.",
+  "target": "compiler",
+  "title": "Recursive Index reads and application-wide directory leases",
+  "version": "1"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:0d61767657cd0c34954bd88d89b38f74114ae0ddd1b47fd5067ea9ba7508c081",
+  "evidence": [
+    {
+      "id": "gen10-kernel-c76f0d8",
+      "kind": "compiler-obligations",
+      "ref": "evidence/gen10-pressure-recheck-20261228.json#/probes/kernel",
+      "status": "UNKNOWN",
+      "summary": "The Commons lifecycle kernel has 115 PASS and 13 UNKNOWN. Remaining checks cover eight exact costs, three machine intents, push_query_item replacement bounds and finish_query view validity."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-D0988269099A",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-pressure-recheck-20261228.json"
+  },
+  "summary": "The Commons lifecycle kernel has 115 PASS and 13 UNKNOWN. Remaining checks cover eight exact costs, three machine intents, push_query_item replacement bounds and finish_query view validity.",
+  "version": "1",
+  "workaround": {}
+}

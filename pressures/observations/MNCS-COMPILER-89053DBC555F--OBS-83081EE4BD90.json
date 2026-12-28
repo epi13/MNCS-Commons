@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:5c9b7b10d17ef21ae33d3ace502f63883fa8522a47bee6ff05550dfd3d1848f2",
+  "evidence": [
+    {
+      "id": "native-float-literal-2d5cafde",
+      "kind": "native-compiler",
+      "ref": "evidence/gen10-pressure-recheck-20261228.json#/nativeLiteralProbe",
+      "status": "FAIL",
+      "summary": "Reported by mncs-vm and independently reproduced in mncs-compiler. The pinned native Gen-10 compiler accepts 0.0 and exits 42 for 0.5, 1.0, 1.5 and 2.0. The bootstrap proof CLI exercises a different producer."
+    }
+  ],
+  "id": "MNCS-COMPILER-89053DBC555F--OBS-83081EE4BD90",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:31:32Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "FAIL"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-pressure-recheck-20261228.json"
+  },
+  "summary": "Reported by mncs-vm and independently reproduced in mncs-compiler. The pinned native Gen-10 compiler accepts 0.0 and exits 42 for 0.5, 1.0, 1.5 and 2.0. The bootstrap proof CLI exercises a different producer.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,32 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c3c46fc4e23f307990772b70be838d9d49ffcd7d9eafeba22500789708fa7143",
+  "evidence": [
+    {
+      "id": "gen10-web-c76f0d8",
+      "kind": "compiler-obligations",
+      "ref": "evidence/gen10-pressure-recheck-20261228.json#/probes/web",
+      "status": "UNKNOWN",
+      "summary": "Both Web method index checks remain UNKNOWN, including token_valid. Four machine-intent checks and one exact resource cost are also UNKNOWN. No removal of runtime checks is justified."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-C38006E5BCA2",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-pressure-recheck-20261228.json"
+  },
+  "summary": "Both Web method index checks remain UNKNOWN, including token_valid. Four machine-intent checks and one exact resource cost are also UNKNOWN. No removal of runtime checks is justified.",
+  "version": "1",
+  "workaround": {}
+}

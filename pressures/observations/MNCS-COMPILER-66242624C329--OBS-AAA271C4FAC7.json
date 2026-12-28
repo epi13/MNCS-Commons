@@ -1,0 +1,23 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d2dc24f0620deadb90471eeac8f734924ef63ddaa695d8b84c784836fdebbe37",
+  "evidence": [],
+  "id": "MNCS-COMPILER-66242624C329--OBS-AAA271C4FAC7",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T07:26:10Z",
+  "pressureId": "MNCS-COMPILER-66242624C329",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "legacy:mncs-compiler:CP-0037",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {},
+  "summary": "A comparison between bounded u64 lists reports a numeric VM emission failure.",
+  "version": "1",
+  "workaround": {}
+}

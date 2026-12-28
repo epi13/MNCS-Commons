@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "stage0-probe-closure-and-stack",
+  "contentDigest": "sha256:18c45265c3f293a549d30f5a295fcd1859bd43cc03b7ef3015fa03ecae19ce07",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.stack",
+  "id": "MNCS-COMPILER-7A8C6A945AC5",
+  "identity": {
+    "capability": "stage0-probe-closure-and-stack",
+    "domain": "backend.stack",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0030",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0030"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0030-stage0-probe-closure-and-stack.md",
+    "signature": "legacy:mncs-compiler:CP-0030"
+  },
+  "requiredBehavior": "Retain module closure checks and either qualify the default stack or declare a measured bounded stack requirement for large probes.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0030-stage0-probe-closure-and-stack.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0030 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Worker stack policy for large SSA probes",
+  "version": "1"
+}

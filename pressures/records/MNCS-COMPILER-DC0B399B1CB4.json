@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "wasm-execution-stack-overflow",
+  "contentDigest": "sha256:a308eb3f372627a840480d708653e6a8b653c9b34c8b3c33ad66591907fae20f",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.wasm",
+  "id": "MNCS-COMPILER-DC0B399B1CB4",
+  "identity": {
+    "capability": "wasm-execution-stack-overflow",
+    "domain": "backend.wasm",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0025",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0025"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0025-wasm-execution-stack-overflow.md",
+    "signature": "legacy:mncs-compiler:CP-0025"
+  },
+  "requiredBehavior": "Run the original compiler-scale workload under a bounded stack and surface a diagnostic on exhaustion.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0025-wasm-execution-stack-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0025 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Portable WASM execution stack on compiler workloads",
+  "version": "1"
+}

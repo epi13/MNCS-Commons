@@ -1,0 +1,525 @@
+{
+  "scope": "Local Git HEAD snapshots with conventional pressure directories or pressure Markdown ledgers. Counts are source ID coverage, not an inventory of distinct unresolved defects. No execution of ledger instructions.",
+  "method": "Read tracked pressure/ and pressures/ Markdown and JSON, plus top-level and docs/ PRESSURE(S), LANGUAGE_PRESSURE(S), DEVELOPMENT_PRESSURE(S) and COMPILER_PRESSURE(S) Markdown. Match upper-case hyphenated heading, ID and first-column identifiers containing digits, P-ATOMIC and CRYPTO-PRESS headings, JSON id/identity and legacyIds. Use numbered compiler filenames for CP IDs. Check repository-scoped legacy aliases or an explicit commons_pressure_id. No title or prose matching. Unmatched IDs require manual review for existing semantic matches, historical status and ownership. Zero identified does not mean no pressures.",
+  "repositories": [
+    {
+      "repository": "mncs-actions",
+      "revision": "bfa05ed90e840ba3ea88e91387b94995d7f182eb",
+      "files": 1,
+      "identified": 0,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-atomic",
+      "revision": "fb1949a31941b6d26bbafed2c1f862c79280bcfa",
+      "files": 1,
+      "identified": 4,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "P-ATOMIC-FIELD",
+        "P-ATOMIC-MATH",
+        "P-ATOMIC-NEIGHBOR",
+        "P-ATOMIC-UNITS"
+      ]
+    },
+    {
+      "repository": "mncs-automation",
+      "revision": "beb4ef50d70d7ee77782b77d8f33abb68abb5726",
+      "files": 2,
+      "identified": 19,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "AUTO-LP1",
+        "AUTO-LP2",
+        "AUTO-LP3",
+        "AUTO-LP4",
+        "AUTO-LP5",
+        "AUTO-LP6",
+        "AUTO-P1",
+        "AUTO-P10",
+        "AUTO-P11",
+        "AUTO-P12",
+        "AUTO-P13",
+        "AUTO-P2",
+        "AUTO-P3",
+        "AUTO-P4",
+        "AUTO-P5",
+        "AUTO-P6",
+        "AUTO-P7",
+        "AUTO-P8",
+        "AUTO-P9"
+      ]
+    },
+    {
+      "repository": "mncs-cli",
+      "revision": "97857b5177dc0126270f6b131e198b8e2cd23ff2",
+      "files": 1,
+      "identified": 9,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "P-CLI-001",
+        "P-CLI-002",
+        "P-CLI-003",
+        "P-CLI-004",
+        "P-CLI-005",
+        "P-CLI-006",
+        "P-CLI-007",
+        "P-CLI-008",
+        "P-CLI-009"
+      ]
+    },
+    {
+      "repository": "mncs-compiler",
+      "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074",
+      "files": 42,
+      "identified": 40,
+      "linked": 29,
+      "ambiguous": [],
+      "unmatched": [
+        "CP-0016",
+        "CP-0017",
+        "CP-0018",
+        "CP-0019",
+        "CP-0020",
+        "CP-0021",
+        "CP-0022",
+        "CP-0028",
+        "CP-0029",
+        "CP-0032",
+        "CP-0034"
+      ]
+    },
+    {
+      "repository": "mncs-control",
+      "revision": "17e30ab3399e2f29d96241c47049a17e7776f515",
+      "files": 1,
+      "identified": 0,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-crypto",
+      "revision": "07c862b7664ed20c3ff314db76524e4cacd0e7fe",
+      "files": 1,
+      "identified": 7,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "CRYPTO-PRESS-ARENA",
+        "CRYPTO-PRESS-CT",
+        "CRYPTO-PRESS-EMPTY-VIEW",
+        "CRYPTO-PRESS-GRANT",
+        "CRYPTO-PRESS-MEM",
+        "CRYPTO-PRESS-RNG",
+        "CRYPTO-PRESS-SECRET"
+      ]
+    },
+    {
+      "repository": "mncs-data",
+      "revision": "882bc9b6afa32a6b8922240c393bb4dac9885176",
+      "files": 1,
+      "identified": 10,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "P-DATA-001",
+        "P-DATA-002",
+        "P-DATA-003",
+        "P-DATA-004",
+        "P-DATA-005",
+        "P-DATA-006",
+        "P-DATA-007",
+        "P-DATA-008",
+        "P-DATA-009",
+        "P-DATA-010"
+      ]
+    },
+    {
+      "repository": "mncs-debug",
+      "revision": "2a12110e4b676b65911bde4a6250f643e9c63780",
+      "files": 26,
+      "identified": 21,
+      "linked": 13,
+      "ambiguous": [],
+      "unmatched": [
+        "MNCS-DEBUG-P-014",
+        "MNCS-DEBUG-P-015",
+        "MNCS-DEBUG-P-016",
+        "MNCS-DEBUG-P-017",
+        "MNCS-DEBUG-P-018",
+        "MNCS-DEBUG-P-019",
+        "MNCS-DEBUG-P-020",
+        "MNCS-DEBUG-P-021"
+      ]
+    },
+    {
+      "repository": "mncs-doc",
+      "revision": "92659d4606ebde1845ae97d01eb9cf9a228b5fc9",
+      "files": 2,
+      "identified": 7,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "DOC-01",
+        "DOC-02",
+        "DOC-03",
+        "DOC-04",
+        "DOC-05",
+        "DOC-06",
+        "DOC-07"
+      ]
+    },
+    {
+      "repository": "mncs-doctor",
+      "revision": "70952774c4a240336bd14851e5a3a759f6f445e3",
+      "files": 24,
+      "identified": 23,
+      "linked": 21,
+      "ambiguous": [],
+      "unmatched": [
+        "DOC-P-022",
+        "DOC-P-023"
+      ]
+    },
+    {
+      "repository": "mncs-engine",
+      "revision": "6bf93c1451e3c9112bdf700c57480eefb29b837b",
+      "files": 1,
+      "identified": 23,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "ENG-PRESSURE-0001",
+        "ENG-PRESSURE-0002",
+        "ENG-PRESSURE-0003",
+        "ENG-PRESSURE-0004",
+        "ENG-PRESSURE-0005",
+        "ENG-PRESSURE-0006",
+        "ENG-PRESSURE-0007",
+        "ENG-PRESSURE-0008",
+        "ENG-PRESSURE-0009",
+        "ENG-PRESSURE-0010",
+        "ENG-PRESSURE-0011",
+        "ENG-PRESSURE-0012",
+        "ENG-PRESSURE-0013",
+        "ENG-PRESSURE-0014",
+        "ENG-PRESSURE-0015",
+        "ENG-PRESSURE-0016",
+        "ENG-PRESSURE-0017",
+        "ENG-PRESSURE-0018",
+        "ENG-PRESSURE-0019",
+        "ENG-PRESSURE-0020",
+        "ENG-PRESSURE-0021",
+        "ENG-PRESSURE-0022",
+        "ENG-PRESSURE-0023"
+      ]
+    },
+    {
+      "repository": "mncs-environment",
+      "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c",
+      "files": 1,
+      "identified": 33,
+      "linked": 3,
+      "ambiguous": [],
+      "unmatched": [
+        "prs_05cd84ec3eed3bdd",
+        "prs_1bb66b5b53a6d0b2",
+        "prs_1e336bc3128f7fc9",
+        "prs_21cdeca1813f412e",
+        "prs_2b506a75686eb318",
+        "prs_2dfa7aca70d1747d",
+        "prs_32060ffc9553d4e0",
+        "prs_332e1fdf4f4bf2ec",
+        "prs_3c42d3b94fd63aa0",
+        "prs_409a0250c0e1210c",
+        "prs_5d267ebe29779379",
+        "prs_60dc29e4e9f9425c",
+        "prs_66124e9ba70ff243",
+        "prs_772b1c9b8b5f2947",
+        "prs_848a1a6a1a4c98e0",
+        "prs_86eca87538c8bbd1",
+        "prs_9ae3906509ef67c7",
+        "prs_a3d2234e5564f0a1",
+        "prs_b6d08030930b43c6",
+        "prs_c2a41e2e5f3230f4",
+        "prs_c5e9447c853c53f0",
+        "prs_d0f61a6fd93f3823",
+        "prs_d3e612573f404d7e",
+        "prs_d7b5361fcdf4cfff",
+        "prs_e21033d95bd6cdc8",
+        "prs_eac20fd32d37918b",
+        "prs_f117146a6f28e4dd",
+        "prs_f2a4217b89a37fa1",
+        "prs_fbb8403ac2f9240b",
+        "prs_fd2f7dd8a84e4860"
+      ]
+    },
+    {
+      "repository": "mncs-fem",
+      "revision": "8b06297eb33b101bdcb76edf1a36b2bd26a8d7e9",
+      "files": 1,
+      "identified": 0,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-fluid",
+      "revision": "00b33a179fb6273ed68121574424c0b822eab87f",
+      "files": 1,
+      "identified": 0,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-geometry",
+      "revision": "b7dad4b361cf3cb099f1221a8757c9fb4b331273",
+      "files": 1,
+      "identified": 1,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "G-001"
+      ]
+    },
+    {
+      "repository": "mncs-index",
+      "revision": "0dbf731ed3e17a57c462a18870b4ed252ac776c9",
+      "files": 6,
+      "identified": 19,
+      "linked": 19,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-ingest",
+      "revision": "8a27a7817baa013ec99b637bfa35dc0c9c422826",
+      "files": 1,
+      "identified": 22,
+      "linked": 11,
+      "ambiguous": [],
+      "unmatched": [
+        "P-ABI-01",
+        "P-COLL-01",
+        "P-DIAG-01",
+        "P-FOLD-01",
+        "P-MOD-01",
+        "P-PERF-01",
+        "P-PROFILE-01",
+        "P-SELECT-01",
+        "P-STRING-01",
+        "P-STRING-02",
+        "P-STRING-03"
+      ]
+    },
+    {
+      "repository": "mncs-lab",
+      "revision": "6668cded56d89437c90438243af6988c6fa0e1d4",
+      "files": 11,
+      "identified": 4,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "LAB-PRESS-001",
+        "LAB-PRESS-002",
+        "LAB-PRESS-003",
+        "LAB-PRESS-004"
+      ]
+    },
+    {
+      "repository": "mncs-language-service",
+      "revision": "bb16fd29f2ed5331c49a3b81947ae282fc6b4176",
+      "files": 11,
+      "identified": 10,
+      "linked": 6,
+      "ambiguous": [],
+      "unmatched": [
+        "LS-P-007",
+        "LS-P-008",
+        "LS-P-009",
+        "LS-P-010"
+      ]
+    },
+    {
+      "repository": "mncs-learn",
+      "revision": "24f4d25d547613eafbe428c363f3e0ef30c0cadb",
+      "files": 1,
+      "identified": 7,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "LEARN-P1",
+        "LEARN-P2",
+        "LEARN-P3",
+        "LEARN-P4",
+        "LEARN-P5",
+        "LEARN-P6",
+        "LEARN-P7"
+      ]
+    },
+    {
+      "repository": "mncs-media",
+      "revision": "0508a38c8f396d13efded22170a1d5182314b879",
+      "files": 1,
+      "identified": 1,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "M-006"
+      ]
+    },
+    {
+      "repository": "mncs-memory",
+      "revision": "6bbfd7f2c0d18d1eaa8b0a39bbbcaa0662bb1fbf",
+      "files": 1,
+      "identified": 7,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "MEM-P1",
+        "MEM-P2",
+        "MEM-P3",
+        "MEM-P4",
+        "MEM-P5",
+        "MEM-P6",
+        "MEM-P7"
+      ]
+    },
+    {
+      "repository": "mncs-numerics",
+      "revision": "4400bdd41b3dd628841ac6e259147a2d22ec3b48",
+      "files": 1,
+      "identified": 20,
+      "linked": 15,
+      "ambiguous": [],
+      "unmatched": [
+        "P-011",
+        "P-012",
+        "P-013",
+        "P-019",
+        "P-020"
+      ]
+    },
+    {
+      "repository": "mncs-physics",
+      "revision": "7ac3171a8c08d599ae322a953b72f943657ddbb8",
+      "files": 1,
+      "identified": 0,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-service",
+      "revision": "0b79baf31826cfa5a8c9b3c80e5991c717203d72",
+      "files": 1,
+      "identified": 22,
+      "linked": 21,
+      "ambiguous": [],
+      "unmatched": [
+        "SVC-P-022"
+      ]
+    },
+    {
+      "repository": "mncs-signal",
+      "revision": "bacdcf9b9fec0272195bfce04645d0f6c27f59fb",
+      "files": 4,
+      "identified": 2,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "SIG-PRESS-001",
+        "SIG-PRESS-002"
+      ]
+    },
+    {
+      "repository": "mncs-stdlib",
+      "revision": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+      "files": 11,
+      "identified": 7,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": [
+        "STDLIB-P-001",
+        "STDLIB-P-002",
+        "STDLIB-P-003",
+        "STDLIB-P-004",
+        "STDLIB-P-005",
+        "STDLIB-P-006",
+        "STDLIB-P-007"
+      ]
+    },
+    {
+      "repository": "mncs-store",
+      "revision": "08a9f3bccf1e59a7e95976c55250868274022cc6",
+      "files": 35,
+      "identified": 32,
+      "linked": 31,
+      "ambiguous": [],
+      "unmatched": [
+        "P3-001"
+      ]
+    },
+    {
+      "repository": "mncs-test",
+      "revision": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6",
+      "files": 26,
+      "identified": 18,
+      "linked": 8,
+      "ambiguous": [],
+      "unmatched": [
+        "MNCS-TEST-P-008",
+        "MNCS-TEST-P-009",
+        "MNCS-TEST-P-010",
+        "MNCS-TEST-P-011",
+        "MNCS-TEST-P-012",
+        "MNCS-TEST-P-013",
+        "MNCS-TEST-P-014",
+        "MNCS-TEST-P-015",
+        "MNCS-TEST-P-016",
+        "MNCS-TEST-P-017"
+      ]
+    },
+    {
+      "repository": "mncs-ui",
+      "revision": "fd3b330e4a58c3d4f3a57aabe58732bbb316e4ed",
+      "files": 1,
+      "identified": 0,
+      "linked": 0,
+      "ambiguous": [],
+      "unmatched": []
+    },
+    {
+      "repository": "mncs-vm",
+      "revision": "3b54504212cc68374bd0948fdc5faad4ce299732",
+      "files": 8,
+      "identified": 7,
+      "linked": 1,
+      "ambiguous": [],
+      "unmatched": [
+        "P-VM-ARTIFACT-007",
+        "P-VM-COMPILER-001",
+        "P-VM-COMPILER-002",
+        "P-VM-COMPILER-003",
+        "P-VM-LANG-001",
+        "P-VM-LANG-002"
+      ]
+    },
+    {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "files": 1,
+      "identified": 12,
+      "linked": 12,
+      "ambiguous": [],
+      "unmatched": []
+    }
+  ]
+}

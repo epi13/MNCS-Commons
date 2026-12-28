@@ -3,6 +3,37 @@
   "pressures": [
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "literal-divmod",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.inference",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-063FD4958AA9",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Literal dividends at narrow integer boundaries",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-doctor"
       ],
       "capability": "compact_jit_frozen_artifacts",
@@ -22,6 +53,379 @@
       "status": "discovered",
       "target": "compiler",
       "title": "Compact frozen backend artifacts lack JIT execution throughput (WASM interpreter vs 60 MiB Cranelift SSA payload)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "backend-value-arena-ceiling",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.memory",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-1A1BC5D903BF",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native backend value arena at whole-project scale",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "store-publication",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.filesystem",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-5CE94B893DEB",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Direct component width and scoped generation publication",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "ssa-slot-equality-diagnostic",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.diagnostics",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-66242624C329",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "SSA slot equality refusal lacks the source operator and operand types",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "real-flow-hir-prelude-reconstruction",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-74A11C7ADBCF",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Real-Flow HIR reconstruction and retained-session admission",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "stage0-probe-closure-and-stack",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.stack",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-7A8C6A945AC5",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Worker stack policy for large SSA probes",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "native-binary64-literal-emission",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-89053DBC555F",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "blocking",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native Gen-10 compilation traps on nonzero binary64 literals",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "c11-loop-sequence-storage",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.c11",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-90347CD7D11A",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "C11 storage lifetime for loop-carried sequences",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "native-source-construction",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.bootstrap",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-A4589921FB5D",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native compiler construction still depends on the image producer",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "single-session-jit-finalize-overflow",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.jit",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-C1D26F36C7BF",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Single-session JIT finalization overflow",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "imported-crypto-call-type-mismatch",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.lowering",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-C5C9D413346F",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Imported effectful call refuses before execution",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-index"
+      ],
+      "capability": "index-application-lease",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.runtime",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-D61AE6C2F0E0",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Recursive Index reads and application-wide directory leases",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "wasm-execution-stack-overflow",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.wasm",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-DC0B399B1CB4",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Portable WASM execution stack on compiler workloads",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -65,6 +469,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "capability": "pressure-kernel-bound-obligations",
@@ -77,6 +482,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -88,7 +494,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2031,6 +2437,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p1-021.checked-arithmetic-obligations-have-no-discharge-path-for-input-bounded-values",
@@ -2047,6 +2454,7 @@
         "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: Checked-arithmetic obligations have no discharge path for input-bounded values."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -2058,7 +2466,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2597,6 +3005,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "language-verified-fact-reuse",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "verification.reuse",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-F369D16A95B9",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Changed snapshots repeat frontend work after verified unit reuse",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-008",
@@ -3022,6 +3461,39 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-commons",
+        "mncs-compiler",
+        "mncs-environment"
+      ],
+      "capability": "environment-commons-pressure-reconciliation",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "tooling.coordination",
+      "fallbackLanguages": [],
+      "id": "MNCS-TOOLING-57B709C86480",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "tooling",
+      "title": "Environment pressure updates lack a verified path into the Commons exchange",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3560,6 +4032,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "compiler-succession-runtime-window",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.succession",
+      "fallbackLanguages": [],
+      "id": "MNCS-TOOLING-EBAB4FF41A89",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "tooling",
+      "title": "Long compiler succession runs exceed the terminal window",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-doctor"
       ],
       "capability": "legacy.doc-p-017",
@@ -3631,9 +4134,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 12,
-      "UNRECONCILED": 34
+      "UNRECONCILED": 50
     },
-    "unreconciled": 34
+    "unreconciled": 50
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

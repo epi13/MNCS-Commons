@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "literal-divmod",
+  "contentDigest": "sha256:f0ab2c3bfb5d69c97e8e373372f31a9261546cea176218dd088fe6c67d71a322",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "compiler.inference",
+  "id": "MNCS-COMPILER-063FD4958AA9",
+  "identity": {
+    "capability": "literal-divmod",
+    "domain": "compiler.inference",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0036",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0036"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0036-literal-divmod.md",
+    "signature": "legacy:mncs-compiler:CP-0036"
+  },
+  "requiredBehavior": "Require coherent diagnostics and execution for out-of-range literals with a u32 divisor. Preserve type refusals and division-by-zero checks.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0036-literal-divmod.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0036 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "Literal dividends at narrow integer boundaries",
+  "version": "1"
+}

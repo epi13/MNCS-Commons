@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-commons",
+    "mncs-compiler",
+    "mncs-environment"
+  ],
+  "capability": "environment-commons-pressure-reconciliation",
+  "contentDigest": "sha256:f60f853814683dcd51cadd6f4e0f61c76e1e8edd0ac8407c8f0e3d12a1dfb199",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "tooling.coordination",
+  "id": "MNCS-TOOLING-57B709C86480",
+  "identity": {
+    "capability": "environment-commons-pressure-reconciliation",
+    "domain": "tooling.coordination",
+    "reproducerSignature": "environment.commons.family-pressure-reconciliation",
+    "target": "tooling"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [],
+  "notes": null,
+  "reproducer": {
+    "path": "src/environment/knowledge_store.mncs",
+    "signature": "environment.commons.family-pressure-reconciliation"
+  },
+  "requiredBehavior": "Reconcile repository-scoped identities and exact source revisions, submit through Commons authority, verify accepted observations and regenerated views, and report stale, missing or rejected updates. Replaying the same source must be idempotent.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "src/environment/knowledge_store.mncs",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "The native knowledge demo deduplicates a local 16-byte record. This does not verify delivery of family declarations or observations to Commons. The checked-in exchange had only 15 scoped compiler CP aliases for 40 numbered files.",
+  "target": "tooling",
+  "title": "Environment pressure updates lack a verified path into the Commons exchange",
+  "version": "1"
+}

@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "c11-loop-sequence-storage",
+  "contentDigest": "sha256:766c43441cb22de9562918c8d4dd8a8aaf0b3de70fad6df97f89f0e8a3f8d301",
+  "discoveredAt": "2026-12-28T07:26:10Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.c11",
+  "id": "MNCS-COMPILER-90347CD7D11A",
+  "identity": {
+    "capability": "c11-loop-sequence-storage",
+    "domain": "backend.c11",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0035",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0035"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0035-c11-loop-sequence-storage.md",
+    "signature": "legacy:mncs-compiler:CP-0035"
+  },
+  "requiredBehavior": "Bound storage across repeated sequence updates including live views. A mitigation in artifact hashing alone does not verify general lowering.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressure/0035-c11-loop-sequence-storage.md",
+    "repository": "mncs-compiler",
+    "revision": "c76f0d8ffe760d18f35b67d7b5e372f525a53074"
+  },
+  "summary": "Compiler ledger CP-0035 documents this workload. Historical observations and mitigations are preserved at the pinned source. Current reproduction requires verification.",
+  "target": "compiler",
+  "title": "C11 storage lifetime for loop-carried sequences",
+  "version": "1"
+}
