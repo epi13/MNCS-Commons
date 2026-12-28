@@ -564,10 +564,10 @@
       "id": "MNCS-COMPILER-F37AD881B406",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-312C65AE742C",
-        "observedAt": "2026-12-28T21:09:03Z",
+        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-15C68965DE5B",
+        "observedAt": "2026-12-28T21:30:39Z",
         "repository": "mncs-compiler",
-        "summary": "The Gen-10 compiler bounds Environment pressure_sync.run at 44 to 88,086,297 reference steps including nested loops and structured read/write operations. The six reports from Commons CI 52380913429 took 23,946 steps and reproduced the plan byte for byte. No provider time or general obligation discharge is implied."
+        "summary": "The verified Environment pressure_sync closure moved from 116 to 124 PASS out of 144. Two reads and six replacements in imported Stdlib formatters now have exact sequence proofs. Seven argv reads, eight exact costs, four machine intents and one overflow remain UNKNOWN. No change to pressure decisions."
       },
       "reporters": [
         "mncs-commons",

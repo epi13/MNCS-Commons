@@ -1,0 +1,76 @@
+{
+  "compiler": "2ab06ffc187e1abfe23fbdb43454d70d9fb08dbb",
+  "previousCompiler": "641177c9caa4abf281b93675818f2beb402248b7",
+  "environment": "2bd40598f3414686bc57e7c988723ec36152b4aa",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "summary": "The verified Environment pressure_sync closure moved from 116 to 124 PASS out of 144. Two reads and six replacements in imported Stdlib formatters now have exact sequence proofs. Seven argv reads, eight exact costs, four machine intents and one overflow remain UNKNOWN. No change to pressure decisions.",
+  "source": "src/environment/pressure_sync.mncs",
+  "commands": [
+    "MNCS_LIBRARY_PATH=../mncs-stdlib/library mncs verify src/environment/pressure_sync.mncs",
+    "python3 bootstrap/gen10/check_aggregate_indices.py mncs"
+  ],
+  "before": {
+    "PASS": 116,
+    "UNKNOWN": 28
+  },
+  "after": {
+    "PASS": 124,
+    "UNKNOWN": 20
+  },
+  "changed": [
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:9efcfa62c57c30568386280b69981169389dba7ae013f0987a52c75d779734b5",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::encode_digest_64::b2::%24mncs%24elem%249",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:f7578146749b0fc1cd816ae6f95bcdf0e259c1182863a5f8aec35436db8d7ff4",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::format_sha256_id::b2::%24mncs%24elem%2430",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:247dc7fd5c5545aa59f03bf67c178750396c0385544e2853f52f98ac78953134",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::format_sha256_id::b2::%24mncs%24rep%2441",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:42eb25e8fa700190eb5bb13b7abdfcf179b0e1c2ffd06eaa6fd143b2f8f3cd99",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::encode_digest_64::b2::%24mncs%24rep%2418",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:445983b86b85d4cf1fde26272a125530038c7c5881d2c71491ff373df2f7a719",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::encode_fingerprint_32::b2::%24mncs%24rep%2426",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:465454860675188ab965a1be916a5e07fa1b8fef46247202cc6409ee5feba2da",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::encode_fingerprint_32::b2::%24mncs%24rep%2418",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:b57072683b1042cfb9a3d68c10f7f53ad4f31c7a28ef18499af205a260f6c967",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::format_sha256_id::b2::%24mncs%24rep%2449",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:db939fbd33c337ffa8927d2cad91fd0f82302221694b99eb752f1f6dfed111d4",
+      "subject": "mncs:0.2:operation:mncs.std.hex.v1::encode_digest_64::b2::%24mncs%24rep%2426",
+      "method": "language-exact-sequence-range",
+      "status": "PASS"
+    }
+  ],
+  "unknown": {
+    "integer-overflow": 1,
+    "iteration-exact-resource-cost": 8,
+    "machine-intent": 4,
+    "sequence-index-bounds": 7
+  }
+}

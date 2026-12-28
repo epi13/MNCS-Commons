@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "2ab06ffc187e1abfe23fbdb43454d70d9fb08dbb"
+  },
+  "contentDigest": "sha256:d1643c8e8aab0af8ca268b46d85a419e8868f8ec7b965e9df057ae09c9c1a091",
+  "evidence": [
+    {
+      "id": "pressure-aggregate-bounds-2ab06ff",
+      "kind": "verification",
+      "ref": "evidence/pressure-aggregate-bounds-2ab06ff.json",
+      "status": "PASS",
+      "summary": "The verified Environment pressure_sync closure moved from 116 to 124 PASS out of 144. Two reads and six replacements in imported Stdlib formatters now have exact sequence proofs. Seven argv reads, eight exact costs, four machine intents and one overflow remain UNKNOWN. No change to pressure decisions."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-15C68965DE5B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T21:30:39Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_aggregate_indices.py",
+    "repository": "mncs-compiler",
+    "revision": "2ab06ffc187e1abfe23fbdb43454d70d9fb08dbb"
+  },
+  "summary": "The verified Environment pressure_sync closure moved from 116 to 124 PASS out of 144. Two reads and six replacements in imported Stdlib formatters now have exact sequence proofs. Seven argv reads, eight exact costs, four machine intents and one overflow remain UNKNOWN. No change to pressure decisions.",
+  "version": "1",
+  "workaround": {}
+}
