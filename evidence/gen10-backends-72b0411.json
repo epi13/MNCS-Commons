@@ -1,0 +1,56 @@
+{
+  "compiler": "72b0411b45c13976577df76ab410b9248d748906",
+  "baseline": "3361ee39f4210cde06076c166d1358ef91f0edc5",
+  "historicalLanguage": "18b22923613bb54875c5445cf16eaee31ede276b",
+  "bootstrap": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "platform": "Linux x86_64, Clang 22.1.8, rustc 1.99.1, unoptimized",
+  "instructions": "bootstrap/gen10/README.md, Native backend input isolation. Baseline ran with two test threads, patched with four. For each stress run use a new TMPDIR, warm once then launch four simultaneous record_fields_resolve_by_name_on_every_backend processes sharing it.",
+  "identicalHistoricalInputs": {
+    "crates/mncs-cli/tests/abi_boundary.rs": "df1524b84b54aa93801f12dbd874bbfa5ac83b08c0a5dbaf1f9b374d094a5351",
+    "crates/mncs-cli/tests/host_generic_entrypoints.rs": "2c5a73f87a02b461e97724791f3f7d68b37029f8e569a9ae1104e105fb8195a1",
+    "crates/mncs-cli/tests/pressure_record_field_identity.rs": "bf84468c21bcf4d9bc261c9a45565859b2d8a3c9d5f06283d383f2575e87aa90",
+    "examples/source/pressure-host-generics.mncs": "5c64a71202514518ca918ba613ca555f06d0cd3bab88cae62f4b01bb88f2ea05",
+    "examples/source/pressure-record-field-identity.mncs": "bf491c768a5d5e4e8897f1629491880f86a1cd4fa325d9d93c0126f07ed10c65",
+    "examples/execution/pressure-host-generics-corpus.json": "5967b57a540209d2a7fac4b2492f0a17fa2f2e7164c81b3ccb41225ec4c640d8",
+    "examples/execution/pressure-record-field-identity-corpus.json": "f70d96fc5ea949db72ed970458aded680d2f75df4ac3d128bb3d67dd15148bc0",
+    "examples/execution/library-core-mask-corpus.json": "3e14da98c05ffaf19afcf95c7bf0c9d88af7043656f24d05decfbf4d248d55c7",
+    "library/core/mask.mncs": "8a979917d86ca80bf61d65bcf737f22c735ecb648fd9773765d4b5fabbaf70b7"
+  },
+  "tests": {
+    "MNCS-LANG-7D0187D21597": [
+      "abi_boundary",
+      "mask_only_exports_agree_per_backend"
+    ],
+    "MNCS-LANG-E7C7CA8F9B65": [
+      "host_generic_entrypoints",
+      "repeated_instantiation_calls_agree_without_cross_talk"
+    ],
+    "MNCS-COMPILER-7107EF61050C": [
+      "pressure_record_field_identity",
+      "record_fields_resolve_by_name_on_every_backend"
+    ]
+  },
+  "runs": {
+    "test": {
+      "compilerSha256": "6bf16b0900f1128d20d6087705440f5ec01c254e2f21a76dc236b2fa1160d800",
+      "suitePassCounts": {
+        "abi_boundary": 21,
+        "host_generic_entrypoints": 10,
+        "pressure_record_field_identity": 2
+      },
+      "repeatedRecordRuns": 5,
+      "remainingArgumentFiles": 6
+    },
+    "patched": {
+      "compilerSha256": "ea2ac097f8b8a9cc64f1987b8d383615d357f89bea885eb68706209a9a523b15",
+      "suitePassCounts": {
+        "abi_boundary": 21,
+        "host_generic_entrypoints": 10,
+        "pressure_record_field_identity": 2
+      },
+      "repeatedRecordRuns": 5,
+      "remainingArgumentFiles": 0
+    }
+  },
+  "scope": "All historical cases passed before and after. No causal attribution to the original CI failures. The new eight-thread native file isolation test passed."
+}

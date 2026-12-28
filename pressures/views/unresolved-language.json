@@ -1972,6 +1972,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-environment",
         "mncs-forge",
         "mncs-language"
@@ -1986,6 +1987,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -1997,9 +1999,9 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 3,
+        "affected": 4,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },
@@ -3297,6 +3299,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-environment",
         "mncs-forge",
         "mncs-language"
@@ -3311,6 +3314,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -3322,9 +3326,9 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 3,
+        "affected": 4,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },

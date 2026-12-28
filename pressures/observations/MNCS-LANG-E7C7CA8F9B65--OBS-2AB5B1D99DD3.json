@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:e8a347003b26b8fd534394200c69a750eea176651113ed0b71ffc775fde8166b",
+  "evidence": [
+    {
+      "id": "host-generic-entrypoints-72b0411",
+      "kind": "verification",
+      "ref": "evidence/gen10-backends-72b0411.json",
+      "status": "PASS",
+      "summary": "repeated_instantiation_calls_agree_without_cross_talk passed on Linux before and after native argument isolation. The historical test and fixtures match Language 18b2292 byte for byte. All 33 tests passed. Original CI failure cause unknown."
+    }
+  ],
+  "id": "MNCS-LANG-E7C7CA8F9B65--OBS-2AB5B1D99DD3",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:11:15Z",
+  "pressureId": "MNCS-LANG-E7C7CA8F9B65",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".github/workflows/gen10-backends.yml",
+    "repository": "mncs-compiler",
+    "revision": "72b0411b45c13976577df76ab410b9248d748906"
+  },
+  "summary": "repeated_instantiation_calls_agree_without_cross_talk passed on Linux before and after native argument isolation. The historical test and fixtures match Language 18b2292 byte for byte. All 33 tests passed. Original CI failure cause unknown.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
