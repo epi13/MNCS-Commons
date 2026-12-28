@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:c85020b9948ad6c99cae4e9d8394dfbe71de4c3717d64eece0b90130028bb0f5",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-A0C3744B0B9A--OBS-69E4A5C85771"
+  ],
+  "from": "discovered",
+  "id": "EVT-E18B1291D521B572",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:44:39Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "previousEvent": null,
+  "reason": "Raw fs_create_file collision terminates the call as invalid_request. MNCS cannot inspect a typed exists status if a competing writer wins after lookup. General non-trapping file operations and in-place truncate remain unverified.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "confirmed",
+  "version": "1"
+}

@@ -1,0 +1,28 @@
+{
+  "compiler": "d9301fc43c53672c9de507817daa855952cc67ce",
+  "platform": "13425a6dbfd361b92ba5eeb639122d753870c476",
+  "backend": "mncs-research-bytecode",
+  "scope": "Linux x86-64, private fs_root, one writer. Compiler acceptance probe only, no Store migration.",
+  "command": "python3 tools/check_store_publication.py /path/to/mncs /path/to/mncs-platform/src",
+  "files": {
+    "a": "410042",
+    "b": "00ff",
+    "head": "0200000000000000"
+  },
+  "initialWrites": [
+    "fs_create_file path:a sha256:76fe3925c7167317f2df68454339f5ec3650e4062178b4f2be219b105a507907 gen:8bfafab94309823b",
+    "fs_sync_at path:a sha256:of-content-unread dirsync:ok gen:8bfafab94309823b",
+    "fs_create_file path:b sha256:06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8 gen:3b2b5e9807bb2773",
+    "fs_sync_at path:b sha256:of-content-unread dirsync:ok gen:3b2b5e9807bb2773",
+    "fs_create_file path:tmp sha256:d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4 gen:704ff6a09c63f65f",
+    "fs_sync_at path:tmp sha256:of-content-unread dirsync:ok gen:704ff6a09c63f65f",
+    "fs_rename_at from:tmp to:head gen:6a672530f2778f06",
+    "fs_sync_at path:head sha256:of-content-unread dirsync:ok gen:6a672530f2778f06"
+  ],
+  "collision": {
+    "status": "invalid_request",
+    "reason": "fs_create_file entry already exists; refusing to overwrite"
+  },
+  "verified": "Two binary chunks and exact eight-byte pointer replacement passed under a serialized writer. Cold retry wrote only the pointer. Same-size and longer-prefix mismatches left the directory untouched.",
+  "remaining": "Raw fs_create_file collision terminates the call as invalid_request. MNCS cannot inspect a typed exists status if a competing writer wins after lookup. General non-trapping file operations and in-place truncate remain unverified."
+}

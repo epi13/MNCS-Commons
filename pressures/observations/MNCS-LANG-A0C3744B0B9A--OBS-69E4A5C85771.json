@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:0a8d263bc9235e5089220358b4dd542d70b09f1390cb7289d34e52478f0c27b2",
+  "evidence": [
+    {
+      "id": "store-publication-d9301fc",
+      "kind": "test",
+      "ref": "evidence/store-publication-d9301fc.json",
+      "status": "PASS",
+      "summary": "Two binary chunks and exact eight-byte pointer replacement passed under a serialized writer. Cold retry wrote only the pointer. Same-size and longer-prefix mismatches left the directory untouched."
+    },
+    {
+      "id": "exclusive-status-d9301fc",
+      "kind": "test",
+      "ref": "evidence/store-publication-d9301fc.json",
+      "status": "FAIL",
+      "summary": "Raw fs_create_file collision terminates the call as invalid_request. MNCS cannot inspect a typed exists status if a competing writer wins after lookup. General non-trapping file operations and in-place truncate remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-A0C3744B0B9A--OBS-69E4A5C85771",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "remainingGap": "Raw fs_create_file collision terminates the call as invalid_request. MNCS cannot inspect a typed exists status if a competing writer wins after lookup. General non-trapping file operations and in-place truncate remain unverified."
+  },
+  "observedAt": "2026-12-28T15:44:37Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "python3 tools/check_store_publication.py /path/to/mncs /path/to/mncs-platform/src",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tests/fixtures/gen10_store_publish.mncs",
+    "repository": "mncs-compiler",
+    "revision": "d9301fc43c53672c9de507817daa855952cc67ce"
+  },
+  "summary": "Two binary chunks and exact eight-byte pointer replacement passed under a serialized writer. Cold retry wrote only the pointer. Same-size and longer-prefix mismatches left the directory untouched. Raw fs_create_file collision terminates the call as invalid_request. MNCS cannot inspect a typed exists status if a competing writer wins after lookup. General non-trapping file operations and in-place truncate remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

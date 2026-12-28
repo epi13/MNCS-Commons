@@ -322,6 +322,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p2-004.append-only-host-write-cannot-express-store-file-semantics",
@@ -332,24 +333,25 @@
       "id": "MNCS-LANG-A0C3744B0B9A",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-A0C3744B0B9A--OBS-ABFE7E737D16",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 supplies part of this boundary, but the narrower remaining gap is still real: Append-only host_write cannot express store file semantics."
+        "observationId": "MNCS-LANG-A0C3744B0B9A--OBS-69E4A5C85771",
+        "observedAt": "2026-12-28T15:44:37Z",
+        "repository": "mncs-compiler",
+        "summary": "Two binary chunks and exact eight-byte pointer replacement passed under a serialized writer. Cold retry wrote only the pointer. Same-size and longer-prefix mismatches left the directory untouched. Raw fs_create_file collision terminates the call as invalid_request. MNCS cannot inspect a typed exists status if a competing writer wins after lookup. General non-trapping file operations and in-place truncate remain unverified."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
       "severity": "blocker",
-      "status": "discovered",
+      "status": "confirmed",
       "target": "language",
       "title": "Append-only host_write cannot express store file semantics",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
