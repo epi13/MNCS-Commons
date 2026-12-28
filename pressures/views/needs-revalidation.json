@@ -179,6 +179,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -188,12 +189,12 @@
       "title": "P-014 consumer request: compiler-owned resolution_closure for test-inventory (deferred past CP-0011/CP-0001)",
       "unresolved": true,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "unknown",
       "verificationSummary": {
         "affected": 3,
         "fail": 0,
         "pass": 0,
-        "unknown": 0
+        "unknown": 1
       }
     },
     {

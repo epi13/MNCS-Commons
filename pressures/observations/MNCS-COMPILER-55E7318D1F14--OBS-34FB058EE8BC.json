@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:bc8f82a0ee0fe066a8e7a027f50eb4095c56566be8f00c34bb4bddea936b4692",
+  "evidence": [
+    {
+      "id": "suite-closure-acfb05d",
+      "kind": "verification",
+      "ref": "evidence/gen10-suite-closure-acfb05d.json",
+      "status": "PASS",
+      "summary": "Verified the Stage-0 application-build producer on the Test self-suite. All seven test declarations and eight module entries agree for full and selected builds. Selection changes configuration. Standalone CLI and Test consumer reuse equivalence remain unverified."
+    }
+  ],
+  "id": "MNCS-COMPILER-55E7318D1F14--OBS-34FB058EE8BC",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T10:07:09Z",
+  "pressureId": "MNCS-COMPILER-55E7318D1F14",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/test-inventory-resolution-closure.md",
+    "repository": "mncs-compiler",
+    "revision": "acfb05db8f86fd4196f6d5603af3ba758579e929"
+  },
+  "summary": "Verified the Stage-0 application-build producer on the Test self-suite. All seven test declarations and eight module entries agree for full and selected builds. Selection changes configuration. Standalone CLI and Test consumer reuse equivalence remain unverified.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

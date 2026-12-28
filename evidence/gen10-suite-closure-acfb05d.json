@@ -1,0 +1,131 @@
+{
+  "compiler": "acfb05db8f86fd4196f6d5603af3ba758579e929",
+  "language": "6a3f6907e4acd4a98afd4a9421548a978ff266e6",
+  "test": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "platform": "Linux x86_64",
+  "probeSha256": "6dcfa1ddd8f66ffbd6d5d16de63f18795601ba014f819765e586ff4b1ab52a44",
+  "summary": "Verified the Stage-0 application-build producer on the Test self-suite. All seven test declarations and eight module entries agree for full and selected builds. Selection changes configuration. Standalone CLI and Test consumer reuse equivalence remain unverified.",
+  "unitTests": 60,
+  "synthetic": {
+    "closure_digest": "sha256:a3e7252cbd1b998734f7437930c2eaa0eaa72e5c63e5db7b1a977b1e335e7b39",
+    "compile_configuration": "sha256:03c9d38b9a2fb531b31ebd420ee2a3af7758fbb9e6ee40aa47f027c9cf026dd6",
+    "complete": true,
+    "modules": [
+      {
+        "artifact_identity": "sha256:a60cc0cdafea56175ce6fb1a0821c9b620702081ac00c84585d6b2ada4b175b7",
+        "module": "suite.leaf.v1",
+        "source_path": "suite.leaf"
+      },
+      {
+        "artifact_identity": "sha256:f4e7084acaa2ab730faed76a8ea839a61b01f31c230a5c150186bd93375b8149",
+        "module": "suite.middle.v1",
+        "source_path": "suite.middle"
+      },
+      {
+        "artifact_identity": "sha256:9762fce78f8b841f7daf3bf33e642af1213c07564d67e9c22dba9e02e7f8196c",
+        "module": "tests.native_inventory_build",
+        "source_path": "root"
+      }
+    ],
+    "schema_version": "mncs.compiler.resolution-closure/1"
+  },
+  "selfSuiteByRequestVersion": {
+    "5": {
+      "closure_digest": "sha256:b12f991ab535846e63e604d968272844b120d3bcf43fc37dacf2b23ded877e2f",
+      "compile_configuration": "sha256:5aab63b4599d7521644f6bb851e8df9e0425c1dfcc856d1c459d93f0298df270",
+      "complete": true,
+      "modules": [
+        {
+          "artifact_identity": "sha256:5669f67e921e71c0f54742325f06fddfe3b11692c1fe3d27ee515f8a3fd30c7e",
+          "module": "mncs.std.application.v1",
+          "source_path": "mncs.std.application.v1"
+        },
+        {
+          "artifact_identity": "sha256:169d17cb48d9c818f5e11eae79d9c74d8a2f3b5e477469762eb2ea3e0b0c6ce8",
+          "module": "mncs.std.task.v1",
+          "source_path": "mncs.std.task.v1"
+        },
+        {
+          "artifact_identity": "sha256:9456ccc069591b3dc2a53af64d3a196e98162d2f8d640410ae50f5487570919b",
+          "module": "mncs.test.assertions",
+          "source_path": "mncs.test.assertions"
+        },
+        {
+          "artifact_identity": "sha256:d2b04baaad227030ab16172f648a88778f70465bb0e3fd1708fe7be5d92d8f39",
+          "module": "mncs.test.generative",
+          "source_path": "mncs.test.generative"
+        },
+        {
+          "artifact_identity": "sha256:61da270f2fd08a6fc24442ae22f1689ff9140eb40000c86f15ff8189bd9a522a",
+          "module": "mncs.test.runner",
+          "source_path": "mncs.test.runner"
+        },
+        {
+          "artifact_identity": "sha256:c9b3374511062db85a2ab9f297847d778004c35361ebcc881155fb7da3934704",
+          "module": "mncs.test.snapshot",
+          "source_path": "mncs.test.snapshot"
+        },
+        {
+          "artifact_identity": "sha256:d538b418262610a14242404dc6094bc8daac2746fa3f58c04b8cb807d5f61199",
+          "module": "mncs.test.suite",
+          "source_path": "mncs.test.suite"
+        },
+        {
+          "artifact_identity": "sha256:792b52e6b17ac58ea0dcd3657c1adf6d7fcbb3f67a1a6596bdc9b323616ee8f3",
+          "module": "tests.self_suite",
+          "source_path": "root"
+        }
+      ],
+      "schema_version": "mncs.compiler.resolution-closure/1"
+    },
+    "4": {
+      "closure_digest": "sha256:b12f991ab535846e63e604d968272844b120d3bcf43fc37dacf2b23ded877e2f",
+      "compile_configuration": "sha256:174c7d7b24d090223a69d80e65a248e1d45e2b0495b029b6750671665923f21b",
+      "complete": true,
+      "modules": [
+        {
+          "artifact_identity": "sha256:5669f67e921e71c0f54742325f06fddfe3b11692c1fe3d27ee515f8a3fd30c7e",
+          "module": "mncs.std.application.v1",
+          "source_path": "mncs.std.application.v1"
+        },
+        {
+          "artifact_identity": "sha256:169d17cb48d9c818f5e11eae79d9c74d8a2f3b5e477469762eb2ea3e0b0c6ce8",
+          "module": "mncs.std.task.v1",
+          "source_path": "mncs.std.task.v1"
+        },
+        {
+          "artifact_identity": "sha256:9456ccc069591b3dc2a53af64d3a196e98162d2f8d640410ae50f5487570919b",
+          "module": "mncs.test.assertions",
+          "source_path": "mncs.test.assertions"
+        },
+        {
+          "artifact_identity": "sha256:d2b04baaad227030ab16172f648a88778f70465bb0e3fd1708fe7be5d92d8f39",
+          "module": "mncs.test.generative",
+          "source_path": "mncs.test.generative"
+        },
+        {
+          "artifact_identity": "sha256:61da270f2fd08a6fc24442ae22f1689ff9140eb40000c86f15ff8189bd9a522a",
+          "module": "mncs.test.runner",
+          "source_path": "mncs.test.runner"
+        },
+        {
+          "artifact_identity": "sha256:c9b3374511062db85a2ab9f297847d778004c35361ebcc881155fb7da3934704",
+          "module": "mncs.test.snapshot",
+          "source_path": "mncs.test.snapshot"
+        },
+        {
+          "artifact_identity": "sha256:d538b418262610a14242404dc6094bc8daac2746fa3f58c04b8cb807d5f61199",
+          "module": "mncs.test.suite",
+          "source_path": "mncs.test.suite"
+        },
+        {
+          "artifact_identity": "sha256:792b52e6b17ac58ea0dcd3657c1adf6d7fcbb3f67a1a6596bdc9b323616ee8f3",
+          "module": "tests.self_suite",
+          "source_path": "root"
+        }
+      ],
+      "schema_version": "mncs.compiler.resolution-closure/1"
+    }
+  }
+}
