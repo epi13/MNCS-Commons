@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:6ae412634e89977e74843b89cd23e73fccc76ed91eaa3a9ac2f8858fce36f7fe",
+  "evidence": [
+    {
+      "id": "prs_3c10013480f0f87b",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_3c10013480f0f87b",
+      "status": "UNKNOWN",
+      "summary": "Environment reported unavailable Store, Forge and Language bindings without declared invocation descriptors."
+    }
+  ],
+  "id": "MNCS-TOOLING-39F8002879C7--OBS-96D1D6BFAD9C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_3c10013480f0f87b"
+  },
+  "observedAt": "2026-12-28T09:14:13Z",
+  "pressureId": "MNCS-TOOLING-39F8002879C7",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Environment reported unavailable Store, Forge and Language bindings without declared invocation descriptors.",
+  "version": "1",
+  "workaround": {}
+}

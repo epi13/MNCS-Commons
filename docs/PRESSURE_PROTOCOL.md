@@ -273,3 +273,24 @@ reconciled. No event is silently discarded.
 Schema changes increment the exchange version and require a migration. Readers
 must reject unknown versions rather than guessing. Historical source snapshots
 remain data under `legacy`; they are not executable instructions or authority.
+
+## Environment coverage
+
+The Environment compiler and language pressure coverage workflow reads
+`mncs-environment` main every six hours and on Commons pressure changes.
+It matches complete repository names in owner descriptions, including
+shared owners. A report must map to exactly one Commons record through
+`legacyIds` (`mncs-environment:prs_…`) or an Environment observation with
+`metadata.environmentPressureId`. Multiple reports may map to one record.
+
+The read-only job uploads `pressure-coverage.json` with the observed Git
+revision, report IDs, individual source hashes and matching pressure IDs.
+Missing, ambiguous, changed, removed or reassigned reports fail the check.
+Review the original report, append the appropriate observation or record,
+and update `evidence/environment-pressure-sources.json` using the reviewed
+row's SHA-256 over sorted compact UTF-8 JSON. A hash pins a reviewed input
+and grants no lifecycle authority. A missing report never closes a pressure.
+
+The runner sees the committed registry only. Machine-local `mncs-env pressures`
+reports require a separate authorized reconciliation. Keep local paths,
+session material and raw logs out of shared evidence.

@@ -1,0 +1,101 @@
+{
+  "prs_21cdeca1813f412e": {
+    "title": "Environment concepts have no native MNCS representation yet",
+    "owner": "mncs-language / mncs-compiler (capability growth)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c",
+      "path": "pressures/registry.json"
+    },
+    "sourceSha256": "bc363c366ec1bb67e8c8bd3fddb593cbde34933316605749cbffd60ceb22c092",
+    "pressureId": "MNCS-LANG-97315F309017"
+  },
+  "prs_c2a41e2e5f3230f4": {
+    "title": "Compiler executable cannot be tied to observed checkout readiness",
+    "owner": "mncs-language / mncs-compiler",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c",
+      "path": "pressures/registry.json"
+    },
+    "sourceSha256": "b5a04ff3feca800f195c3aa768af594e989764e31e54e71c00661470b52afabe",
+    "pressureId": "MNCS-TOOLING-9E7E149C94D9"
+  },
+  "prs_a3d2234e5564f0a1": {
+    "title": "Offline MNCS executable shadows the language compiler on PATH",
+    "owner": "mncs-language (binary/toolchain identity); mncs-doc (local discovery fallback)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c",
+      "path": "pressures/registry.json"
+    },
+    "sourceSha256": "32b7292141b6aaaffcf33751a1093e26f4b63930a19c684dacde00c1b30b6baa",
+    "pressureId": "MNCS-TOOLING-9E7E149C94D9"
+  },
+  "prs_05cd84ec3eed3bdd": {
+    "title": "Native test latency blocks full-suite verification executors",
+    "owner": "mncs-compiler, mncs-language (native call latency)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c",
+      "path": "pressures/registry.json"
+    },
+    "sourceSha256": "c0cb9c55152032948e9dd71faec05d0601050450ac60c411e86a15057ba06c7a",
+    "pressureId": "MNCS-COMPILER-825F2F7334ED"
+  },
+  "prs_32060ffc9553d4e0": {
+    "title": "External obligation declarations need honest routes and entrypoints",
+    "owner": "owning repositories (mncs-compiler, MNCS-Commons, mncs-debug, mncs-stdlib, mncs-language, mncs-forge)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c",
+      "path": "pressures/registry.json"
+    },
+    "sourceSha256": "ccb04c4c416c54f508afc160292263758ab6cfa896954703513754299cbe2bce",
+    "pressureId": "MNCS-VERIFY-816DAB5DB3B1"
+  },
+  "prs_33759ed7b73b25bf": {
+    "title": "P-014 consumer request: compiler-owned resolution_closure for test-inventory (deferred past CP-0011/CP-0001)",
+    "owner": "mncs-compiler (future slice; contract co-owned with mncs-test)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e",
+      "path": "mncs_env/pressures.py"
+    },
+    "sourceSha256": "6ee26e9094d00283d771e1e658d01e61f0a1b00ae884ca3333c113d9ddec0c44",
+    "pressureId": "MNCS-COMPILER-55E7318D1F14"
+  },
+  "prs_3c10013480f0f87b": {
+    "title": "Store semantic capabilities lack invocation descriptors (provenance/durable-publication/commit-feed unavailable)",
+    "owner": "mncs-store (descriptors), mncs-forge (descriptors), mncs-language (descriptors), mncs-environment (surfacing)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e",
+      "path": "mncs_env/pressures.py"
+    },
+    "sourceSha256": "27b274e6c98fc92233823968fcd2a168b5873318e46597e9fd116168ef6590d2",
+    "pressureId": "MNCS-TOOLING-39F8002879C7"
+  },
+  "prs_40f6a6c30eca6554": {
+    "title": "Finite wire values are asymmetric between mncs call input and output",
+    "owner": "mncs-language (wire contract documentation)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e",
+      "path": "mncs_env/pressures.py"
+    },
+    "sourceSha256": "09d6bc1730e7b8cebbd1abec5b2696a2ef2278a24ac5e893b77e4fccff46ea85",
+    "pressureId": "MNCS-LANG-6C4C98A69E44"
+  },
+  "prs_4606a5e9b5d87684": {
+    "title": "Cranelift dual-session JIT finalize panics (NegOverflow) on grown compiler sources; second session silently degrades",
+    "owner": "mncs-language (mncs_codegen cranelift backend / session retention)",
+    "source": {
+      "repository": "mncs-environment",
+      "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e",
+      "path": "mncs_env/pressures.py"
+    },
+    "sourceSha256": "e52202afd650b51fd1fa2767854a7b40cf496264913bab2ceb9bd95c25804394",
+    "pressureId": "MNCS-LANG-C21FD7E5DE8A"
+  }
+}

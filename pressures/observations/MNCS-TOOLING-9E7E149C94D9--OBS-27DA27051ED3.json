@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:5ffaea659a2a25d9a1a0bcfc25f487eb99908fd914e5db344b3f1cf19937971b",
+  "evidence": [
+    {
+      "id": "prs_a3d2234e5564f0a1",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_a3d2234e5564f0a1",
+      "status": "UNKNOWN",
+      "summary": "Doc discovered the offline validator under the compiler name on PATH. Provider selection needs an executable identity and call readiness check."
+    }
+  ],
+  "id": "MNCS-TOOLING-9E7E149C94D9--OBS-27DA27051ED3",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_a3d2234e5564f0a1"
+  },
+  "observedAt": "2026-12-28T09:13:58Z",
+  "pressureId": "MNCS-TOOLING-9E7E149C94D9",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Doc discovered the offline validator under the compiler name on PATH. Provider selection needs an executable identity and call readiness check.",
+  "version": "1",
+  "workaround": {}
+}

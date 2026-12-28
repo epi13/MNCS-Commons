@@ -1,0 +1,88 @@
+name: Environment compiler and language pressure coverage
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pressures/records/**'
+      - 'pressures/observations/**'
+      - 'evidence/environment-pressure-sources.json'
+      - '.github/workflows/environment-pressure-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-environment
+          ref: main
+          path: environment
+          sparse-checkout: pressures
+          persist-credentials: false
+      - name: Compare Environment source reports with append-only Commons references
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess
+          from collections import defaultdict
+          from pathlib import Path
+
+          root = Path('pressures')
+          links = defaultdict(set)
+          records = set()
+          for path in (root / 'records').glob('*.json'):
+              record = json.loads(path.read_bytes())
+              records.add(record['id'])
+              for alias in record['legacyIds']:
+                  if alias.startswith('mncs-environment:'):
+                      links[alias.split(':', 1)[1]].add(record['id'])
+          for path in (root / 'observations').glob('*.json'):
+              obs = json.loads(path.read_bytes())
+              key = obs.get('metadata', {}).get('environmentPressureId')
+              if key and obs['repository'] == 'mncs-environment':
+                  if obs['pressureId'] not in records:
+                      raise ValueError('dangling Environment observation')
+                  links[key].add(obs['pressureId'])
+
+          source = Path('environment/pressures/registry.json')
+          rows = json.loads(source.read_bytes())
+          if not isinstance(rows, list) or not rows:
+              raise ValueError('empty or invalid Environment pressure registry')
+          revision = subprocess.check_output(['git', '-C', 'environment', 'rev-parse', 'HEAD'], text=True).strip()
+          baseline = json.loads(Path('evidence/environment-pressure-sources.json').read_bytes())
+          owner = re.compile(r'(?<![\w-])mncs-(?:compiler|language)(?![\w-])', re.I)
+          seen, report = set(), {}
+          for row in rows:
+              key = row['identity']
+              if (row['schema_version'] != 'mncs.environment.pressure/1'
+                      or not re.fullmatch(r'prs_[A-Za-z0-9_-]{1,120}', key)
+                      or key in seen or not row['owner'].strip()):
+                  raise ValueError('invalid or duplicate Environment report')
+              seen.add(key)
+              if not owner.search(row['owner']):
+                  continue
+              raw = json.dumps(row, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+              digest = hashlib.sha256(raw).hexdigest()
+              state = ('missing' if not links[key] else 'ambiguous' if len(links[key]) != 1
+                       else 'changed' if baseline.get(key) != digest else 'mapped')
+              report[key] = dict(state=state, sourceSha256=digest, pressureIds=sorted(links[key]))
+          for key in baseline.keys() - report.keys():
+              report[key] = dict(state='removed-or-reassigned', pressureIds=sorted(links[key]))
+          output = dict(environmentRevision=revision, reports=report)
+          Path('pressure-coverage.json').write_text(json.dumps(output, sort_keys=True, indent=2) + '\n')
+          print(json.dumps(output, sort_keys=True))
+          if not report or any(row['state'] != 'mapped' for row in report.values()):
+              raise SystemExit('Environment pressure sources require Commons review')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: environment-pressure-coverage
+          path: pressure-coverage.json
+          if-no-files-found: error

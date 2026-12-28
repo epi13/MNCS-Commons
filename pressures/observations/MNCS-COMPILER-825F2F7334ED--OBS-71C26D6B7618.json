@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:90dd5b7537e5f43aedc34482d21488b2a1f63e780b7e2f11d6bd1aad082d8943",
+  "evidence": [
+    {
+      "id": "prs_05cd84ec3eed3bdd",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_05cd84ec3eed3bdd",
+      "status": "UNKNOWN",
+      "summary": "Automation reported that repeated native calls made a full reconciliation suite too slow for ambient verification."
+    }
+  ],
+  "id": "MNCS-COMPILER-825F2F7334ED--OBS-71C26D6B7618",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_05cd84ec3eed3bdd"
+  },
+  "observedAt": "2026-12-28T09:14:13Z",
+  "pressureId": "MNCS-COMPILER-825F2F7334ED",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Automation reported that repeated native calls made a full reconciliation suite too slow for ambient verification.",
+  "version": "1",
+  "workaround": {}
+}

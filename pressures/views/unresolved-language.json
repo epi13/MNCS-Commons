@@ -1684,6 +1684,38 @@
     },
     {
       "affectedRepositories": [
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "finite-wire-roundtrip",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "language.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-6C4C98A69E44",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Finite wire values are asymmetric between mncs call input and output",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-numerics"
       ],
@@ -2328,6 +2360,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "environment-projection-schema",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "language.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-97315F309017",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Environment concepts have no native MNCS representation yet",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-store"
       ],
       "capability": "legacy.p1-007.single-result-functions-force-parse-then-project-access-patterns",
@@ -2869,6 +2934,39 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "cranelift-retained-session-relocations",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "language.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-C21FD7E5DE8A",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Cranelift dual-session JIT finalize panics (NegOverflow) on grown compiler sources; second session silently degrades",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3583,9 +3681,9 @@
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 31,
       "STILL_REPRODUCES": 26,
-      "UNRECONCILED": 10
+      "UNRECONCILED": 13
     },
-    "unreconciled": 10
+    "unreconciled": 13
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "unresolved-language"

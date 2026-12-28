@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-automation",
+    "mncs-compiler",
+    "mncs-environment",
+    "mncs-language"
+  ],
+  "capability": "ambient-native-call-latency",
+  "contentDigest": "sha256:ef92dd5cad88b8e11a954e2e5ec1472866f715b7eea22e4132ae2b73e54fc2af",
+  "discoveredAt": "2026-12-28T09:14:13Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "compiler.environment",
+  "id": "MNCS-COMPILER-825F2F7334ED",
+  "identity": {
+    "capability": "ambient-native-call-latency",
+    "domain": "compiler.environment",
+    "reproducerSignature": "legacy:mncs-environment:prs_05cd84ec3eed3bdd",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_05cd84ec3eed3bdd"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "legacy:mncs-environment:prs_05cd84ec3eed3bdd"
+  },
+  "requiredBehavior": "Native test execution fast enough for per-subject ambient verification, or a natively cached verdict the executor can quote.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Automation reported that repeated native calls made a full reconciliation suite too slow for ambient verification.",
+  "target": "compiler",
+  "title": "Native test latency blocks full-suite verification executors",
+  "version": "1"
+}

@@ -75,6 +75,10 @@
     "compiler.diagnostics": [
       "MNCS-COMPILER-66242624C329"
     ],
+    "compiler.environment": [
+      "MNCS-COMPILER-55E7318D1F14",
+      "MNCS-COMPILER-825F2F7334ED"
+    ],
     "compiler.filesystem": [
       "MNCS-COMPILER-5CE94B893DEB"
     ],
@@ -303,6 +307,11 @@
       "MNCS-TOOLING-D695B014F6DB",
       "MNCS-TOOLING-E920D54703E3"
     ],
+    "language.environment": [
+      "MNCS-LANG-6C4C98A69E44",
+      "MNCS-LANG-97315F309017",
+      "MNCS-LANG-C21FD7E5DE8A"
+    ],
     "profile.sequence-and-iterate-bounds": [
       "MNCS-LANG-510A137D824C"
     ],
@@ -323,6 +332,9 @@
     ],
     "tooling.coordination": [
       "MNCS-TOOLING-57B709C86480"
+    ],
+    "tooling.environment": [
+      "MNCS-TOOLING-39F8002879C7"
     ],
     "tooling.environment-delivery": [
       "MNCS-TOOLING-8FADA73A7A55"
@@ -366,6 +378,9 @@
       "MNCS-LANG-8D86843C5F1C",
       "MNCS-LANG-A24150CD4D89",
       "MNCS-LANG-C20E8604EB31"
+    ],
+    "verification.environment": [
+      "MNCS-VERIFY-816DAB5DB3B1"
     ],
     "verification.reuse": [
       "MNCS-LANG-F369D16A95B9"

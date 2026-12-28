@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-environment",
+    "mncs-language"
+  ],
+  "capability": "cranelift-retained-session-relocations",
+  "contentDigest": "sha256:9b52fe87699443c18f89eef00306f64d550bfc86b0bf4cdf3bf5fa10255b3063",
+  "discoveredAt": "2026-12-28T09:14:13Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "language.environment",
+  "id": "MNCS-LANG-C21FD7E5DE8A",
+  "identity": {
+    "capability": "cranelift-retained-session-relocations",
+    "domain": "language.environment",
+    "reproducerSignature": "legacy:mncs-environment:prs_4606a5e9b5d87684",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_4606a5e9b5d87684"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "legacy:mncs-environment:prs_4606a5e9b5d87684"
+  },
+  "requiredBehavior": "Multi-session JIT retention either succeeds for valid programs regardless of combined code size (large-code-model relocations, isolated session address ranges, or another backend-owned fix), or fails closed with a structured session error naming the module instead of a worker-thread panic that silently degrades to one-shot execution.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Environment reported a Cranelift NegOverflow panic while finalizing a second JIT session with grown compiler sources.",
+  "target": "language",
+  "title": "Cranelift dual-session JIT finalize panics (NegOverflow) on grown compiler sources; second session silently degrades",
+  "version": "1"
+}

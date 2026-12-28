@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:6b62e2afc80337b0ebb12395e102d70eb554513a3c9a0888fa9511d334c330d9",
+  "evidence": [
+    {
+      "id": "prs_4606a5e9b5d87684",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_4606a5e9b5d87684",
+      "status": "UNKNOWN",
+      "summary": "Environment reported a Cranelift NegOverflow panic while finalizing a second JIT session with grown compiler sources."
+    }
+  ],
+  "id": "MNCS-LANG-C21FD7E5DE8A--OBS-411EAAFCABAC",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_4606a5e9b5d87684"
+  },
+  "observedAt": "2026-12-28T09:14:13Z",
+  "pressureId": "MNCS-LANG-C21FD7E5DE8A",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Environment reported a Cranelift NegOverflow panic while finalizing a second JIT session with grown compiler sources.",
+  "version": "1",
+  "workaround": {}
+}

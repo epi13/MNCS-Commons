@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:429014e6761a0dff3f7e05f54b9e67dd9bc8a71c21c9d0ec05a8459ca84dc9ce",
+  "evidence": [
+    {
+      "id": "prs_21cdeca1813f412e",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_21cdeca1813f412e",
+      "status": "UNKNOWN",
+      "summary": "Environment reported missing native schemas for session state and projection file effects."
+    }
+  ],
+  "id": "MNCS-LANG-97315F309017--OBS-F56E6C6072DF",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_21cdeca1813f412e"
+  },
+  "observedAt": "2026-12-28T09:13:58Z",
+  "pressureId": "MNCS-LANG-97315F309017",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Environment reported missing native schemas for session state and projection file effects.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,45 @@
+{
+  "affectedRepositories": [
+    "MNCS-Commons",
+    "mncs-compiler",
+    "mncs-debug",
+    "mncs-environment",
+    "mncs-forge",
+    "mncs-language",
+    "mncs-stdlib"
+  ],
+  "capability": "external-obligation-routes",
+  "contentDigest": "sha256:5dca6cac544b19ff555f10b4d2738254194dc4392bca6af49cac655c2d5a188b",
+  "discoveredAt": "2026-12-28T09:14:13Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "verification.environment",
+  "id": "MNCS-VERIFY-816DAB5DB3B1",
+  "identity": {
+    "capability": "external-obligation-routes",
+    "domain": "verification.environment",
+    "reproducerSignature": "legacy:mncs-environment:prs_32060ffc9553d4e0",
+    "target": "verification"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_32060ffc9553d4e0"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "legacy:mncs-environment:prs_32060ffc9553d4e0"
+  },
+  "requiredBehavior": "Every external_integration obligation either declares an honest external binding (workflow/job/artifact/check) with a CI job executing the entrypoint verbatim, or is reclassified to its true owner (local harness, manual boundary, retired).",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "External integration obligations named local harnesses without a matching CI route or an executable external binding.",
+  "target": "verification",
+  "title": "External obligation declarations need honest routes and entrypoints",
+  "version": "1"
+}

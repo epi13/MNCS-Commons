@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:9caf6bdf06011b62e308335660b8f64fefc8b9d1bfad470a43c245cf9e7ba9ef",
+  "evidence": [
+    {
+      "id": "prs_c2a41e2e5f3230f4",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_c2a41e2e5f3230f4",
+      "status": "UNKNOWN",
+      "summary": "Environment needs revision and readiness evidence for the selected executable in addition to checkout metadata."
+    }
+  ],
+  "id": "MNCS-TOOLING-9E7E149C94D9--OBS-13646BAA6381",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_c2a41e2e5f3230f4"
+  },
+  "observedAt": "2026-12-28T09:13:58Z",
+  "pressureId": "MNCS-TOOLING-9E7E149C94D9",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Environment needs revision and readiness evidence for the selected executable in addition to checkout metadata.",
+  "version": "1",
+  "workaround": {}
+}

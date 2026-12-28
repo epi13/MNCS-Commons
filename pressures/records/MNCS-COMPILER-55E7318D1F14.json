@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-environment",
+    "mncs-test"
+  ],
+  "capability": "test-inventory-resolution-closure",
+  "contentDigest": "sha256:3332d48c7a703f53bf61e97d507d9a6bc91ec8b2d5de0ea0f2fdeec058bdc73f",
+  "discoveredAt": "2026-12-28T09:14:13Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "compiler.environment",
+  "id": "MNCS-COMPILER-55E7318D1F14",
+  "identity": {
+    "capability": "test-inventory-resolution-closure",
+    "domain": "compiler.environment",
+    "reproducerSignature": "legacy:mncs-environment:prs_33759ed7b73b25bf",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_33759ed7b73b25bf"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "legacy:mncs-environment:prs_33759ed7b73b25bf"
+  },
+  "requiredBehavior": "A future compiler slice designs resolution_closure with mncs-test: exact producer (probe entry vs inventory join), identity basis (content vs artifact), digest algorithm, and compile-configuration schema; test-side consumes it and retires the host superset only after the contract lands and twins.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Test P-014 requests a compiler-owned resolution closure with exact source and configuration identities for test inventory.",
+  "target": "compiler",
+  "title": "P-014 consumer request: compiler-owned resolution_closure for test-inventory (deferred past CP-0011/CP-0001)",
+  "version": "1"
+}

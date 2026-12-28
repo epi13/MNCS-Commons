@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:72f1ad1b818d000035e7b53988839d6340e39784e06f60b9ea48c4f43a760d9e",
+  "evidence": [
+    {
+      "id": "prs_40f6a6c30eca6554",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_40f6a6c30eca6554",
+      "status": "UNKNOWN",
+      "summary": "Environment reported different finite value wire shapes for native call arguments and returned observations."
+    }
+  ],
+  "id": "MNCS-LANG-6C4C98A69E44--OBS-2ED3E17808CC",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_40f6a6c30eca6554"
+  },
+  "observedAt": "2026-12-28T09:14:13Z",
+  "pressureId": "MNCS-LANG-6C4C98A69E44",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Environment reported different finite value wire shapes for native call arguments and returned observations.",
+  "version": "1",
+  "workaround": {}
+}

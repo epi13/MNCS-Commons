@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:23111a5fd70223c4490da6e40174e6f8af73b8e19e11aa4bf346395b96dbf349",
+  "evidence": [
+    {
+      "id": "prs_33759ed7b73b25bf",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_33759ed7b73b25bf",
+      "status": "UNKNOWN",
+      "summary": "Test P-014 requests a compiler-owned resolution closure with exact source and configuration identities for test inventory."
+    }
+  ],
+  "id": "MNCS-COMPILER-55E7318D1F14--OBS-E9BE68799979",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_33759ed7b73b25bf"
+  },
+  "observedAt": "2026-12-28T09:14:13Z",
+  "pressureId": "MNCS-COMPILER-55E7318D1F14",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Test P-014 requests a compiler-owned resolution closure with exact source and configuration identities for test inventory.",
+  "version": "1",
+  "workaround": {}
+}

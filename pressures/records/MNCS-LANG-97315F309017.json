@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-environment",
+    "mncs-language"
+  ],
+  "capability": "environment-projection-schema",
+  "contentDigest": "sha256:32b577c4ed21d68c11176e0253246f35beb9213737b9e2ae02b81c794ee95234",
+  "discoveredAt": "2026-12-28T09:13:58Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "language.environment",
+  "id": "MNCS-LANG-97315F309017",
+  "identity": {
+    "capability": "environment-projection-schema",
+    "domain": "language.environment",
+    "reproducerSignature": "legacy:mncs-environment:prs_21cdeca1813f412e",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_21cdeca1813f412e"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "legacy:mncs-environment:prs_21cdeca1813f412e"
+  },
+  "requiredBehavior": "Stable file-effect + record-schema story for Environment projection inside MNCS.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Environment reported missing native schemas for session state and projection file effects.",
+  "target": "language",
+  "title": "Environment concepts have no native MNCS representation yet",
+  "version": "1"
+}

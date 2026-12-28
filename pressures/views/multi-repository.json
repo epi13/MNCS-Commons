@@ -74,6 +74,39 @@
       "affectedRepositories": [
         "mncs-compiler",
         "mncs-environment",
+        "mncs-test"
+      ],
+      "capability": "test-inventory-resolution-closure",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-55E7318D1F14",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "P-014 consumer request: compiler-owned resolution_closure for test-inventory (deferred past CP-0011/CP-0001)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment",
         "mncs-forge"
       ],
       "capability": "llvm-record-field-identity",
@@ -101,6 +134,40 @@
         "affected": 3,
         "fail": 0,
         "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-automation",
+        "mncs-compiler",
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "ambient-native-call-latency",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-825F2F7334ED",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native test latency blocks full-suite verification executors",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 4,
+        "fail": 0,
+        "pass": 0,
         "unknown": 0
       }
     },
@@ -1384,6 +1451,38 @@
     },
     {
       "affectedRepositories": [
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "finite-wire-roundtrip",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "language.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-6C4C98A69E44",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Finite wire values are asymmetric between mncs call input and output",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-numerics"
       ],
@@ -1902,6 +2001,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "environment-projection-schema",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "language.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-97315F309017",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Environment concepts have no native MNCS representation yet",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-store"
       ],
@@ -2311,6 +2443,39 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "cranelift-retained-session-relocations",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "language.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-C21FD7E5DE8A",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Cranelift dual-session JIT finalize panics (NegOverflow) on grown compiler sources; second session silently degrades",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3171,6 +3336,40 @@
     },
     {
       "affectedRepositories": [
+        "mncs-environment",
+        "mncs-forge",
+        "mncs-language",
+        "mncs-store"
+      ],
+      "capability": "semantic-invocation-descriptors",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "tooling.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-TOOLING-39F8002879C7",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "tooling",
+      "title": "Store semantic capabilities lack invocation descriptors (provenance/durable-publication/commit-feed unavailable)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 4,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-commons",
         "mncs-compiler",
         "mncs-environment"
@@ -3792,6 +3991,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-commons",
+        "mncs-compiler",
+        "mncs-debug",
+        "mncs-environment",
+        "mncs-forge",
+        "mncs-language",
+        "mncs-stdlib"
+      ],
+      "capability": "external-obligation-routes",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "verification.environment",
+      "fallbackLanguages": [],
+      "id": "MNCS-VERIFY-816DAB5DB3B1",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "verification",
+      "title": "External obligation declarations need honest routes and entrypoints",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 7,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-actions",
         "mncs-commons",
         "mncs-doctor",
@@ -3845,9 +4081,9 @@
       "PARTIALLY_RESOLVED": 16,
       "RESOLVED": 19,
       "STILL_REPRODUCES": 17,
-      "UNRECONCILED": 39
+      "UNRECONCILED": 46
     },
-    "unreconciled": 39
+    "unreconciled": 46
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

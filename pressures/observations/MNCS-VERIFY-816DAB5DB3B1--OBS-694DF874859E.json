@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8b8f7e7a75c12c7ea94bcccfa08d3f732dcc6afee8f638bb0d81ff515449211a",
+  "evidence": [
+    {
+      "id": "prs_32060ffc9553d4e0",
+      "kind": "historical-report",
+      "ref": "evidence/environment-shared-owner-reconciliation-79.json#/prs_32060ffc9553d4e0",
+      "status": "UNKNOWN",
+      "summary": "External integration obligations named local harnesses without a matching CI route or an executable external binding."
+    }
+  ],
+  "id": "MNCS-VERIFY-816DAB5DB3B1--OBS-694DF874859E",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_32060ffc9553d4e0"
+  },
+  "observedAt": "2026-12-28T09:14:13Z",
+  "pressureId": "MNCS-VERIFY-816DAB5DB3B1",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "External integration obligations named local harnesses without a matching CI route or an executable external binding.",
+  "version": "1",
+  "workaround": {}
+}
