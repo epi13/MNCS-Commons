@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:bfdf9fb33aee0eca60e907b42e894de6d06ad119d58855aa48f2be5d49da928e",
+  "evidence": [
+    {
+      "id": "view-range-probe-3000d41c",
+      "kind": "compiler-obligations",
+      "ref": "evidence/gen10-view-spans-20261228.json",
+      "status": "UNKNOWN",
+      "summary": "Direct Commons finish_query accepts 0 and 256 rows but fails at 257. The parameter has no length precondition. Its view proof remains UNKNOWN. Seven other slices in Commons family classification, Store descriptors and Stdlib cursors now pass. All other compared obligations stayed unchanged."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-4898787D2C8D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:32:00Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/static-proofs.patch",
+    "repository": "mncs-compiler",
+    "revision": "3000d41ce1fd60a6a5ebc4a55365c2300ab5b1dd"
+  },
+  "summary": "Direct Commons finish_query accepts 0 and 256 rows but fails at 257. The parameter has no length precondition. Its view proof remains UNKNOWN. Seven other slices in Commons family classification, Store descriptors and Stdlib cursors now pass. All other compared obligations stayed unchanged.",
+  "version": "1",
+  "workaround": {}
+}

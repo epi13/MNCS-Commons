@@ -1,0 +1,170 @@
+{
+  "compiler": "3000d41ce1fd60a6a5ebc4a55365c2300ab5b1dd",
+  "baseline": "b65bec12078fcceb21d4e57920958547452daca0",
+  "platform": "Linux x86_64",
+  "binary": "ade9aed1fcb9c6efd5dbf1a14fb605d3d915bdc1b97448a6310285e65a116fa6",
+  "beforeBinary": "fc798e681c6a044d211bc7812a8ad1af51d7895c1381aee310b105e587441603",
+  "command": "mncs obligations SOURCE",
+  "consumers": {
+    "store": {
+      "repository": "mncs-store",
+      "revision": "08a9f3bccf1e59a7e95976c55250868274022cc6",
+      "path": "src/store/descriptor.mncs",
+      "sourceSha256": "0137a5c17c6c4e4ba69f016ca53041f05d3275a5d92e974261e34e56ef52c9c9",
+      "changed": [
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:b74b40ba842b57b48d16eb24dc7a212d8b3a0fe994773e71a6ece83ab8f08971",
+          "subject": "mncs:0.2:operation:store.descriptor.v1::row_roundtrip2::entry::%24mncs%24view%243",
+          "method": "language-proven-view-span"
+        },
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:ed2a3560f2e120ec5e9cb19e99976ab678bf7740be746016bd91f84b4a9838be",
+          "subject": "mncs:0.2:operation:store.descriptor.v1::row_roundtrip::entry::%24mncs%24view%243",
+          "method": "language-proven-view-span"
+        }
+      ],
+      "after": {
+        "PASS": 48,
+        "UNKNOWN": 34
+      }
+    },
+    "family": {
+      "repository": "MNCS-Commons",
+      "revision": "66634ef4f62742f98d761555bea0905f6492e731",
+      "path": "src/mncs_commons/mesh/mncs/commons/family/change.mncs",
+      "sourceSha256": "d755becbf33016b77fd0d1101a209dbe516630f79b45bfe7e446770fa2fdf95e",
+      "changed": [
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:5b31761df26178d5835b59dfcdab52050c1cbfca4221c45e221fa2d80f6cf494",
+          "subject": "mncs:0.2:operation:mncs.commons.family.change.v1::classify_consumers::b3::%24mncs%24view%2433",
+          "method": "language-proven-view-span"
+        }
+      ],
+      "after": {
+        "PASS": 11,
+        "UNKNOWN": 1
+      }
+    },
+    "cursor": {
+      "repository": "mncs-stdlib",
+      "revision": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+      "path": "library/std/byte_cursor.mncs",
+      "sourceSha256": "847661594abd1889de959963520d0af7a2a1bfd53c22380a8911ac1cb7653cee",
+      "changed": [
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:7bc26778dd1c33ee9219d4924c7bef80f867fe550b0fea7c14874afa27c7ae5d",
+          "subject": "mncs:0.2:operation:mncs.std.byte_cursor.v1::compare::b3::%24mncs%24view%2414",
+          "method": "language-proven-view-span"
+        },
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:983587855c4aeda73693667fa57370b13a7f897be3ba314331644da89c1316da",
+          "subject": "mncs:0.2:operation:mncs.std.byte_cursor.v1::compare::b3::%24mncs%24view%2413",
+          "method": "language-proven-view-span"
+        },
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:c3a08212a16487ae8b23637203ffc486b4ac88586e3b75eb79b7a1a1ffb669d4",
+          "subject": "mncs:0.2:operation:mncs.std.byte_cursor.v1::compare::b3::%24mncs%24view%2422",
+          "method": "language-proven-view-span"
+        },
+        {
+          "id": "mncs:0.2:obligation:body:view-range-valid:dcf1d8106ae9083344f3cc27672ef677aa4ab90aafdd7698904e05355d0d7b2b",
+          "subject": "mncs:0.2:operation:mncs.std.byte_cursor.v1::field::b3::%24mncs%24view%249",
+          "method": "language-proven-view-span"
+        }
+      ],
+      "after": {
+        "PASS": 21,
+        "UNKNOWN": 10
+      }
+    },
+    "pressure": {
+      "repository": "MNCS-Commons",
+      "revision": "66634ef4f62742f98d761555bea0905f6492e731",
+      "path": "src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs",
+      "sourceSha256": "048d6615b59b07164adbc5c1cea319103bccf7285b2ec79b794a6e5476ddcb73",
+      "changed": [],
+      "after": {
+        "PASS": 116,
+        "UNKNOWN": 12
+      }
+    }
+  },
+  "directProbe": {
+    "scope": "Append the wrapper to a scratch copy of pressure. This calls finish_query directly. No failure through the normal query entry points is implied.",
+    "wrapper": "\nfn probe_length(n: u64) -> (result: u64) {\n    let empty: PressureQueryBuilder = empty_query_builder();\n    let builder: PressureQueryBuilder = PressureQueryBuilder { values: empty.values, length: n };\n    let found: PressureQueryResult = finish_query(builder);\n    return found.rows.len;\n}\n",
+    "command": "mncs call SOURCE --module commons.pressure.lifecycle --function probe_length --args ARGS",
+    "calls": [
+      {
+        "args": [
+          {
+            "integer": {
+              "type": {
+                "bits": 64,
+                "signed": false
+              },
+              "value": 0
+            }
+          }
+        ],
+        "status": "returned",
+        "returned": [
+          {
+            "integer": {
+              "type": {
+                "bits": 64,
+                "signed": false
+              },
+              "value": 0
+            }
+          }
+        ],
+        "failure": null,
+        "artifact": "mncs:compiler:backend-artifact:8274033d2f73e4f1929c4be6e108c0d15202c325f8c76e1cf38548e36a9e6242"
+      },
+      {
+        "args": [
+          {
+            "integer": {
+              "type": {
+                "bits": 64,
+                "signed": false
+              },
+              "value": 256
+            }
+          }
+        ],
+        "status": "returned",
+        "returned": [
+          {
+            "integer": {
+              "type": {
+                "bits": 64,
+                "signed": false
+              },
+              "value": 256
+            }
+          }
+        ],
+        "failure": null,
+        "artifact": "mncs:compiler:backend-artifact:8274033d2f73e4f1929c4be6e108c0d15202c325f8c76e1cf38548e36a9e6242"
+      },
+      {
+        "args": [
+          {
+            "integer": {
+              "type": {
+                "bits": 64,
+                "signed": false
+              },
+              "value": 257
+            }
+          }
+        ],
+        "status": "runtime_failure",
+        "returned": [],
+        "failure": "view range end exceeds the source length",
+        "artifact": "mncs:compiler:backend-artifact:8274033d2f73e4f1929c4be6e108c0d15202c325f8c76e1cf38548e36a9e6242"
+      }
+    ]
+  }
+}
