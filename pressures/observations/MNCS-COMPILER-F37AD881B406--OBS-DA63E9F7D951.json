@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "cd77fa64b327890c3f5cc935fa962e0b8448d1fd"
+  },
+  "contentDigest": "sha256:aeb7011ccbfa254fb19f8d3ce5264881e36c5ac4d37dfe346c917fdf43e87a3e",
+  "evidence": [
+    {
+      "id": "pressure-guarded-lengths-cd77fa6",
+      "kind": "verification",
+      "ref": "evidence/pressure-guarded-lengths-cd77fa6.json",
+      "status": "PASS",
+      "summary": "Environment fa304fc now verifies all seven guarded argument reads and the checked plan counter. Of 145 obligations, 133 pass and 12 remain unknown (eight exact costs and four machine intents). The six-source replay returned the same plan in 23941 reference steps."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-DA63E9F7D951",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T21:56:53Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_pressure_steps.py",
+    "repository": "mncs-compiler",
+    "revision": "cd77fa64b327890c3f5cc935fa962e0b8448d1fd"
+  },
+  "summary": "Environment fa304fc now verifies all seven guarded argument reads and the checked plan counter. Of 145 obligations, 133 pass and 12 remain unknown (eight exact costs and four machine intents). The six-source replay returned the same plan in 23941 reference steps.",
+  "version": "1",
+  "workaround": {}
+}

@@ -564,10 +564,10 @@
       "id": "MNCS-COMPILER-F37AD881B406",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-15C68965DE5B",
-        "observedAt": "2026-12-28T21:30:39Z",
+        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-DA63E9F7D951",
+        "observedAt": "2026-12-28T21:56:53Z",
         "repository": "mncs-compiler",
-        "summary": "The verified Environment pressure_sync closure moved from 116 to 124 PASS out of 144. Two reads and six replacements in imported Stdlib formatters now have exact sequence proofs. Seven argv reads, eight exact costs, four machine intents and one overflow remain UNKNOWN. No change to pressure decisions."
+        "summary": "Environment fa304fc now verifies all seven guarded argument reads and the checked plan counter. Of 145 obligations, 133 pass and 12 remain unknown (eight exact costs and four machine intents). The six-source replay returned the same plan in 23941 reference steps."
       },
       "reporters": [
         "mncs-commons",

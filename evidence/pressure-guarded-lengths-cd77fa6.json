@@ -1,0 +1,75 @@
+{
+  "coverageRun": 52380913429,
+  "compiler": "cd77fa64b327890c3f5cc935fa962e0b8448d1fd",
+  "previousCompiler": "2ab06ffc187e1abfe23fbdb43454d70d9fb08dbb",
+  "environment": "fa304fc07382e79d749b3c4ca0fa54d398e68d87",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "summary": "Environment fa304fc now verifies all seven guarded argument reads and the checked plan counter. Of 145 obligations, 133 pass and 12 remain unknown (eight exact costs and four machine intents). The six-source replay returned the same plan in 23941 reference steps.",
+  "source": "src/environment/pressure_sync.mncs",
+  "commands": [
+    "MNCS_LIBRARY_PATH=../mncs-stdlib/library mncs verify src/environment/pressure_sync.mncs",
+    "python3 bootstrap/gen10/check_pressure_steps.py mncs ../mncs-environment/src/environment/pressure_sync.mncs ../mncs-stdlib/library"
+  ],
+  "before": {
+    "PASS": 125,
+    "UNKNOWN": 20
+  },
+  "after": {
+    "PASS": 133,
+    "UNKNOWN": 12
+  },
+  "changed": [
+    {
+      "identity": "mncs:0.2:obligation:body:integer-overflow:e4d17ff1334d5d2bb73123d843f28f56e3f0b0f59efa9934c5f66186643716a0",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b21::%24mncs%24v%24169",
+      "method": "language-range-arithmetic-sound",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:15bf6280b95a2ec9e3f75579ec2690ee35cc653df3cc8b3b0489eb9de0a417eb",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b3::%24mncs%24elem%2422",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:62687670cd8a281cbe11ded9dc22d0a9cf1ec90a1a1eded47f4fb0ecfd949a53",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b6::%24mncs%24elem%2433",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:a02c6f9081d571d7a70b668c441e1b9dccdd2e418b37e889a69e615f74da0799",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b3::%24mncs%24elem%2420",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:bc023d08a99a07dc864286565ab147d2d2ed62d3186e112ee8e1b430e61d72c1",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b3::%24mncs%24elem%2414",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:ccbae7263db22a759d8298b9ad4e0986d1d928a128ae415fbe0546f81a92a212",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b3::%24mncs%24elem%2416",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:e057e75fc9441337824cdfc2fefe329b6fc08f73a3c2717e97e058296f84874e",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b12::%24mncs%24elem%24178",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:e657539c7779d3660a057ac351203515916827f6ae70f72e31120aab4b0eb6e5",
+      "subject": "mncs:0.2:operation:mncs.environment.pressure_sync.v1::run::b6::%24mncs%24elem%2453",
+      "method": "language-guarded-sequence-range",
+      "status": "PASS"
+    }
+  ],
+  "unknown": {
+    "iteration-exact-resource-cost": 8,
+    "machine-intent": 4
+  }
+}
