@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:5a7c622d0d8ebc58c8a3de6ef52da023856263a987930c90e13e9b7a06b901c9",
+  "evidence": [
+    {
+      "id": "cold-cache-72b0411",
+      "kind": "verification",
+      "ref": "evidence/gen10-cold-native-8886e12.json#/before",
+      "status": "FAIL",
+      "summary": "Linux CI 52263429337 failed the repeated host generic test at line 747. Eight local processes sharing an empty native cache all failed at that assertion. A separate concurrent frozen execution captured Clang bus errors."
+    }
+  ],
+  "id": "MNCS-LANG-E7C7CA8F9B65--OBS-55F2DA524F16",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:20:45Z",
+  "pressureId": "MNCS-LANG-E7C7CA8F9B65",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "FAIL"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".github/workflows/gen10-backends.yml",
+    "repository": "mncs-compiler",
+    "revision": "72b0411b45c13976577df76ab410b9248d748906"
+  },
+  "summary": "Linux CI 52263429337 failed the repeated host generic test at line 747. Eight local processes sharing an empty native cache all failed at that assertion. A separate concurrent frozen execution captured Clang bus errors.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

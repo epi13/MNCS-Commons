@@ -1,0 +1,21 @@
+{
+  "environment": "Linux x86_64, clang 22.1.8, rustc 1.99.1",
+  "before": {
+    "revision": "72b0411b45c13976577df76ab410b9248d748906",
+    "compilerSha256": "ea2ac097f8b8a9cc64f1987b8d383615d357f89bea885eb68706209a9a523b15",
+    "summary": "Linux CI 52263429337 failed the repeated host generic test at line 747. Eight local processes sharing an empty native cache all failed at that assertion. A separate concurrent frozen execution captured Clang bus errors.",
+    "ci": "https://github.com/epi13/mncs-compiler/actions/runs/52263429337",
+    "diagnosticFailures": 16,
+    "busErrors": 11
+  },
+  "after": {
+    "revision": "8886e12273b4e2670d3be883eb3ab12dad5e5912",
+    "compilerSha256": "1f6d2215c2603d95f15657c620be0964a71c3682e482df5e067f0bc39a7f1ab4",
+    "summary": "Per-digest locking before source writes and a readiness recheck passed four cold-cache trials of eight simultaneous processes and all 33 backend tests. This is a local compiler replay. Historical Forge CI attribution remains unconfirmed.",
+    "command": "bash ../compiler/bootstrap/gen10/check-cold-cache.sh",
+    "nativeUnitTests": 4,
+    "abi": 21,
+    "generic": 10,
+    "record": 2
+  }
+}

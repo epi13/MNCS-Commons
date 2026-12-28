@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:44cd6ed0bdd8bb87aa1325b1a494939c928e973e9564aea64a5b7402af84c66e",
+  "evidence": [
+    {
+      "id": "cold-cache-8886e12",
+      "kind": "verification",
+      "ref": "evidence/gen10-cold-native-8886e12.json#/after",
+      "status": "PASS",
+      "summary": "Per-digest locking before source writes and a readiness recheck passed four cold-cache trials of eight simultaneous processes and all 33 backend tests. This is a local compiler replay. Historical Forge CI attribution remains unconfirmed."
+    }
+  ],
+  "id": "MNCS-LANG-E7C7CA8F9B65--OBS-D0AE7446676C",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:20:45Z",
+  "pressureId": "MNCS-LANG-E7C7CA8F9B65",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".github/workflows/gen10-backends.yml",
+    "repository": "mncs-compiler",
+    "revision": "8886e12273b4e2670d3be883eb3ab12dad5e5912"
+  },
+  "summary": "Per-digest locking before source writes and a readiness recheck passed four cold-cache trials of eight simultaneous processes and all 33 backend tests. This is a local compiler replay. Historical Forge CI attribution remains unconfirmed.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
