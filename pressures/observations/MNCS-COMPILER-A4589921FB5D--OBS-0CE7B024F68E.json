@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:0af78bc36751f485f8b751eac4148310d43b445192fd9e3b8b74d5434150c941",
+  "evidence": [
+    {
+      "id": "paged-index-e48cd1e",
+      "kind": "verification",
+      "ref": "evidence/gen10-paged-index-e48cd1e.json",
+      "status": "PASS",
+      "summary": "The persistent eight-by-eight nominal index reduced peak RSS on the same compiler request from 8654792 to 6561732 KiB with identical wire output. Both self-rebuild stages reproduced the admitted VM artifact, C and ELF under 8 GiB per process. Initial construction from the previous producer still requires more memory. Pinned Gen-10, helper artifacts, VM, Python and GCC remain dependencies."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-0CE7B024F68E",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T13:19:02Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/paged-index-memory.json",
+    "repository": "mncs-compiler",
+    "revision": "e48cd1edfb16008db161ce3b35fb715d58280200"
+  },
+  "summary": "The persistent eight-by-eight nominal index reduced peak RSS on the same compiler request from 8654792 to 6561732 KiB with identical wire output. Both self-rebuild stages reproduced the admitted VM artifact, C and ELF under 8 GiB per process. Initial construction from the previous producer still requires more memory. Pinned Gen-10, helper artifacts, VM, Python and GCC remain dependencies.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
