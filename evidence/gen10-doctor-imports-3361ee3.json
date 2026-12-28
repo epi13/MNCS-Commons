@@ -1,0 +1,104 @@
+{
+  "summary": "Gen-10 resolved projection.health directly. Importing the wrapper failed MNE173 until Doctor 92d73bf placed it at its declared module path. Compiler 3361ee3 family regression passed all three tests. Forge retained C ABI unverified.",
+  "revisions": {
+    "mncs-compiler": "3361ee39f4210cde06076c166d1358ef91f0edc5",
+    "mncs-doctor": "92d73bfefb1d0bff8dc3b923f44c99d07b10a4c5",
+    "mncs-test": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6",
+    "MNCS-Commons": "5cf0c7b036da6179cc29a368f2040487bde6975f",
+    "mncs-stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+    "mncs-debug": "2a12110e4b676b65911bde4a6250f643e9c63780",
+    "mncs-vm": "ca2666682315892c5f38ec2b9f04093af2e60111",
+    "mncs-environment": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "cliBuild": "3000d41",
+  "cliSha256": "ade9aed1fcb9c6efd5dbf1a14fb605d3d915bdc1b97448a6310285e65a116fa6",
+  "command": "mncs-gen10 test bootstrap/gen10/doctor_imports.mncs --library ../mncs-test/native --library ../mncs-doctor/mncs --library ../MNCS-Commons/src/mncs_commons/mesh --format json",
+  "directBeforeMove": {
+    "artifact_identity": "mncs:compiler:backend-artifact:0c3efd83eaa4d94b64ccd613c0c2c5c14b698b612a82bfc3db37afad6dd03ba0",
+    "artifact_sha256": "26e89a6e092fb312ebc186666e103d4d5ed7a68765e79c824c93276e34c85416",
+    "backend": "mncs-research-bytecode",
+    "returned": [
+      {
+        "integer": {
+          "type": {
+            "bits": 64,
+            "signed": false
+          },
+          "value": 0
+        }
+      }
+    ],
+    "reused_session": true,
+    "status": "returned",
+    "steps": 40
+  },
+  "negativeControl": "Replace projection.health with projection.missing_health in a scratch copy. Admission failed with MNE172 containing MNE131.",
+  "checks": {
+    "cold": {
+      "summary": {
+        "authority": "native_suite",
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0,
+        "total": 3,
+        "unsupported": 0,
+        "verdict": "PASS"
+      },
+      "artifactSha256": "5c220196886dfef50523f7629cde7f63d7a72297cbe5b251750c7973ed26d551",
+      "backend": "mncs-research-bytecode"
+    },
+    "main": {
+      "summary": {
+        "authority": "native_suite",
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0,
+        "total": 3,
+        "unsupported": 0,
+        "verdict": "PASS"
+      },
+      "artifactSha256": "5c220196886dfef50523f7629cde7f63d7a72297cbe5b251750c7973ed26d551",
+      "backend": "mncs-research-bytecode"
+    },
+    "lifecycle_projection_tests": {
+      "summary": {
+        "authority": "native_suite",
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0,
+        "total": 1,
+        "unsupported": 0,
+        "verdict": "PASS"
+      },
+      "artifactSha256": "954a45c1fe2f26b232544c2739d7f8a43775693703afadb2f14ebc8644357cd5",
+      "backend": "mncs-research-bytecode"
+    },
+    "orchestrator_repair_tests": {
+      "summary": {
+        "authority": "native_suite",
+        "failed": 0,
+        "passed": 6,
+        "skipped": 0,
+        "total": 6,
+        "unsupported": 0,
+        "verdict": "PASS"
+      },
+      "artifactSha256": "8d863a0322f4f16be375da49eb96757247ec4a32cace12ad9ebb5dfc60b291d8",
+      "backend": "mncs-research-bytecode"
+    },
+    "projection_cli_tests": {
+      "summary": {
+        "authority": "native_suite",
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0,
+        "total": 3,
+        "unsupported": 0,
+        "verdict": "PASS"
+      },
+      "artifactSha256": "4fb9df358f443c1b631fcbc2903911350174d7c992980ccb80fe61802e874e39",
+      "backend": "mncs-research-bytecode"
+    }
+  },
+  "forgeRetainedSession": "UNKNOWN"
+}

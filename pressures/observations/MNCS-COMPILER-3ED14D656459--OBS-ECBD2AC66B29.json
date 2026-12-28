@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d5292a3a64081345be06f15b737a9af948a25ca03413512d7cbcba42111c2f8b",
+  "evidence": [
+    {
+      "id": "doctor-imports-3361ee3",
+      "kind": "verification",
+      "ref": "evidence/gen10-doctor-imports-3361ee3.json",
+      "status": "PASS",
+      "summary": "Gen-10 resolved projection.health directly. Importing the wrapper failed MNE173 until Doctor 92d73bf placed it at its declared module path. Compiler 3361ee3 family regression passed all three tests. Forge retained C ABI unverified."
+    }
+  ],
+  "id": "MNCS-COMPILER-3ED14D656459--OBS-ECBD2AC66B29",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:59:54Z",
+  "pressureId": "MNCS-COMPILER-3ED14D656459",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/doctor_imports.mncs",
+    "repository": "mncs-compiler",
+    "revision": "3361ee39f4210cde06076c166d1358ef91f0edc5"
+  },
+  "summary": "Gen-10 resolved projection.health directly. Importing the wrapper failed MNE173 until Doctor 92d73bf placed it at its declared module path. Compiler 3361ee3 family regression passed all three tests. Forge retained C ABI unverified.",
+  "version": "1",
+  "workaround": {}
+}

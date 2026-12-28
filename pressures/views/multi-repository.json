@@ -51,6 +51,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
