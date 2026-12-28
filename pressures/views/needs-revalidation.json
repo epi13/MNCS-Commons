@@ -180,7 +180,8 @@
       },
       "reporters": [
         "mncs-compiler",
-        "mncs-environment"
+        "mncs-environment",
+        "mncs-test"
       ],
       "revalidationRequired": true,
       "severity": "major",
@@ -194,7 +195,7 @@
         "affected": 3,
         "fail": 0,
         "pass": 0,
-        "unknown": 1
+        "unknown": 2
       }
     },
     {

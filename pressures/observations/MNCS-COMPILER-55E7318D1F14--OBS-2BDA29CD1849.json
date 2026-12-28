@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:46b31d04e701c8cc2d81b9ab5e53d91136edc0d3002f9162aa73b6be52b82b75",
+  "evidence": [
+    {
+      "id": "inventory-twins-4ef70db",
+      "kind": "verification",
+      "ref": "evidence/gen10-inventory-twins-4ef70db.json",
+      "status": "PASS",
+      "summary": "Standalone inventory and both application-build selections agree on eight modules for the seven-test suite. Native measured coherence exercised compiler pairs and host fallback. Automatic Environment measurement and prior receipt pairing remain unverified."
+    }
+  ],
+  "id": "MNCS-COMPILER-55E7318D1F14--OBS-2BDA29CD1849",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T10:19:07Z",
+  "pressureId": "MNCS-COMPILER-55E7318D1F14",
+  "repository": "mncs-test",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/compiler-closure-consumer.md",
+    "repository": "mncs-test",
+    "revision": "303f4ace7d9d4821dfb27247f78131b4fd6ef0ac"
+  },
+  "summary": "Standalone inventory and both application-build selections agree on eight modules for the seven-test suite. Native measured coherence exercised compiler pairs and host fallback. Automatic Environment measurement and prior receipt pairing remain unverified.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

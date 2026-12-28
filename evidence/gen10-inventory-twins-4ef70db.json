@@ -1,0 +1,202 @@
+{
+  "compiler": "4ef70dbd5b0ed6a7651224aeaed145cddea29e6c",
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "test": "303f4ace7d9d4821dfb27247f78131b4fd6ef0ac",
+  "fixtureTest": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "platform": "Linux x86_64",
+  "windowsRun": "https://github.com/epi13/mncs-compiler/actions/runs/52273326120",
+  "summary": "Standalone inventory and both application-build selections agree on eight modules for the seven-test suite. Native measured coherence exercised compiler pairs and host fallback. Automatic Environment measurement and prior receipt pairing remain unverified.",
+  "cliTests": 6,
+  "applicationBuild": "evidence/gen10-suite-closure-acfb05d.json",
+  "standalone": {
+    "closure_digest": "sha256:b12f991ab535846e63e604d968272844b120d3bcf43fc37dacf2b23ded877e2f",
+    "compile_configuration": "sha256:5d22150364ca4d67ad6c8b5f61330e6b05fb5fae3982a5b3b5d5f07027d287a9",
+    "complete": true,
+    "modules": [
+      {
+        "artifact_identity": "sha256:5669f67e921e71c0f54742325f06fddfe3b11692c1fe3d27ee515f8a3fd30c7e",
+        "module": "mncs.std.application.v1",
+        "source_path": "mncs.std.application.v1"
+      },
+      {
+        "artifact_identity": "sha256:169d17cb48d9c818f5e11eae79d9c74d8a2f3b5e477469762eb2ea3e0b0c6ce8",
+        "module": "mncs.std.task.v1",
+        "source_path": "mncs.std.task.v1"
+      },
+      {
+        "artifact_identity": "sha256:9456ccc069591b3dc2a53af64d3a196e98162d2f8d640410ae50f5487570919b",
+        "module": "mncs.test.assertions",
+        "source_path": "mncs.test.assertions"
+      },
+      {
+        "artifact_identity": "sha256:d2b04baaad227030ab16172f648a88778f70465bb0e3fd1708fe7be5d92d8f39",
+        "module": "mncs.test.generative",
+        "source_path": "mncs.test.generative"
+      },
+      {
+        "artifact_identity": "sha256:61da270f2fd08a6fc24442ae22f1689ff9140eb40000c86f15ff8189bd9a522a",
+        "module": "mncs.test.runner",
+        "source_path": "mncs.test.runner"
+      },
+      {
+        "artifact_identity": "sha256:c9b3374511062db85a2ab9f297847d778004c35361ebcc881155fb7da3934704",
+        "module": "mncs.test.snapshot",
+        "source_path": "mncs.test.snapshot"
+      },
+      {
+        "artifact_identity": "sha256:d538b418262610a14242404dc6094bc8daac2746fa3f58c04b8cb807d5f61199",
+        "module": "mncs.test.suite",
+        "source_path": "mncs.test.suite"
+      },
+      {
+        "artifact_identity": "sha256:792b52e6b17ac58ea0dcd3657c1adf6d7fcbb3f67a1a6596bdc9b323616ee8f3",
+        "module": "tests.self_suite",
+        "source_path": "root"
+      }
+    ],
+    "schema_version": "mncs.compiler.resolution-closure/1"
+  },
+  "consumer": {
+    "run_queue": [
+      "settings",
+      "transitive",
+      "incomplete",
+      "untrusted",
+      "misbound",
+      "malformed",
+      "unknown",
+      "unbound"
+    ],
+    "schema_version": "mncs.test-verification-coherence/1",
+    "summary": {
+      "contradictory": 0,
+      "current": 1,
+      "deferred": 0,
+      "excluded": 0,
+      "failed": 0,
+      "obligations": 9,
+      "queued": 8,
+      "unknown": 0,
+      "unresolved": 0,
+      "unsupported": 0
+    },
+    "verdicts": [
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "unchanged",
+        "reason": "closure_current",
+        "resolved_test_identities": [],
+        "status": "current",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "",
+        "identity": "settings",
+        "reason": "no_evidence",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "new_execution_required",
+        "unresolved_count": 0,
+        "verdict": "UNKNOWN",
+        "verdict_known": false
+      },
+      {
+        "deferred": false,
+        "evidence_id": "",
+        "identity": "transitive",
+        "reason": "no_evidence",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "new_execution_required",
+        "unresolved_count": 0,
+        "verdict": "UNKNOWN",
+        "verdict_known": false
+      },
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "incomplete",
+        "reason": "input_changed",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "stale",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "untrusted",
+        "reason": "input_changed",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "stale",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "misbound",
+        "reason": "input_changed",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "stale",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "malformed",
+        "reason": "input_changed",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "stale",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "unknown",
+        "reason": "input_changed",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "stale",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "ev",
+        "identity": "unbound",
+        "reason": "input_changed",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "stale",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      }
+    ]
+  }
+}
