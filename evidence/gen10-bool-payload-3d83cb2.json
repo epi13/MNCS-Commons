@@ -1,0 +1,462 @@
+{
+  "sourceSha256": "c1af88de9a2b1cf8b855a7d1e343cbecc5c9662702d96ad6a74af2b22cbb107a",
+  "wrapper": "\nfn probe(s: bool) -> (result: bool) { return is_set(make(s)); }\nfn no_flag() -> (result: bool) { return is_set(Flag.No); }\n",
+  "rows": [
+    {
+      "profile": "0.6",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:21e28bce47ad72887d8f62563aa73fb79da6826959c20086a9a73a181a8dd5a8",
+        "make": "sha256:97ad172f2bc39c2d04288d1a5731f38f2baf79ef20adfa9c30e5f417a55f5872",
+        "probe": "sha256:391ad6e89e3887f68528907ee01279ca15d0abed4d765bc53b7aecf307aac5e0",
+        "no_flag": "sha256:5a64deda69ce62f7f51a4138b7908afd8f963f88df30c1a416d0f0a67d3ee78e"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.7",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:5948b350cf34fba14dbb3663abb122f22c6da1a39a7dc74a7a3a552a68a4237b",
+        "make": "sha256:752e3f37f43488723bcd16ee4155f8449b9431b1fee4e27f102ee3368e25328a",
+        "probe": "sha256:156ea6378b174036293a695655d0809a91ac4d2a7428c112ba2bbf7a8a8f7688",
+        "no_flag": "sha256:07fb3024a654ae6083c08194abf9cdd80b482816073578826658ddb3156a6b25"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.8",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:a9ce93e451da1b69b71e07cebff072a516fe33d986f528ba42783efc00a2f130",
+        "make": "sha256:0727b1f18aa6f3517df3db42948c2bac512266dfdc469c467d03285e2a20ddd1",
+        "probe": "sha256:ed51bd593b056d24d6388f10289e3ec36f09e9c473105fa0d6017216888d7748",
+        "no_flag": "sha256:34eb93a4cd95460c59fc705521931580e2ccb1e8960b4eb3fee3efdaee38b8d4"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.9",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:2f16c3a6d99d6b23c2226883134e1e23de51c4aa2df54dbf320c8d8910ba4fe8",
+        "make": "sha256:d8450ca65bedf57c7071496e9f77f80aabd38e4f5c646917ddc4c8bac49c9899",
+        "probe": "sha256:f2816a11c43ca1fb96ed15fbcc5e3545bf4be55ea40c14e47a5416015a3775fc",
+        "no_flag": "sha256:c59a84a3e31e71128e1fadc9f5c66d6eb463881ac5e401305515fd065b8420fa"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.10",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:7b5d419aabfb62a1d4bd57c10de8f321e1bb98b88a76dc073e4308077753a86a",
+        "make": "sha256:ae72867a464df841775079f188bf3ac8a21993a594a389bf4e0cdd3ca6c49978",
+        "probe": "sha256:0f3556caab8ca9bd5eb81718f58e0adf0f654c39f16798c29d715d26957e6a7f",
+        "no_flag": "sha256:6ae8f48714ea6480adb70881099b9e55b5a7a41c476a52372d7a5a988033bb0b"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.11",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:3326465c295bc2a669973f0abcd0242ae7bfaa8e4c4b0b98467a4d5dd2fabd65",
+        "make": "sha256:4bb7ecdd2e64fd828cd4b746a40604c22d6ea305f2f445ecb53c78a01165cc19",
+        "probe": "sha256:02c33c06d7f18a4ab0f8b297985a2667571ae0e3a3cf8285a9d3a5443624c764",
+        "no_flag": "sha256:c97a936481de20c986cf113fd5548e2257e315612fd014a2bb538a8796754b1d"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.12",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:9abc2189f46f620b523dbcba644ec35447600247c9ba43c72f1fbd77144f3ae0",
+        "make": "sha256:5416d8d91a8f9f3193851818d59ddcc8db4bb1c39c5794cae3b2aa2ca34920e1",
+        "probe": "sha256:dfe987c45ffa351beb718b270a962eb522e652bc3a82e94c82d491cb9698b08e",
+        "no_flag": "sha256:5e9a3ca11b9cf50e6ee12db38b3f48a22c0a63bace6bc051c404bf7576a7d73e"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.13",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:b59e4a83b4616a31b33260b49a6bf6bf56c06eddfa59b553efe9470a9ef465cb",
+        "make": "sha256:38152527b47f6d0bd819d9e4247e73c60200dd5c77475379e2899b33bd296e10",
+        "probe": "sha256:3d46e015586e1f1e52766dc3fe87936b2100a473ed27f6787bcd3a9bb21862ab",
+        "no_flag": "sha256:f22923f6e62096377099d3b851d05c7a58668b3dc0027478da4da3497b2a41fe"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.14",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:0be5281ebc4a3dac52ef6327375680d59dac46f3264d426009420b0c298e6fc3",
+        "make": "sha256:4caa2418411c85d192a28a8488944a0448fbcd6b03c83c4657c6a4ee5467e6b3",
+        "probe": "sha256:0368c74d789734c850f8550f487d05cb79f50a1af243b84eb55400b9a9beae9b",
+        "no_flag": "sha256:66346afa5b24b7d54b9f0a62916ba5f6e025d41875c783d786168f9eb1a42845"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.15",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:f686e07ff1d0b224604b38fba8ed1419feea85dc723656b88a7987360e723ddd",
+        "make": "sha256:d01c6a9dda894c34b7894756ca2f4db561e17904c5b85b57e7997893d79bc025",
+        "probe": "sha256:68da2fa173950d9cd1d702ca75a18fe361bf60e45129b1c31db310e7ab28af80",
+        "no_flag": "sha256:9ac49f714f3a4a1d7d7fdebe51fe593ad637cf9be568d81374d5192a101eba5f"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.16",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:0b4a70c7d11abe9757220641e22fdf436bef4f23b40b7518b3b35b3cf2a3dc9b",
+        "make": "sha256:d21da64348ecbc00a03fbf56e9fc8d33b0fe3b490f0062d5685f277efb683568",
+        "probe": "sha256:00183b312300fd9bb7943d9558122cbd3300e97d6a908d7cac78989882d2a6e1",
+        "no_flag": "sha256:774583fa3b54d623bbb45f45a6cc8e4d035a91cc4d30483251a9966d515950f7"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.17",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:ce0812d3af10626e4a626264f1e34b87f27f5167b41276e14bdb7f984e1aa460",
+        "make": "sha256:aa55c8fd76d1dd6343a66c0e507e472df0039cd5cde80554d1b86305eab4d556",
+        "probe": "sha256:aba8aa3f93676bcba06ae6171685665aea65df2cb5ab8193e7c44cc5d6e7198e",
+        "no_flag": "sha256:ea7a3744992ff87c5a4e12c146ac45b0a907661dfbb05d0752168ed2a8c1a987"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.18",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:f9c7230f54d0aec442a7c54cd7af6b7fbbeaef99f347e241b190edfde8c4c6c3",
+        "make": "sha256:1e2be3437d64e29937e17436b992600324f604eecca07718bdab830c88f68f79",
+        "probe": "sha256:f48d4e0f4949f49a0bd561a6a52f28ba40d153f0d3a85e3146bb216fa26611f8",
+        "no_flag": "sha256:2d375c2069c140690c7b8d469cac15fcbe19b04adfba9c6802f3f67d93c1965e"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    },
+    {
+      "profile": "0.19",
+      "abi": "20b4fe92a42ce054448c4bb128df9a96bcfb6897c97bef20fbbed56c784450c7",
+      "artifacts": {
+        "is_set": "sha256:2a2bb587765d4a8677b392096edc9a07114a1237c2dd4f5b8de42215922a4b7f",
+        "make": "sha256:ec619315e5cbadb3632530a1ee6fe194625e3a08369a5bcd091c251226e16aa3",
+        "probe": "sha256:246a44f1c8ba89a235bbe819b5d850183503b359dba9d662ad9dbdfa7a2445c3",
+        "no_flag": "sha256:b7d040bf02388c97c2f4404cec50bd697c465ae148cc4da9f4b7e996e89efc05"
+      },
+      "checks": [
+        [
+          "make",
+          true
+        ],
+        [
+          "make",
+          false
+        ],
+        [
+          "probe",
+          true
+        ],
+        [
+          "probe",
+          false
+        ],
+        [
+          "no_flag",
+          false
+        ]
+      ]
+    }
+  ],
+  "summary": "The original bool payload fixture elaborated on all payload profiles 0.6 through 0.19. Native Gen-10 emitted both original functions on every profile. The VM returned both exact Yes payloads, both constructor/match round trips and false for No on every profile (70 checks).",
+  "compiler": "3d83cb225bfeaa4c9ec56e440b66128aa571db97",
+  "producerSha256": "74539e1f056e6c5c77a741cfaff7613dc144ed9708705e4dfdd56f1e7cb35565",
+  "vmSha256": "94dddf6d10d20c743722994479959485e0bfeea64bf5c6d3988ba5802f102233",
+  "producerReceipt": "evidence/gen10-native-divmod-9adfec9.json",
+  "fixture": "pressure/repro/bool-payload.mncs",
+  "method": "Replace only the 0.10 header in each profile. Run the patched Gen-10 CLI abi command. Build each original function separately via tools/gen9.py build with gen10=True and source label 00_bool.mncs. Append wrapper only for probe and no_flag. Run with mncs-vm run. Check make against Flag.Yes discriminant 0 and field set. Check probe against its argument. The no_flag check records the expected result for a zero-argument call.",
+  "profileFloor": "payload variant fields require source profile 0.6"
+}

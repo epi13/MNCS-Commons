@@ -89,16 +89,16 @@
       ],
       "revalidationRequired": false,
       "severity": "blocking",
-      "status": "verifying",
+      "status": "resolved",
       "target": "compiler",
       "title": "CP-0014",
-      "unresolved": true,
+      "unresolved": false,
       "valid": true,
-      "verificationState": "failed",
+      "verificationState": "ready",
       "verificationSummary": {
         "affected": 1,
-        "fail": 1,
-        "pass": 0,
+        "fail": 0,
+        "pass": 1,
         "unknown": 0
       }
     },

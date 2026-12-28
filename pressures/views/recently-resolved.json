@@ -242,6 +242,41 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "legacy.cp-0014",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+      "currentValidation": true,
+      "domain": "language-semantics",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-BABFB889D075",
+      "reconciliation": {
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-COMPILER-BABFB889D075--OBS-4094EE26D699",
+        "observedAt": "2026-09-27T00:27:09Z",
+        "repository": "mncs-compiler",
+        "summary": "Current Stage-0 accepts the exact Profile 0.18 bool-payload fixture. The native project compiler rejects it before producing a typed CFG: parser cursor 73, error span 142..145, no structured diagnostic. CP-0014 therefore remains a native parser gap."
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": false,
+      "severity": "blocking",
+      "status": "resolved",
+      "target": "compiler",
+      "title": "CP-0014",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language",
@@ -1376,6 +1411,7 @@
   ],
   "reconciliation": {
     "classificationCounts": {
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "RESOLVED": 24,
       "STILL_REPRODUCES": 1,
       "UNRECONCILED": 13

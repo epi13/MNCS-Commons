@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:87d7951a9e095ceda761b62c0959f1a1aa7a6a98f422ae5ccc5807af0d38c6c3",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-BABFB889D075--OBS-B3581084E6B0"
+  ],
+  "from": "verifying",
+  "id": "EVT-BF8FE9FC31051A83",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:19:00Z",
+  "pressureId": "MNCS-COMPILER-BABFB889D075",
+  "previousEvent": "EVT-BEF2101C6E4402C7",
+  "reason": "The original bool payload fixture elaborated on all payload profiles 0.6 through 0.19. Native Gen-10 emitted both original functions on every profile. The VM returned both exact Yes payloads, both constructor/match round trips and false for No on every profile (70 checks).",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

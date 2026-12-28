@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:eca61776d08d10eaec9bf9f1d72982e95e8a7380dc9188eb22ead009988f4607",
+  "evidence": [
+    {
+      "id": "bool-3d83cb2",
+      "kind": "verification",
+      "ref": "evidence/gen10-bool-payload-3d83cb2.json",
+      "status": "PASS",
+      "summary": "The original bool payload fixture elaborated on all payload profiles 0.6 through 0.19. Native Gen-10 emitted both original functions on every profile. The VM returned both exact Yes payloads, both constructor/match round trips and false for No on every profile (70 checks)."
+    }
+  ],
+  "id": "MNCS-COMPILER-BABFB889D075--OBS-B3581084E6B0",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T15:18:37Z",
+  "pressureId": "MNCS-COMPILER-BABFB889D075",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressure/repro/bool-payload.mncs",
+    "repository": "mncs-compiler",
+    "revision": "3d83cb225bfeaa4c9ec56e440b66128aa571db97"
+  },
+  "summary": "The original bool payload fixture elaborated on all payload profiles 0.6 through 0.19. Native Gen-10 emitted both original functions on every profile. The VM returned both exact Yes payloads, both constructor/match round trips and false for No on every profile (70 checks).",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
