@@ -1,0 +1,40 @@
+{
+  "affectedRepositories": [
+    "mncs-environment",
+    "mncs-language"
+  ],
+  "capability": "admitted-sha256-source",
+  "contentDigest": "sha256:f9a6bdb03d51947dd0c5933a3a7734d273b522446ab71ecb6a70930e6de29826",
+  "discoveredAt": "2026-12-28T08:52:59Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "application.library",
+  "id": "MNCS-LANG-C27861BDFD05",
+  "identity": {
+    "capability": "admitted-sha256-source",
+    "domain": "application.library",
+    "reproducerSignature": "environmental-capability/compiler-native-application-library-resolution-20261216.json",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_05ef7dd0d0b3a8a6"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "environmental-capability/compiler-native-application-library-resolution-20261216.json"
+  },
+  "requiredBehavior": "Language CLI native-application admission must resolve the SHA-256 implementation from the exact admitted descriptor library or selected standard-library checkout and bind that source path and revision into the compiler/application cache identity. A shared target must not reuse an executable whose compile-time source path points into a removed worktree.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Environment reported an application executable bound to a removed build checkout. The stale path prevented SHA-256 library resolution before execution.",
+  "target": "language",
+  "title": "Native application execution reuses a Language CLI artifact tied to a removed worktree",
+  "version": "1"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:dd216a91ffe2360a40bb7924a89d0def890d595878ea2649fb1269a3daca3bda",
+  "evidence": [
+    {
+      "id": "prs_05ef7dd0d0b3a8a6",
+      "kind": "historical-report",
+      "ref": "evidence/environment-live-pressure-reconciliation-75.json#/reports/prs_05ef7dd0d0b3a8a6",
+      "status": "UNKNOWN",
+      "summary": "Native application execution reuses a Language CLI artifact tied to a removed worktree"
+    }
+  ],
+  "id": "MNCS-LANG-C27861BDFD05--OBS-723961ACBDF5",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:52:59Z",
+  "pressureId": "MNCS-LANG-C27861BDFD05",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "environmental-capability/compiler-native-application-library-resolution-20261216.json",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Environment reported an application executable bound to a removed build checkout. The stale path prevented SHA-256 library resolution before execution.",
+  "version": "1",
+  "workaround": {}
+}

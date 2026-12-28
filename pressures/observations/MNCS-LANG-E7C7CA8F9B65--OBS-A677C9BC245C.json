@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8abc0c65f49024607934155d72317397f1ad0a6a0888a38e800886150ce16b5d",
+  "evidence": [
+    {
+      "id": "prs_3b6028c8b2380481",
+      "kind": "historical-report",
+      "ref": "evidence/environment-live-pressure-reconciliation-75.json#/reports/prs_3b6028c8b2380481",
+      "status": "UNKNOWN",
+      "summary": "Forge native verification is blocked by a Language generic-entrypoint regression"
+    },
+    {
+      "id": "prs_db6a2c599b0f615b",
+      "kind": "historical-report",
+      "ref": "evidence/environment-live-pressure-reconciliation-75.json#/reports/prs_db6a2c599b0f615b",
+      "status": "UNKNOWN",
+      "summary": "Forge native repeated generic instantiation fails against mncs-language main"
+    }
+  ],
+  "id": "MNCS-LANG-E7C7CA8F9B65--OBS-A677C9BC245C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:53:00Z",
+  "pressureId": "MNCS-LANG-E7C7CA8F9B65",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "host_generic_entrypoints.rs::repeated_instantiation_calls_agree_without_cross_talk, Forge jobs 153936743148 and 153540393832 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Two Forge runs reported unsuccessful execution of the same repeated-instantiation test on the same Language revision.",
+  "version": "1",
+  "workaround": {}
+}

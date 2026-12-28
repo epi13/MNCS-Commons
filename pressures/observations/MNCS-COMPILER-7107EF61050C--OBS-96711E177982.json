@@ -1,0 +1,35 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:e6c320b08ad8583e9b39df52588cfe7bff712a509e6546428686b411e66987ff",
+  "evidence": [
+    {
+      "id": "prs_22bba569761ad6ec",
+      "kind": "historical-report",
+      "ref": "evidence/environment-live-pressure-reconciliation-75.json#/reports/prs_22bba569761ad6ec",
+      "status": "UNKNOWN",
+      "summary": "Forge production test reproduces record field identity failure on LLVM IR"
+    }
+  ],
+  "id": "MNCS-COMPILER-7107EF61050C--OBS-96711E177982",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:53:00Z",
+  "pressureId": "MNCS-COMPILER-7107EF61050C",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "record field identity corpus, box-first-alpha-canon, Forge job 153945898640 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Forge reported invalid_request and no JSON for box-first-alpha-canon on mncs-llvm-ir. Expected u64 11.",
+  "version": "1",
+  "workaround": {}
+}

@@ -3,6 +3,9 @@
     "actions.debug-provider": [
       "MNCS-TOOLING-0C870FCAFFEB"
     ],
+    "application.library": [
+      "MNCS-LANG-C27861BDFD05"
+    ],
     "architecture.autonomous-development": [
       "MNCS-ECO-C1893173AD98"
     ],
@@ -10,6 +13,7 @@
       "MNCS-LANG-21A2AA307869",
       "MNCS-LANG-4719D1B72215",
       "MNCS-LANG-6CE2CD2EB82B",
+      "MNCS-LANG-7D0187D21597",
       "MNCS-LANG-8930A60B60E0",
       "MNCS-LANG-DAC63B24F7DF",
       "MNCS-TOOLING-01C791D9EFF4",
@@ -62,6 +66,9 @@
       "MNCS-COMPILER-2479CCE5F848",
       "MNCS-COMPILER-F37AD881B406"
     ],
+    "compiler.backend": [
+      "MNCS-COMPILER-7107EF61050C"
+    ],
     "compiler.bootstrap": [
       "MNCS-COMPILER-A4589921FB5D"
     ],
@@ -75,6 +82,9 @@
       "MNCS-COMPILER-74A11C7ADBCF",
       "MNCS-COMPILER-89053DBC555F",
       "MNCS-COMPILER-EBDA960DD998"
+    ],
+    "compiler.imports": [
+      "MNCS-COMPILER-3ED14D656459"
     ],
     "compiler.inference": [
       "MNCS-COMPILER-063FD4958AA9"
@@ -335,6 +345,7 @@
       "MNCS-LANG-4EBBF1137974",
       "MNCS-LANG-5B2AD8F659B6",
       "MNCS-LANG-A341270CEEAA",
+      "MNCS-LANG-E7C7CA8F9B65",
       "MNCS-LANG-ECDA8EDB6183",
       "MNCS-TOOLING-CBD9615A7A1A"
     ],

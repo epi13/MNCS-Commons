@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-doctor",
+    "mncs-environment",
+    "mncs-forge"
+  ],
+  "capability": "doctor-projection-health",
+  "contentDigest": "sha256:cd38d9514719171cefda3c96f5288b19e06a49c1432211afbf92a6c6f242bd2d",
+  "discoveredAt": "2026-12-28T08:52:59Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "compiler.imports",
+  "id": "MNCS-COMPILER-3ED14D656459",
+  "identity": {
+    "capability": "doctor-projection-health",
+    "domain": "compiler.imports",
+    "reproducerSignature": "Doctor projection.health via production multi-module closure",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_0a8f8747d7f14159"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "Doctor projection.health via production multi-module closure"
+  },
+  "requiredBehavior": "The compiler must resolve aliased imported function calls in the declared production module closure, produce source-accurate diagnostics when resolution fails, and expose reproducible evidence bound to the exact compiler identity.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Doctor projection.health failed with MNE131 through the Forge provider during Environment reconciliation of the Doc project.",
+  "target": "compiler",
+  "title": "Imported Doctor provider call fails in production module closure",
+  "version": "1"
+}

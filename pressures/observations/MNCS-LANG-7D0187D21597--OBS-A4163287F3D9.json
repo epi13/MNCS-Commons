@@ -1,0 +1,35 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:f2514363a12114d9434b982e1f6359210cdec670b10a729abfabf92d1013c3c5",
+  "evidence": [
+    {
+      "id": "prs_2c8f8fd108d3ee0c",
+      "kind": "historical-report",
+      "ref": "evidence/environment-live-pressure-reconciliation-75.json#/reports/prs_2c8f8fd108d3ee0c",
+      "status": "UNKNOWN",
+      "summary": "Language LLVM realization exits unexpectedly on a mask-only export test"
+    }
+  ],
+  "id": "MNCS-LANG-7D0187D21597--OBS-A4163287F3D9",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:53:00Z",
+  "pressureId": "MNCS-LANG-7D0187D21597",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "abi_boundary.rs::mask_only_exports_agree_per_backend, Forge job 153936743148 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Forge reported unsuccessful LLVM IR execution with empty stderr on the mask-only ABI test.",
+  "version": "1",
+  "workaround": {}
+}

@@ -129,6 +129,40 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-doctor",
+        "mncs-environment",
+        "mncs-forge"
+      ],
+      "capability": "doctor-projection-health",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.imports",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-3ED14D656459",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Imported Doctor provider call fails in production module closure",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 4,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-compiler"
       ],
       "capability": "store-publication",
@@ -184,6 +218,39 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-environment",
+        "mncs-forge"
+      ],
+      "capability": "llvm-record-field-identity",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.backend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-7107EF61050C",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Forge production test reproduces record field identity failure on LLVM IR",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2041,6 +2108,39 @@
     },
     {
       "affectedRepositories": [
+        "mncs-environment",
+        "mncs-forge",
+        "mncs-language"
+      ],
+      "capability": "llvm-mask-only-export",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-7D0187D21597",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Language LLVM realization exits unexpectedly on a mask-only export test",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-007",
@@ -2610,6 +2710,38 @@
     },
     {
       "affectedRepositories": [
+        "mncs-environment",
+        "mncs-language"
+      ],
+      "capability": "admitted-sha256-source",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "application.library",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-C27861BDFD05",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Native application execution reuses a Language CLI artifact tied to a removed worktree",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-009",
@@ -2957,6 +3089,39 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-environment",
+        "mncs-forge",
+        "mncs-language"
+      ],
+      "capability": "repeated-generic-entrypoints",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "type-system.generics",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-E7C7CA8F9B65",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-environment"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Forge native verification is blocked by a Language generic-entrypoint regression",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -4198,9 +4363,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 12,
-      "UNRECONCILED": 52
+      "UNRECONCILED": 57
     },
-    "unreconciled": 52
+    "unreconciled": 57
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

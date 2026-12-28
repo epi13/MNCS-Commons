@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-environment",
+    "mncs-forge",
+    "mncs-language"
+  ],
+  "capability": "llvm-mask-only-export",
+  "contentDigest": "sha256:6e49abc927a20a243f603c51ee1f400b3e36b9bd05ac0d80be4bb918b0e5ef38",
+  "discoveredAt": "2026-12-28T08:53:00Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "backend",
+  "id": "MNCS-LANG-7D0187D21597",
+  "identity": {
+    "capability": "llvm-mask-only-export",
+    "domain": "backend",
+    "reproducerSignature": "abi_boundary.rs::mask_only_exports_agree_per_backend, Forge job 153936743148 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_2c8f8fd108d3ee0c"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "abi_boundary.rs::mask_only_exports_agree_per_backend, Forge job 153936743148 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b"
+  },
+  "requiredBehavior": "The LLVM IR realization executes mask-only exported functions consistently with the other admitted backends, or reports a bounded diagnostic that identifies the unsupported condition.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Forge reported unsuccessful LLVM IR execution with empty stderr on the mask-only ABI test.",
+  "target": "language",
+  "title": "Language LLVM realization exits unexpectedly on a mask-only export test",
+  "version": "1"
+}

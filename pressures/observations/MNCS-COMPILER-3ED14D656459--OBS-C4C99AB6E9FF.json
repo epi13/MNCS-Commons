@@ -1,0 +1,35 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:3662d296ee668be0447679243a2e5358872ef1b646cb8aee253036a5384c5b2c",
+  "evidence": [
+    {
+      "id": "prs_0a8f8747d7f14159",
+      "kind": "historical-report",
+      "ref": "evidence/environment-live-pressure-reconciliation-75.json#/reports/prs_0a8f8747d7f14159",
+      "status": "UNKNOWN",
+      "summary": "Imported Doctor provider call fails in production module closure"
+    }
+  ],
+  "id": "MNCS-COMPILER-3ED14D656459--OBS-C4C99AB6E9FF",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:52:59Z",
+  "pressureId": "MNCS-COMPILER-3ED14D656459",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "Doctor projection.health via production multi-module closure",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Doctor projection.health failed with MNE131 through the Forge provider during Environment reconciliation of the Doc project.",
+  "version": "1",
+  "workaround": {}
+}

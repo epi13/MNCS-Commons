@@ -1,0 +1,43 @@
+{
+  "source": "mncs-env pressures",
+  "environmentRevision": "41fe5bccc232f99d8be5862b4b351d9f5885412e",
+  "scope": "Local Environment registry, compiler and language owners only. Historical observations. Current reproduction unknown.",
+  "reports": {
+    "prs_05ef7dd0d0b3a8a6": {
+      "owner": "mncs-language",
+      "title": "Native application execution reuses a Language CLI artifact tied to a removed worktree",
+      "sourceSha256": "4f645f8faf147c05068109abfa6ce6baf3c9e4ccc006867050e49b953912a9b9",
+      "reproducer": "environmental-capability/compiler-native-application-library-resolution-20261216.json"
+    },
+    "prs_0a8f8747d7f14159": {
+      "owner": "mncs-compiler",
+      "title": "Imported Doctor provider call fails in production module closure",
+      "sourceSha256": "424d64a7a978b90c749a29ed606e87431f89054910409fa82dad88ed6d094adf",
+      "reproducer": "Doctor projection.health via production multi-module closure"
+    },
+    "prs_22bba569761ad6ec": {
+      "owner": "mncs-compiler",
+      "title": "Forge production test reproduces record field identity failure on LLVM IR",
+      "sourceSha256": "420fa649ec39bdb9c1a26ff33b151e55371009588ec364dc6a0415fa6e8d7479",
+      "reproducer": "record field identity corpus, box-first-alpha-canon, Forge job 153945898640 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b"
+    },
+    "prs_2c8f8fd108d3ee0c": {
+      "owner": "mncs-language",
+      "title": "Language LLVM realization exits unexpectedly on a mask-only export test",
+      "sourceSha256": "2a99f11988ac05d9a02202b1b4d14c68073fa325e29a74da19d82fc9501988d0",
+      "reproducer": "abi_boundary.rs::mask_only_exports_agree_per_backend, Forge job 153936743148 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b"
+    },
+    "prs_3b6028c8b2380481": {
+      "owner": "mncs-language",
+      "title": "Forge native verification is blocked by a Language generic-entrypoint regression",
+      "sourceSha256": "f76473f5f6e48075b86c2d96e6e2dbd98453567c5b04d2e92cf2cce80212022e",
+      "reproducer": "host_generic_entrypoints.rs::repeated_instantiation_calls_agree_without_cross_talk, Forge jobs 153936743148 and 153540393832 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b"
+    },
+    "prs_db6a2c599b0f615b": {
+      "owner": "mncs-language",
+      "title": "Forge native repeated generic instantiation fails against mncs-language main",
+      "sourceSha256": "687f7bd887cf414b3771ebe9ba8e0508da80483f3cc1491bdd9dac1b81b59251",
+      "reproducer": "host_generic_entrypoints.rs::repeated_instantiation_calls_agree_without_cross_talk, Forge jobs 153936743148 and 153540393832 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b"
+    }
+  }
+}

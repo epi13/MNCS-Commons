@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-environment",
+    "mncs-forge"
+  ],
+  "capability": "llvm-record-field-identity",
+  "contentDigest": "sha256:7b0cffab620795182337e0b51c123b8288b9382d4d8443ff74c326e12ed0c41b",
+  "discoveredAt": "2026-12-28T08:52:59Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "compiler.backend",
+  "id": "MNCS-COMPILER-7107EF61050C",
+  "identity": {
+    "capability": "llvm-record-field-identity",
+    "domain": "compiler.backend",
+    "reproducerSignature": "record field identity corpus, box-first-alpha-canon, Forge job 153945898640 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_22bba569761ad6ec"
+  ],
+  "notes": null,
+  "reproducer": {
+    "signature": "record field identity corpus, box-first-alpha-canon, Forge job 153945898640 on mncs-language 18b22923613bb54875c5445cf16eaee31ede276b"
+  },
+  "requiredBehavior": "For exact logical record field identities, each admitted backend should return the expected value or expose a source-accurate structured refusal; native execution must not collapse the case to invalid_request with no JSON observation.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "mncs_env/pressures.py",
+    "repository": "mncs-environment",
+    "revision": "41fe5bccc232f99d8be5862b4b351d9f5885412e"
+  },
+  "summary": "Forge reported invalid_request and no JSON for box-first-alpha-canon on mncs-llvm-ir. Expected u64 11.",
+  "target": "compiler",
+  "title": "Forge production test reproduces record field identity failure on LLVM IR",
+  "version": "1"
+}
