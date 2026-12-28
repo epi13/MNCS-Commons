@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c491c3b2564c124bc31cfe2b064f49d1a974c7da1c2879380e702def62c54883",
+  "evidence": [
+    {
+      "id": "digest-vm-runner-5219c74",
+      "kind": "verification",
+      "ref": "evidence/gen10-digest-oracle-5219c74.json",
+      "status": "PASS",
+      "summary": "Compiler 5219c74 replayed three current Test digest requests with exact Stage-0 agreement and seven retained-session calls. Pinned Cargo oracle only. Pure MNCS VM qualification remains separate."
+    }
+  ],
+  "id": "MNCS-COMPILER-2479CCE5F848--OBS-70BD2EC9A39D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:50:01Z",
+  "pressureId": "MNCS-COMPILER-2479CCE5F848",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/test_vm_test_digest_app.py",
+    "repository": "mncs-compiler",
+    "revision": "5219c74c4c5e67a461ce5e0fcfac30c4303c45e7"
+  },
+  "summary": "Compiler 5219c74 replayed three current Test digest requests with exact Stage-0 agreement and seven retained-session calls. Pinned Cargo oracle only. Pure MNCS VM qualification remains separate.",
+  "version": "1",
+  "workaround": {}
+}

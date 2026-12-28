@@ -1,0 +1,149 @@
+{
+  "summary": "Compiler 5219c74 replayed three current Test digest requests with exact Stage-0 agreement and seven retained-session calls. Pinned Cargo oracle only. Pure MNCS VM qualification remains separate.",
+  "command": "python3 tools/test_vm_test_digest_app.py",
+  "platform": "Linux x86_64",
+  "environment": {
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": "0",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0"
+  },
+  "created": "2026-12-28T08:49:57.662339+00:00",
+  "reportSha256": "8b999f8e7f390434f1057de6912c1a34accc9bd9306f3cbf8d0f5d6e6cf5e22c",
+  "producer": {
+    "compiler_revision": "5219c74c4c5e67a461ce5e0fcfac30c4303c45e7",
+    "language_revision": "f06513c35583ab74258b360ca4a903d9b487f14f",
+    "stage0_probe_sha256": "df68dd4d63dd0b99325e38de52c9b08a56c207ca34838179735fcfebe52c63c3",
+    "stdlib_revision": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+    "test_revision": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6",
+    "vm_revision": "062e3dfc2b80fdf3b40e3b052bc27200915fe2eb",
+    "vm_runner_binary_sha256": "ec729ebbfb015c79f8309b2699d25732d78ec2602fb5f01b10ee9cfe65edebe3",
+    "vm_runner_lockfile_sha256": "9e6d30e0fcca0e9d5fff1e60d9d565bb04814c484b0a0c51d7bedafc55a54c89",
+    "vm_runner_source_sha256": "64b00bec32ad5bed08999a4d2ff5c35c0092b33235e4fe2416c2737c00bfa928"
+  },
+  "build": {
+    "artifact_identity": "sha256:d3af0ca5c473100840f75dd4b580e2bda17835f39c9be62c5ae67bdceaeae7fd",
+    "artifact_file_sha256": "ee47f49a121149add56087b066126d58a828d326b13b8527f8f80090e6c3fb6c",
+    "status": "verified",
+    "result_schema": "mncs.compiler.application-build/4",
+    "unresolved_obligations": []
+  },
+  "cases": [
+    {
+      "case_index": 0,
+      "application_exit": {
+        "exit_code": 0,
+        "stderr": [],
+        "stdout": []
+      },
+      "input_sha256": "bf23f347d1d0753754465efc30b87f27a124cc4507a2d1fcd5418094fc711ca2",
+      "output_sha256": "2ca00e51a81463179f409d295148de136d10e6cea66da96aa997a357032f98db",
+      "stage0_output_sha256": "2ca00e51a81463179f409d295148de136d10e6cea66da96aa997a357032f98db"
+    },
+    {
+      "case_index": 1,
+      "application_exit": {
+        "exit_code": 0,
+        "stderr": [],
+        "stdout": []
+      },
+      "input_sha256": "8e5f20627765d72be6bc541e700a5c0288b680f5f5fbe1a8f8bc27a0fa3225e9",
+      "output_sha256": "56d7e4d761bfa18dbb624429652591c96bea851dcc31594a01d8587e0db09c93",
+      "stage0_output_sha256": "56d7e4d761bfa18dbb624429652591c96bea851dcc31594a01d8587e0db09c93"
+    },
+    {
+      "case_index": 2,
+      "application_exit": {
+        "exit_code": 0,
+        "stderr": [],
+        "stdout": []
+      },
+      "input_sha256": "f4cecfd4b2644107e4f8f10e296bfe7419f28623f1b93b7a05dbe80bb9f99369",
+      "output_sha256": "df3b93e72b0a55b9213705c6c142f48ae0b66a684c57752b8e3f1b3916f37afa",
+      "stage0_output_sha256": "df3b93e72b0a55b9213705c6c142f48ae0b66a684c57752b8e3f1b3916f37afa"
+    }
+  ],
+  "calls": [
+    "success-0",
+    "missing-capability",
+    "invalid-typed-input",
+    "write-failure",
+    "step-budget-interruption",
+    "success-1",
+    "success-2"
+  ],
+  "controls": {
+    "incorrect_artifact_identity": {
+      "diagnostic": "IdentityMismatch",
+      "rejected": true
+    },
+    "invalid_typed_input": {
+      "artifact_identity": "sha256:d3af0ca5c473100840f75dd4b580e2bda17835f39c9be62c5ae67bdceaeae7fd",
+      "effects": [],
+      "outcome": {
+        "detail": "provider output does not match declared SSA type DigestRequest",
+        "kind": "provider_failure",
+        "provider": "mncs.compiler.test-structured-file-provider/1"
+      },
+      "output_published": false,
+      "session_call_index": 2
+    },
+    "mismatched_capability_identity": {
+      "diagnostic": "artifact does not require authorized capability",
+      "rejected": true
+    },
+    "mismatched_dispatch_alias": {
+      "diagnostic": "application contract dispatch alias differs from admitted SSA",
+      "rejected": true
+    },
+    "missing_capability": {
+      "artifact_identity": "sha256:d3af0ca5c473100840f75dd4b580e2bda17835f39c9be62c5ae67bdceaeae7fd",
+      "effects": [
+        {
+          "capability": "test_artifact",
+          "operation": "structured_read",
+          "outcome_tag": "capability_denied",
+          "sequence": 1
+        }
+      ],
+      "outcome": {
+        "capability": "test_artifact",
+        "kind": "capability_denied",
+        "operation": "structured_read"
+      },
+      "output_published": false,
+      "runtime_identity": "mncs-vm-runtime:sha256:d3af0ca5c473100840f75dd4b580e2bda17835f39c9be62c5ae67bdceaeae7fd",
+      "session_call_index": 1
+    },
+    "step_budget_interruption": {
+      "effects": [],
+      "outcome": {
+        "dimension": "steps",
+        "kind": "budget_exhausted"
+      },
+      "output_published": false,
+      "session_call_index": 4
+    },
+    "structured_write_failure": {
+      "application_exit_code": 3,
+      "effects": [
+        {
+          "capability": "test_artifact",
+          "operation": "structured_read",
+          "outcome_tag": "completed",
+          "sequence": 1
+        },
+        {
+          "capability": "test_artifact",
+          "operation": "structured_write",
+          "outcome_tag": "completed",
+          "sequence": 2
+        }
+      ],
+      "outcome": {
+        "kind": "completed"
+      },
+      "output_published": false,
+      "runtime_identity": "mncs-vm-runtime:sha256:d3af0ca5c473100840f75dd4b580e2bda17835f39c9be62c5ae67bdceaeae7fd",
+      "session_call_index": 3
+    }
+  }
+}
