@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:bf4d369c78cfdd55a00359ee563179c4bec325f986f3a787d79ffa47314167e1",
+  "evidence": [
+    {
+      "id": "exclusive-status-b4f5edd",
+      "kind": "test",
+      "ref": "evidence/store-exclusive-status-b4f5edd.json",
+      "status": "PASS",
+      "summary": "Gen-10 Unix Profile 0.19 fs_try_create_file returns created (0) or occupied (1) without reopening the name. Eight competing CLI calls returned one creation and seven collisions. Store P2-004 fixture verified chunk readback, mismatch preservation, retry barriers and exact head replacement."
+    }
+  ],
+  "id": "MNCS-LANG-A0C3744B0B9A--OBS-1577387DFE7B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "remainingGap": "Compiler probe only. Store adoption, positioned write, truncate and delete with non-trapping status contracts remain open. Grant and argument failures remain outside the status contract. No Windows or independent native producer claim."
+  },
+  "observedAt": "2026-12-28T16:01:05Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "python3 tools/check_store_publication.py /path/to/mncs /path/to/mncs-platform/src",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tests/fixtures/gen10_store_publish.mncs",
+    "repository": "mncs-compiler",
+    "revision": "b4f5edd46e8230fcf3dc8f575da7de62661edbf4"
+  },
+  "summary": "Gen-10 Unix Profile 0.19 fs_try_create_file returns created (0) or occupied (1) without reopening the name. Eight competing CLI calls returned one creation and seven collisions. Store P2-004 fixture verified chunk readback, mismatch preservation, retry barriers and exact head replacement. Compiler probe only. Store adoption, positioned write, truncate and delete with non-trapping status contracts remain open. Grant and argument failures remain outside the status contract. No Windows or independent native producer claim.",
+  "version": "1",
+  "workaround": {}
+}

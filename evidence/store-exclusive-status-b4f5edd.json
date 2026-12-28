@@ -1,0 +1,22 @@
+{
+  "compiler": "b4f5edd46e8230fcf3dc8f575da7de62661edbf4",
+  "platform": "13425a6dbfd361b92ba5eeb639122d753870c476",
+  "scope": "Linux x86-64, patched Gen-10 CLI, mncs-research-bytecode",
+  "fixture": "tests/fixtures/gen10_store_publish.mncs",
+  "command": "python3 tools/check_store_publication.py /path/to/mncs /path/to/mncs-platform/src",
+  "verified": "Gen-10 Unix Profile 0.19 fs_try_create_file returns created (0) or occupied (1) without reopening the name. Eight competing CLI calls returned one creation and seven collisions. Store P2-004 fixture verified chunk readback, mismatch preservation, retry barriers and exact head replacement.",
+  "remaining": "Compiler probe only. Store adoption, positioned write, truncate and delete with non-trapping status contracts remain open. Grant and argument failures remain outside the status contract. No Windows or independent native producer claim.",
+  "tests": {
+    "model": 13,
+    "syntax": 32,
+    "profile": 28
+  },
+  "controls": [
+    "Missing grant refused",
+    "Dangling symlink preserved, referent absent",
+    "Legacy fs_create_file collision remains invalid_request",
+    "Same-size and longer prefix mismatches preserved",
+    "Record intent and invalid components never create a file"
+  ],
+  "previous": "evidence/store-publication-d9301fc.json"
+}
