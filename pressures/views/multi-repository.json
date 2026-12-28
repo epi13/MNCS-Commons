@@ -289,10 +289,10 @@
       "id": "MNCS-COMPILER-F37AD881B406",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-9F44BC73FFB3",
-        "observedAt": "2026-12-28T19:13:10Z",
+        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-D43BB39A498E",
+        "observedAt": "2026-12-28T19:40:04Z",
         "repository": "mncs-commons",
-        "summary": "Gen-10 iteration-steps derives local traversal costs before execution. All eight Commons formulas matched the independent checker and 18 recorded cases. Eight Web traces matched local costs plus descendant and outside steps. Exact budgets returned and one fewer step exhausted. Nonlinear outer loops, general resource costs and early exits remain unresolved."
+        "summary": "Compiler-derived inclusive reference bounds covered all 18 Commons cases and eight Web traces. A full 1024-byte token_valid invocation with a valid one-byte window returned at the predicted 81950 steps and exhausted at 81949. Repeated calls count separately. Unsupported cycles and arithmetic overflow yield no child estimate. General resource costs remain unresolved."
       },
       "reporters": [
         "mncs-commons",

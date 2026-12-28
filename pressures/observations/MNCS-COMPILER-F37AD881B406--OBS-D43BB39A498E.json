@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "2a3b4807ae0ed74f4cf519f31eb2a22037bac620"
+  },
+  "contentDigest": "sha256:43d44a7b87639246cc34b8f6ad5a6853dcbe1a649bcc129d85a27fc8df0970ca",
+  "evidence": [
+    {
+      "id": "iteration-steps-2a3b480",
+      "kind": "verification",
+      "ref": "evidence/iteration-steps-2a3b480.json",
+      "status": "PASS",
+      "summary": "Compiler-derived inclusive reference bounds covered all 18 Commons cases and eight Web traces. A full 1024-byte token_valid invocation with a valid one-byte window returned at the predicted 81950 steps and exhausted at 81949. Repeated calls count separately. Unsupported cycles and arithmetic overflow yield no child estimate. General resource costs remain unresolved."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-D43BB39A498E",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T19:40:04Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_iteration_steps.py",
+    "repository": "mncs-compiler",
+    "revision": "2a3b4807ae0ed74f4cf519f31eb2a22037bac620"
+  },
+  "summary": "Compiler-derived inclusive reference bounds covered all 18 Commons cases and eight Web traces. A full 1024-byte token_valid invocation with a valid one-byte window returned at the predicted 81950 steps and exhausted at 81949. Repeated calls count separately. Unsupported cycles and arithmetic overflow yield no child estimate. General resource costs remain unresolved.",
+  "version": "1",
+  "workaround": {}
+}
