@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "e32ab1ccd7bfea1188fd73036ea556feafce9c92"
+  },
+  "contentDigest": "sha256:b3ee3214d3c6d7e75b31287824c17ff110132a1b48f84bc3228105d464c445e2",
+  "evidence": [
+    {
+      "id": "literal-FF5CADADD439",
+      "kind": "verification",
+      "ref": "evidence/literal-ranges-e32ab1c.json",
+      "status": "PASS",
+      "summary": "Store P1-011 arithmetic replay returned all 88 expected values on profiles 0.10, 0.13, 0.18 and 0.19. Both operand orders work for wrapping addition, multiplication and subtraction. The Store manifest retains its right-side workaround."
+    }
+  ],
+  "id": "MNCS-LANG-FF5CADADD439--OBS-639E35FE9E29",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "currentRefs": {
+      "mncs-compiler": "e32ab1ccd7bfea1188fd73036ea556feafce9c92",
+      "mncs-store": "1d66570c242008f117755ef7ac0a089ee67a42aa"
+    }
+  },
+  "observedAt": "2026-12-28T22:21:23Z",
+  "pressureId": "MNCS-LANG-FF5CADADD439",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_literal_ranges.py",
+    "repository": "mncs-compiler",
+    "revision": "e32ab1ccd7bfea1188fd73036ea556feafce9c92"
+  },
+  "summary": "Store P1-011 arithmetic replay returned all 88 expected values on profiles 0.10, 0.13, 0.18 and 0.19. Both operand orders work for wrapping addition, multiplication and subtraction. The Store manifest retains its right-side workaround.",
+  "version": "1",
+  "workaround": {}
+}

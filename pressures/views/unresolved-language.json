@@ -3540,23 +3540,25 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-web"
       ],
       "capability": "legacy.web-p-005",
-      "classification": "STILL_REPRODUCES",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
       "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-F43CBD64717D",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-F43CBD64717D--OBS-82ED64FAEA61",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-LANG-F43CBD64717D--OBS-BB3C36B93A4C",
+        "observedAt": "2026-12-28T22:21:23Z",
+        "repository": "mncs-compiler",
+        "summary": "The unmodified WEB-P-005 reproducer returned all 12 expected values including unsigned wraparound for literals 1 and 1000 on either side. Web roundtrip still keeps 1000 on the right."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-web"
       ],
@@ -3569,7 +3571,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3612,22 +3614,24 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p1-011.wrapping-operator-literal-inference-is-position-sensitive-mne117-mne119",
-      "classification": "STILL_REPRODUCES",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
       "currentValidation": false,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-FF5CADADD439",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-FF5CADADD439--OBS-37CC0493AC92",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: Wrapping-operator literal inference is position-sensitive (MNE117/MNE119)."
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-LANG-FF5CADADD439--OBS-639E35FE9E29",
+        "observedAt": "2026-12-28T22:21:23Z",
+        "repository": "mncs-compiler",
+        "summary": "Store P1-011 arithmetic replay returned all 88 expected values on profiles 0.10, 0.13, 0.18 and 0.19. Both operand orders work for wrapping addition, multiplication and subtraction. The Store manifest retains its right-side workaround."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -3639,7 +3643,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3649,10 +3653,10 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 5,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 13,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 15,
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 31,
-      "STILL_REPRODUCES": 24,
+      "STILL_REPRODUCES": 22,
       "UNRECONCILED": 13
     },
     "unreconciled": 13

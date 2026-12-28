@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "e32ab1ccd7bfea1188fd73036ea556feafce9c92"
+  },
+  "contentDigest": "sha256:d5e52f7c9db9129c755f06987131b6bdc7b47a1aa58572d19df8c814cc4dbae7",
+  "evidence": [
+    {
+      "id": "literal-F43CBD64717D",
+      "kind": "verification",
+      "ref": "evidence/literal-ranges-e32ab1c.json",
+      "status": "PASS",
+      "summary": "The unmodified WEB-P-005 reproducer returned all 12 expected values including unsigned wraparound for literals 1 and 1000 on either side. Web roundtrip still keeps 1000 on the right."
+    }
+  ],
+  "id": "MNCS-LANG-F43CBD64717D--OBS-BB3C36B93A4C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "currentRefs": {
+      "mncs-compiler": "e32ab1ccd7bfea1188fd73036ea556feafce9c92",
+      "mncs-web": "922b4bb4aa173c64e451314431895b5b4f240094"
+    }
+  },
+  "observedAt": "2026-12-28T22:21:23Z",
+  "pressureId": "MNCS-LANG-F43CBD64717D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_literal_ranges.py",
+    "repository": "mncs-compiler",
+    "revision": "e32ab1ccd7bfea1188fd73036ea556feafce9c92"
+  },
+  "summary": "The unmodified WEB-P-005 reproducer returned all 12 expected values including unsigned wraparound for literals 1 and 1000 on either side. Web roundtrip still keeps 1000 on the right.",
+  "version": "1",
+  "workaround": {}
+}

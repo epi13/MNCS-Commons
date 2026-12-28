@@ -1,0 +1,27 @@
+{
+  "compiler": "e32ab1ccd7bfea1188fd73036ea556feafce9c92",
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "command": "python3 bootstrap/gen10/check_literal_ranges.py mncs ../mncs-web/repro/literal-left-coercion.mncs",
+  "results": [
+    "88 Store arithmetic returns across four profiles",
+    "12 Web arithmetic returns from the original reproducer",
+    "10 endpoints, 10 adjacent rejections and 6 oversized wrapping operands and 6 invalid manifests"
+  ],
+  "scope": "Gen-10 reference frontend and interpreter. Literal adaptation already existed. Out-of-range typed literals now fail before execution. No comparison rule change or consumer migration.",
+  "cases": [
+    {
+      "id": "MNCS-LANG-FF5CADADD439",
+      "repository": "mncs-store",
+      "revision": "1d66570c242008f117755ef7ac0a089ee67a42aa",
+      "path": "pressure/P1-011-wrapping-literal-position.md",
+      "summary": "Store P1-011 arithmetic replay returned all 88 expected values on profiles 0.10, 0.13, 0.18 and 0.19. Both operand orders work for wrapping addition, multiplication and subtraction. The Store manifest retains its right-side workaround."
+    },
+    {
+      "id": "MNCS-LANG-F43CBD64717D",
+      "repository": "mncs-web",
+      "revision": "922b4bb4aa173c64e451314431895b5b4f240094",
+      "path": "repro/literal-left-coercion.mncs",
+      "summary": "The unmodified WEB-P-005 reproducer returned all 12 expected values including unsigned wraparound for literals 1 and 1000 on either side. Web roundtrip still keeps 1000 on the right."
+    }
+  ]
+}
