@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:523ce981a4dcd74afaf9d301240b45011dc6b081f4cc7a8127525a10c2dddf59",
+  "evidence": [
+    {
+      "id": "vm-scalar-consumer-ca26666",
+      "kind": "native-compiler",
+      "ref": "mncs-vm@ca2666682315892c5f38ec2b9f04093af2e60111:evidence/gen10-scalar-literals.json",
+      "status": "PASS",
+      "summary": "VM ca26666 removed the conversion workaround. Native Gen-10 decimal and integer successors each passed all three checked-in VM scalar tests and nine exact literal probes. The installed Test launcher separately passed 12 policy, scalar and engine tests. Historical stage3.elf remains affected."
+    }
+  ],
+  "id": "MNCS-COMPILER-89053DBC555F--OBS-5D5611F909FD",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:08:33Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-scalar-literals.json",
+    "repository": "mncs-vm",
+    "revision": "ca2666682315892c5f38ec2b9f04093af2e60111"
+  },
+  "summary": "VM ca26666 removed the conversion workaround. Native Gen-10 decimal and integer successors each passed all three checked-in VM scalar tests and nine exact literal probes. The installed Test launcher separately passed 12 policy, scalar and engine tests. Historical stage3.elf remains affected.",
+  "version": "1",
+  "workaround": {}
+}

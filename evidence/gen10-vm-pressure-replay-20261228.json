@@ -1,0 +1,28 @@
+{
+  "compiler": "9bd3922ae89b0f7710b61fe82d67ba5ec1f254d6",
+  "vm": "ca2666682315892c5f38ec2b9f04093af2e60111",
+  "platform": "Linux x86_64",
+  "vmSha256": "94dddf6d10d20c743722994479959485e0bfeea64bf5c6d3988ba5802f102233",
+  "source": "mncs 0.19;\nmodule mncs.vm.pressure.float_lit;\nfn repro() -> (result: f64) { return 1.5; }\n",
+  "command": "python3 -B tools/gen9.py --compiler .build/gen10/integer.elf --vm ../mncs-vm/target/release/mncs-vm --target mncs:0.2:function:mncs.vm.pressure.float_lit::repro --output OUTPUT probe-1.5.mncs",
+  "receipt": {
+    "artifact_id": "sha256:995ee71ee4c7287ac3330418ffc41351fecf67ff190f79a6f77d74529c1a6c62",
+    "sha256": "245930f21f9e1c1e61d029a921eb24042fbebee156ad4471f0d41775c91de33d",
+    "compiler_sha256": "3078fab7f73ba6776d16957baf6964a902cc8a3a9b5d895454e26610842d2f92",
+    "closure": [
+      [
+        "00_probe-1.5.mncs",
+        "48a8ae93de6d5d758ace7bc4f384b6df56ee4382c85bcceaa203418aa4ddee59"
+      ]
+    ],
+    "target": "mncs:0.2:function:mncs.vm.pressure.float_lit::repro"
+  },
+  "identicalOutputs": 2,
+  "admission": "admitted",
+  "negativeTarget": {
+    "target": "mncs:0.2:function:wrong.module::repro",
+    "errorCode": 9,
+    "phase": 3,
+    "artifactPublished": false
+  }
+}
