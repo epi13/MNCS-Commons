@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:4584fa9dbecb7bda9f2ac4eff3f84a6afd20e74b84a17d0d5b299c7bafed03e8",
+  "evidence": [
+    {
+      "id": "decoder-4e94c56",
+      "kind": "verification",
+      "ref": "evidence/gen10-byte-decoder-4e94c56.json",
+      "status": "PASS",
+      "summary": "Store P1-021 isolated checked object_namespace passes all six overflow proofs and executes at u32::MAX under Profiles 0.13, 0.18 and 0.19. Profile 0.19 adjacent overflow and short-table controls remain UNKNOWN and trap. Store retains wrapping pending independent C11 qualification."
+    }
+  ],
+  "id": "MNCS-LANG-AED76C32EC2E--OBS-7E84921F94E2",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T11:04:59Z",
+  "pressureId": "MNCS-LANG-AED76C32EC2E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_decoder.py",
+    "repository": "mncs-compiler",
+    "revision": "4e94c56f13557147a44356e49b64e9895894df40"
+  },
+  "summary": "Store P1-021 isolated checked object_namespace passes all six overflow proofs and executes at u32::MAX under Profiles 0.13, 0.18 and 0.19. Profile 0.19 adjacent overflow and short-table controls remain UNKNOWN and trap. Store retains wrapping pending independent C11 qualification.",
+  "version": "1",
+  "workaround": {
+    "removed": false
+  }
+}

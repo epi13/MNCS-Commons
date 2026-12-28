@@ -1,0 +1,49 @@
+{
+  "compiler": "4e94c56f13557147a44356e49b64e9895894df40",
+  "store": "08a9f3bccf1e59a7e95976c55250868274022cc6",
+  "source": "src/store/identity.mncs",
+  "checkedFunction": "fn object_namespace(id: [byte; 12]) -> (result: u32) {\n    let high: u32 = ((id[0] as u32) * 16777216)\n        + ((id[1] as u32) * 65536)\n        + ((id[2] as u32) * 256);\n    return high + (id[3] as u32);\n}",
+  "profiles": {
+    "0.13": {
+      "sourceSha256": "3acc2cc5ce27ce00286e9e1d6e34746f6bb2c45e42d661d44aa79889ddd1eb65",
+      "proofs": [
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound"
+      ],
+      "backend": "mncs-research-bytecode",
+      "maxResult": 4294967295
+    },
+    "0.18": {
+      "sourceSha256": "359fa7c76b079059f51a3386faed2de7e29a2379ed064c79b032dd319c9d2afa",
+      "proofs": [
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound"
+      ],
+      "backend": "mncs-research-bytecode",
+      "maxResult": 4294967295
+    },
+    "0.19": {
+      "sourceSha256": "fc40f6e43d9f2788c2f3d59428969404ef72d126743344591f677943a425d3e8",
+      "proofs": [
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound",
+        "language-range-arithmetic-sound"
+      ],
+      "backend": "mncs-research-bytecode",
+      "maxResult": 4294967295
+    }
+  },
+  "gate": "Verified 19 decoder obligations, four results and two retained traps",
+  "summary": "Store P1-021 isolated checked object_namespace passes all six overflow proofs and executes at u32::MAX under Profiles 0.13, 0.18 and 0.19. Profile 0.19 adjacent overflow and short-table controls remain UNKNOWN and trap. Store retains wrapping pending independent C11 qualification."
+}
