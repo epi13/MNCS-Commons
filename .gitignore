@@ -16,3 +16,6 @@ workspace/
 
 # Discardable native application artifacts
 .mncs/cache/
+
+# Linked development checkouts
+/.worktrees/

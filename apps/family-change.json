@@ -1,0 +1,14 @@
+{
+  "schema_version": "mncs.native-application/1",
+  "application_identity": "mncs.commons.family.classifier",
+  "source": "../programs/mncs/commons/family/classifier.mncs",
+  "module": "mncs.commons.family.classifier.v1",
+  "entry_function": "main",
+  "profile": "0.19",
+  "libraries": [
+    "../src/mncs_commons/mesh",
+    "../programs"
+  ],
+  "environment_keys": [],
+  "required_capabilities": []
+}

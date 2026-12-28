@@ -9,6 +9,7 @@ Declared capabilities (declarations do not establish execution health):
 
 - `family-architecture/1` — coordination-model (experimental)
 - `family-change/1` — coordination-contract (experimental)
+- `mncs-commons.family-remediation/1` — native-remediation-policy (experimental)
 - `mncs-commons.provider-provenance/1` — native-content-provenance-law (experimental)
 - `pressure-registry/1` — development-pressure-coordination (experimental)
 - `record-store-api/0.5.0.dev1` — protocol (experimental)
@@ -277,3 +278,22 @@ WorkRequest
 
 No participant receives execution permission by publishing. See
 [`docs/AGENT_PARTICIPATION.md`](docs/AGENT_PARTICIPATION.md) for the vendor-neutral adoption path.
+
+## Classifying family changes
+
+The read-only `family-change/1` application classifies one observed consumer.
+It takes eight single digits in order. Supply drift, compatibility, repair,
+occupancy, semantic choice, known operations, available provider and known
+verification. Boolean facts use 0 or 1. Repair uses 0 for none, 1 for applied
+with unknown verification, 2 for failure and 3 for success.
+
+```sh
+mncs-gen10 run-app apps/family-change.json --no-cache --library ../mncs-stdlib/library --step-budget 20000000 -- 1 1 0 0 0 1 1 1
+mncs-gen10 test tests/native/family_classifier_tests.mncs --library programs --library src/mncs_commons/mesh --library ../mncs-test/native --library ../mncs-stdlib/library --no-elaboration-cache --step-budget 20000000
+```
+
+The example returns class 1 in `mncs.consumer-class/1`. Classes 0 through 7
+are current, reconcilable, semantic decision required, occupied, pending
+verification, blocked, unknown and incompatible. Invalid facts exit 2.
+The caller supplies the observations. The application has no authority to
+collect observations, apply repairs or publish a family change.

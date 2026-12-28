@@ -1,0 +1,26 @@
+mncs 0.19;
+module mncs.commons.tests.family_classifier;
+use mncs.test.assertions;
+use mncs.test.suite;
+use mncs.commons.family.classifier.v1 as cli;
+use mncs.commons.family.change.v1 as law;
+
+test reject_ambiguous_or_out_of_range_facts() -> (result: TestResult) {
+    let ok: bool = cli.fact([], 1) == 9 && cli.fact([48, 49], 1) == 9
+        && cli.fact([47], 1) == 9 && cli.fact([50], 1) == 9
+        && cli.fact([51], 3) == 3 && cli.fact([52], 3) == 9;
+    return from_assertion(equals_bool(true, ok, 99202));
+}
+
+test consumer_verdicts_preserve_precedence() -> (result: TestResult) {
+    let codes: [u64; up_to 32] = law.classify_consumers([
+        [0,0,0,1,1,0,0,0], [1,1,0,0,0,1,1,1],
+        [1,1,2,1,0,1,1,1], [1,1,0,1,0,1,1,1],
+        [1,1,1,0,0,1,1,1], [1,1,0,0,0,1,0,1],
+        [1,1,0,0,0,1,1,0], [1,0,0,0,0,1,1,1]
+    ]);
+    iterate i over codes carrying ok: bool = true {
+        next ok = ok && codes[i] == i;
+    }
+    return from_assertion(equals_bool(true, ok && codes.len == 8, 99203));
+}

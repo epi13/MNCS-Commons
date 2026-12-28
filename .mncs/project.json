@@ -208,9 +208,27 @@
         "kind": "coordination-contract",
         "stability": "experimental",
         "fingerprint_sources": [
-          "src/mncs_commons/family_change.py",
-          "src/mncs_commons/mesh/mncs/commons/family/change.mncs"
-        ]
+          "src/mncs_commons/mesh/mncs/commons/family/change.mncs",
+          "programs/mncs/commons/family/classifier.mncs",
+          "apps/family-change.json"
+        ],
+        "effects": [
+          "read"
+        ],
+        "invocation": {
+          "kind": "binary",
+          "name": "mncs-gen10",
+          "fixed_argv": [
+            "run-app",
+            "apps/family-change.json",
+            "--no-cache",
+            "--library",
+            "../mncs-stdlib/library",
+            "--step-budget",
+            "20000000",
+            "--"
+          ]
+        }
       },
       {
         "contract": "mncs-commons.family-remediation",

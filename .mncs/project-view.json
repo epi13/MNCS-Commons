@@ -33,11 +33,50 @@
     },
     {
       "contract": "family-change",
-      "fingerprint_sources": [
-        "src/mncs_commons/family_change.py",
-        "src/mncs_commons/mesh/mncs/commons/family/change.mncs"
+      "effects": [
+        "read"
       ],
+      "fingerprint_sources": [
+        "src/mncs_commons/mesh/mncs/commons/family/change.mncs",
+        "programs/mncs/commons/family/classifier.mncs",
+        "apps/family-change.json"
+      ],
+      "invocation": {
+        "fixed_argv": [
+          "run-app",
+          "apps/family-change.json",
+          "--no-cache",
+          "--library",
+          "../mncs-stdlib/library",
+          "--step-budget",
+          "20000000",
+          "--"
+        ],
+        "kind": "binary",
+        "name": "mncs-gen10"
+      },
       "kind": "coordination-contract",
+      "stability": "experimental",
+      "version": "1"
+    },
+    {
+      "contract": "mncs-commons.family-remediation",
+      "effects": [
+        "read"
+      ],
+      "fingerprint_sources": [
+        "src/mncs_commons/mesh/mncs/commons/family/remediation/v1.mncs"
+      ],
+      "kind": "native-remediation-policy",
+      "native_policy": {
+        "functions": [
+          "classify_repair",
+          "classify_stop",
+          "classify_residual"
+        ],
+        "module": "mncs.commons.family.remediation.v1",
+        "source": "src/mncs_commons/mesh/mncs/commons/family/remediation/v1.mncs"
+      },
       "stability": "experimental",
       "version": "1"
     },
@@ -78,7 +117,7 @@
   "purpose": "Commons owns family coordination, institutional-memory records, architecture/convergence facts, and pressure lifecycle; it does not own sibling application semantics.",
   "repository": "mncs-commons",
   "schema_version": "mncs.project-view/1",
-  "source_identity": "sha256:55e2c3d321bc0ada5bfd8baf541ced17becf0327c1162bc089f75fb67dc81b72",
+  "source_identity": "sha256:e6da7312a74f7adcddf79cefe553eade96215e42c5daf942276ed2adfc225971",
   "structure": {
     "layout": "mncs.repository-layout/1",
     "surfaces": [

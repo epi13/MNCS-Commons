@@ -1,0 +1,34 @@
+mncs 0.19;
+
+// A read-only transport for a single ordered family observation. It has no
+// filesystem or process capabilities. ConsumerClass belongs to Commons.
+module mncs.commons.family.classifier.v1;
+use mncs.std.application.v1 as app;
+use mncs.commons.family.change.v1 as law;
+
+fn fact(raw: [byte; up_to 1024], limit: u64) -> (result: u64) {
+    if raw.len != 1 { return 9; }
+    if raw[0] < 48 { return 9; }
+    let n: u64 = (raw[0] as u64) - 48;
+    return select(n <= limit, n, 9);
+}
+
+fn invalid() -> (result: app.ApplicationExit) {
+    // {"error":"invalid_family_facts"}
+    return app.ApplicationExit { stdout: [123, 34, 101, 114, 114, 111, 114, 34, 58, 34, 105, 110, 118, 97, 108, 105, 100, 95, 102, 97, 109, 105, 108, 121, 95, 102, 97, 99, 116, 115, 34, 125, 10], stderr: [], exit_code: 2 };
+}
+
+fn main(ctx: app.ApplicationContext) -> (result: app.ApplicationExit) {
+    if ctx.argv_count != 8 { return invalid(); }
+    iterate i up_to 8 carrying facts: [u64; 8] = [0; 8] {
+        next facts = replace(facts, i, fact(ctx.argv[i], select(i == 2, 3, 1)));
+    }
+    iterate j over facts carrying valid: bool = true {
+        next valid = valid && facts[j] != 9;
+    }
+    if !valid { return invalid(); }
+    let code: u64 = law.class_code(law.classify_consumer(
+        facts[0], facts[1], facts[2], facts[3], facts[4], facts[5], facts[6], facts[7]));
+    // {"schema_version":"mncs.consumer-class/1","class":N}
+    return app.success([123, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 34, 109, 110, 99, 115, 46, 99, 111, 110, 115, 117, 109, 101, 114, 45, 99, 108, 97, 115, 115, 47, 49, 34, 44, 34, 99, 108, 97, 115, 115, 34, 58, (48 +% code) as byte, 125, 10]);
+}
