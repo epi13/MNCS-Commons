@@ -1,0 +1,35 @@
+{
+  "compiler": "a0ea8865e7ab3d088d69b6d4bdb9beeea74b852c",
+  "selectionBaseline": "6eb72bd2f13a86f4312e326df5fc029dee0641ce",
+  "summary": "All eight normal traversal formulas matched 18 reference budget boundaries. Ten further budgets were predicted before execution by the MNCS comparison model. The maximum 32 by 256 byte membership case returned at 90823 steps and exhausted at 90822. These checks cover reference steps and leave general source resource costs UNKNOWN.",
+  "stepReportSha256": "9b36e663caf560d6d1788fe48f6f3bacb90341703376aa44bfc6988cc0ad219d",
+  "localPerTrip": {
+    "advance_pressure_lifecycle": 11,
+    "bytes_equal": 11,
+    "contains_repository": 10,
+    "pressure_lifecycle_projection": 8,
+    "profile_matches": 11,
+    "query_pressure_rows": 13,
+    "query_pressure_view": 13,
+    "severity_matches": 12
+  },
+  "columns": [
+    "function",
+    "inputLength",
+    "keyLength",
+    "result",
+    "steps"
+  ],
+  "predictions": [
+    "bytes_equal 0 256 False 6",
+    "bytes_equal 256 0 False 6",
+    "bytes_equal 256 256 False 2828",
+    "bytes_equal 3 3 False 45",
+    "contains_repository 0 0 False 7",
+    "contains_repository 4 1 True 105",
+    "contains_repository 4 1 True 105",
+    "contains_repository 2 1 False 56",
+    "contains_repository 32 256 True 90823",
+    "contains_repository 32 256 False 519"
+  ]
+}

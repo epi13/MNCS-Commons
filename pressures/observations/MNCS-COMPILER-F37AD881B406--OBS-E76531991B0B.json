@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:4f046d17e8fb5cea47b9e5a5082fd2d4797067e06562cb5567e828b981282385",
+  "evidence": [
+    {
+      "id": "pressure-costs-a0ea886",
+      "kind": "verification",
+      "ref": "evidence/gen10-pressure-costs-a0ea886.json",
+      "status": "PASS",
+      "summary": "All eight normal traversal formulas matched 18 reference budget boundaries. Ten further budgets were predicted before execution by the MNCS comparison model. The maximum 32 by 256 byte membership case returned at 90823 steps and exhausted at 90822. These checks cover reference steps and leave general source resource costs UNKNOWN."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-E76531991B0B",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T14:26:29Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/sequence_steps.mncs",
+    "repository": "mncs-compiler",
+    "revision": "a0ea8865e7ab3d088d69b6d4bdb9beeea74b852c"
+  },
+  "summary": "All eight normal traversal formulas matched 18 reference budget boundaries. Ten further budgets were predicted before execution by the MNCS comparison model. The maximum 32 by 256 byte membership case returned at 90823 steps and exhausted at 90822. These checks cover reference steps and leave general source resource costs UNKNOWN.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

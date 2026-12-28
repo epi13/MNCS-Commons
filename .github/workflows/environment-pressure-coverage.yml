@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs'
+      - 'evidence/gen10-pressure-costs-a0ea886.json'
       - 'evidence/gen10-pressure-selections-6eb72bd.json'
       - 'pressures/records/**'
       - 'pressures/views/by-repository.json'
@@ -130,7 +131,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: epi13/mncs-compiler
-          ref: 6eb72bd2f13a86f4312e326df5fc029dee0641ce
+          ref: a0ea8865e7ab3d088d69b6d4bdb9beeea74b852c
           path: compiler
           persist-credentials: false
           sparse-checkout: |
@@ -192,7 +193,8 @@ jobs:
 
           evidence = json.loads(Path('evidence/gen10-pressure-selections-6eb72bd.json').read_bytes())
           revision = subprocess.check_output(['git', '-C', 'compiler', 'rev-parse', 'HEAD'], text=True).strip()
-          if revision != evidence['compiler']:
+          costs = json.loads(Path('evidence/gen10-pressure-costs-a0ea886.json').read_bytes())
+          if revision != costs['compiler'] or costs['selectionBaseline'] != evidence['compiler']:
               raise ValueError('compiler revision changed')
           # The object was measured on Fedora. Only its receipt is pinned here.
           receipt = Path('compiler/evidence/gen10-native/commons-llvm-selections.json').read_bytes()
@@ -212,6 +214,26 @@ jobs:
               raise ValueError('LLVM selections do not cover the recorded machine intents')
           print('Verified', len(subjects), 'LLVM selections with', len(pending), 'open source obligations')
           PY
+      - name: Verify normal traversal and nested comparison budgets
+        if: always() && !cancelled() && steps.runtime.outcome == 'success'
+        run: |
+          set -eo pipefail
+          cli=bootstrap/target/debug/mncs
+          src=src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs
+          python3 compiler/bootstrap/gen10/check_iteration_steps.py "$cli" "$src" > pressure-costs.json
+          python3 compiler/bootstrap/gen10/check_sequence_steps.py "$cli" "$src" > pressure-predictions.txt
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+
+          costs = json.loads(Path('evidence/gen10-pressure-costs-a0ea886.json').read_bytes())
+          steps = Path('pressure-costs.json').read_bytes()
+          if (hashlib.sha256(steps).hexdigest() != costs['stepReportSha256']
+                  or steps != Path('compiler/evidence/gen10-native/commons-iteration-steps.json').read_bytes()
+                  or costs['localPerTrip'] != {k: v['perTrip'] for k, v in json.loads(steps)['loops'].items()}
+                  or Path('pressure-predictions.txt').read_text().splitlines() != costs['predictions']):
+              raise ValueError('reference step evidence changed')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -223,4 +245,6 @@ jobs:
             pressure-plan.json
             pressure-obligations.json
             pressure-llvm.json
+            pressure-costs.json
+            pressure-predictions.txt
           if-no-files-found: error
