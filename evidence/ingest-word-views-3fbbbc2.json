@@ -1,0 +1,1277 @@
+{
+  "summary": "Ingest now passes bounded words into classifiers and slices plural stems directly. No staging in the classifier path. Generated C11 packs the adjusted original base and length. Five backends returned all eight expected results. All seven vocabulary bounds obligations passed. Four exact iteration costs and four machine intents remain UNKNOWN. No allocation claim for other backends or discontiguous input.",
+  "compiler": "bb9191176e04eac3d65072de47ce96524fd521b3",
+  "ingest": "3fbbbc23a802e20c0ddbf53f53be2e39544b634f",
+  "source": "mncs 0.19;\nmodule ingest.replay;\nuse mncs.ingest.vocab as vocab;\nfn object(text: [byte; up_to 64], start: u64, size: u64) -> (result: i64) {\n    return vocab.classify_object(vocab.word_view(text, start, size));\n}\n",
+  "corpus": {
+    "schema_version": "0.1",
+    "name": "ingest-view",
+    "cases": [
+      {
+        "id": "word0",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 65
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 80
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 83
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 121
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 1,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 6,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word1",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 65
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 80
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 83
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 121
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 1,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 7,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word2",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 65
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 80
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 83
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 121
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 1,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 5,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word3",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": []
+              }
+            },
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word4",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 97
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 6,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word5",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 97
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 18446744073709551615,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 6,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word6",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 120
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 97
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 59,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 5,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 1,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "word7",
+        "request": {
+          "schema_version": "0.1",
+          "target": {
+            "module": "ingest.replay",
+            "function": "object"
+          },
+          "arguments": [
+            {
+              "sequence": {
+                "values": [
+                  {
+                    "byte": {
+                      "value": 97
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 112
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 108
+                    }
+                  },
+                  {
+                    "byte": {
+                      "value": 101
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "integer": {
+                "value": 5,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            },
+            {
+              "integer": {
+                "value": 0,
+                "type": {
+                  "bits": 64,
+                  "signed": false
+                }
+              }
+            }
+          ],
+          "step_budget": 65536
+        },
+        "expected": [
+          {
+            "integer": {
+              "value": 0,
+              "type": {
+                "bits": 64,
+                "signed": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "backends": {
+    "mncs-c11": {
+      "sha256": "bb633058ad7171aef9487ead704893c1ec40f9b07cdd170e8e0d36847fe939d5",
+      "experiment": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ],
+      "matched": 8
+    },
+    "mncs-llvm-ir": {
+      "sha256": "e968add840be69d5bfb72d17a4ba355936f20aeb1e863a8e93a2a2ff7d89ccf8",
+      "experiment": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ],
+      "matched": 8
+    },
+    "mncs-portable-wasm-mvp": {
+      "sha256": "b3dc2381c58e8c8cdda094d62a2b45ce658d32b6e242fafa3e408974263c6fa5",
+      "experiment": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ],
+      "matched": 8
+    },
+    "mncs-cranelift": {
+      "sha256": "34675e232a169318bfc6d6712ec7aa70372de7add6b135d2cf85e0d2ae9688a0",
+      "experiment": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ],
+      "matched": 8
+    },
+    "mncs-research-bytecode": {
+      "sha256": "920545a7391adb3f77cb23d462ed319569a9b4153f5452ce0c5e91752e88e57a",
+      "experiment": "UNKNOWN",
+      "unresolved": [
+        "compilation retained required unresolved obligations"
+      ],
+      "matched": 8
+    }
+  },
+  "c11DescriptorAssignments": [
+    "v24 = (uint64_t)(uint32_t)((uint64_t)(uint32_t)(v0) + v23 * 8u) | (((uint64_t)(v19 - v23)) << 32);",
+    "v38 = (uint64_t)(uint32_t)((uint64_t)(uint32_t)(v0) + v37 * 8u) | (((uint64_t)(v19 - v37)) << 32);",
+    "v10 = (uint64_t)(uint32_t)((uint64_t)(uint32_t)(v0) + v8 * 8u) | (((uint64_t)(v9 - v8)) << 32);",
+    "v11 = (uint64_t)(uint32_t)((uint64_t)(uint32_t)(v0) + v1 * 8u) | (((uint64_t)(v3 - v1)) << 32);"
+  ],
+  "suites": {
+    "streaming_csv_frames_manifest_tests.mncs": 1,
+    "provenance_unknown_malformed_tests.mncs": 1,
+    "convergence_and_separation_tests.mncs": 1,
+    "consumer_and_authority_tests.mncs": 1,
+    "word_views.mncs": 2
+  },
+  "bounds": [
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:a93eb23c2531c03c6565f87acd35e9ad9882e9cde67b9c3039ece9d4880bbd0c",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b3::%24mncs%24elem%248",
+      "requirement": "mncs:0.2:requirement:sequence-index-bounds:a93eb23c2531c03c6565f87acd35e9ad9882e9cde67b9c3039ece9d4880bbd0c",
+      "status": "PASS",
+      "method": "language-guarded-sequence-range",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b4",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b5",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b6",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b7",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b8",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::b9",
+        "mncs:0.2:block:mncs.ingest.vocab::is_entity_word::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::is_entity_word",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b1::%24mncs%24b%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b3::%24mncs%24b%2413",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b3::%24mncs%24c%2411",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b3::%24mncs%24c%247",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b3::%24mncs%24elem%248",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b3::%24mncs%24v%2412",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b4::%24mncs%24b%2415",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b6::%24mncs%24b%2417",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b6::%24mncs%24iteration_domain_len%2416",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b7::%24mncs%24iteration_has_attempt%2421",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b7::%24mncs%24iteration_zero%2420",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24b%2431",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24b%2432",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24b%2434",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24c%2424",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24c%2429",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24iteration_decrement%2436",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24iteration_index%2423",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24iteration_one%2435",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24sel%2433",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24v%2425",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::b8::%24mncs%24v%2430",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::entry::%24mncs%24b%245",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::entry::%24mncs%24c%241",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::entry::%24mncs%24c%243",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::entry::%24mncs%24seqlen%240",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::entry::%24mncs%24v%242",
+        "mncs:0.2:operation:mncs.ingest.vocab::is_entity_word::entry::%24mncs%24v%244"
+      ],
+      "freshness": "current",
+      "fallback": null
+    },
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:db000808a40cf4d240de94a15d4b259ff7a90f7ab05b1d7c780b1824e35bde10",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::first_byte::b3::%24mncs%24elem%246",
+      "requirement": "mncs:0.2:requirement:sequence-index-bounds:db000808a40cf4d240de94a15d4b259ff7a90f7ab05b1d7c780b1824e35bde10",
+      "status": "PASS",
+      "method": "language-guarded-sequence-range",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::first_byte::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::first_byte::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::first_byte::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::first_byte::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::first_byte",
+        "mncs:0.2:operation:mncs.ingest.vocab::first_byte::b1::%24mncs%24c%243",
+        "mncs:0.2:operation:mncs.ingest.vocab::first_byte::b3::%24mncs%24c%245",
+        "mncs:0.2:operation:mncs.ingest.vocab::first_byte::b3::%24mncs%24elem%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::first_byte::entry::%24mncs%24c%241",
+        "mncs:0.2:operation:mncs.ingest.vocab::first_byte::entry::%24mncs%24seqlen%240",
+        "mncs:0.2:operation:mncs.ingest.vocab::first_byte::entry::%24mncs%24v%242"
+      ],
+      "freshness": "current",
+      "fallback": null
+    },
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:sequence-index-bounds:ecdf1770f17d7a75163acc51691538750246f8d71fef7360ffb6501a16ca1201",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24elem%2416",
+      "requirement": "mncs:0.2:requirement:sequence-index-bounds:ecdf1770f17d7a75163acc51691538750246f8d71fef7360ffb6501a16ca1201",
+      "status": "PASS",
+      "method": "language-guarded-sequence-range",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b10",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b11",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b12",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b13",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b14",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b15",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b4",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b5",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b6",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b7",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b8",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b9",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::classify_object",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24b%2440",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24b%2443",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2432",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2435",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2438",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2441",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24v%2442",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b3::%24mncs%24c%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24b%2413",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24c%2411",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24c%249",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24v%2410",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24v%2412",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24b%2427",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24b%2430",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2414",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2417",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2419",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2422",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2425",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2428",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24elem%2416",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2415",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2418",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2429",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::entry::%24mncs%24c%242",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::entry::%24mncs%24seqlen%240"
+      ],
+      "freshness": "current",
+      "fallback": null
+    },
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:view-range-valid:22f361f2bee21413809a5113e53e3f3ee44d25cb3e31f24d814cde9faf5172fb",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24view%2423",
+      "requirement": "mncs:0.2:requirement:view-range-valid:22f361f2bee21413809a5113e53e3f3ee44d25cb3e31f24d814cde9faf5172fb",
+      "status": "PASS",
+      "method": "language-proven-view-span",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b10",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b11",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b12",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b13",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b14",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b15",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b4",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b5",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b6",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b7",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b8",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b9",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::classify_object",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24b%2440",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24b%2443",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2432",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2435",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2438",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2441",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24v%2442",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b3::%24mncs%24c%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24b%2413",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24c%2411",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24c%249",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24v%2410",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24v%2412",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24b%2427",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24b%2430",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2414",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2417",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2419",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2422",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2425",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2428",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2415",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2418",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2429",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24view%2423",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::entry::%24mncs%24c%242",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::entry::%24mncs%24seqlen%240"
+      ],
+      "freshness": "current",
+      "fallback": null
+    },
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:view-range-valid:3f95a27b692e926e7a8679dfb3da2421f333c52efd2637abac60926ddeaeb06a",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24view%2436",
+      "requirement": "mncs:0.2:requirement:view-range-valid:3f95a27b692e926e7a8679dfb3da2421f333c52efd2637abac60926ddeaeb06a",
+      "status": "PASS",
+      "method": "language-proven-view-span",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b10",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b11",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b12",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b13",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b14",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b15",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b4",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b5",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b6",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b7",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b8",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::b9",
+        "mncs:0.2:block:mncs.ingest.vocab::classify_object::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::classify_object",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24b%2440",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24b%2443",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2432",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2435",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2438",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24c%2441",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24v%2442",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b12::%24mncs%24view%2436",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b3::%24mncs%24c%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24b%2413",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24c%2411",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24c%249",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24v%2410",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b6::%24mncs%24v%2412",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24b%2427",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24b%2430",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2414",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2417",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2419",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2422",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2425",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24c%2428",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2415",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2418",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::b7::%24mncs%24v%2429",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::entry::%24mncs%24c%242",
+        "mncs:0.2:operation:mncs.ingest.vocab::classify_object::entry::%24mncs%24seqlen%240"
+      ],
+      "freshness": "current",
+      "fallback": null
+    },
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:view-range-valid:8d08b9d7a2f3a65a75c0c983b7ce555cc2532c994e7586255c00487f5ae6dd4f",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::word_view::b3::%24mncs%24view%248",
+      "requirement": "mncs:0.2:requirement:view-range-valid:8d08b9d7a2f3a65a75c0c983b7ce555cc2532c994e7586255c00487f5ae6dd4f",
+      "status": "PASS",
+      "method": "language-proven-view-span",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::word_view",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::b1::%24mncs%24c%245",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::b1::%24mncs%24c%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::b3::%24mncs%24view%248",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24b%244",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24seqlen%242",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24v%240",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24v%241",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24v%243"
+      ],
+      "freshness": "current",
+      "fallback": null
+    },
+    {
+      "schema_version": "0.2",
+      "identity": "mncs:0.2:obligation:body:view-range-valid:d4ed525ddcb2da562b118242c90f80ae8e391489c469adb8185d5c84b8b6150e",
+      "subject": "mncs:0.2:operation:mncs.ingest.vocab::word_view::b1::%24mncs%24view%247",
+      "requirement": "mncs:0.2:requirement:view-range-valid:d4ed525ddcb2da562b118242c90f80ae8e391489c469adb8185d5c84b8b6150e",
+      "status": "PASS",
+      "method": "language-proven-view-span",
+      "assumptions": [],
+      "dependencies": [
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::b1",
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::b2",
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::b3",
+        "mncs:0.2:block:mncs.ingest.vocab::word_view::entry",
+        "mncs:0.2:function:mncs.ingest.vocab::word_view",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::b1::%24mncs%24c%245",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::b1::%24mncs%24c%246",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::b1::%24mncs%24view%247",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24b%244",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24seqlen%242",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24v%240",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24v%241",
+        "mncs:0.2:operation:mncs.ingest.vocab::word_view::entry::%24mncs%24v%243"
+      ],
+      "freshness": "current",
+      "fallback": null
+    }
+  ],
+  "remaining": [
+    "mncs:0.2:obligation:body:iteration-exact-resource-cost:7f47f6ce6f831a3eb7bb6c58819c2ef970c7ae27a1f6d4a51d57170593554dd0",
+    "mncs:0.2:obligation:body:iteration-exact-resource-cost:afed476685141aeb854f8506c2e4aac515b742ef3d2607173d6d2abe8ff41b80",
+    "mncs:0.2:obligation:body:iteration-exact-resource-cost:d18784ed4d500112464f49a54197da049565c6c7d44fa41ee157798012b3300b",
+    "mncs:0.2:obligation:body:iteration-exact-resource-cost:d6a47cf79584d0dc32820ca212efdc60bd0def70288ccd69fcd558e3625a5231",
+    "mncs:0.2:obligation:body:machine-intent:2bb3f72a2a3d2122b6c88782f5c770092555f1e27e2efab62911fb47c900aa49",
+    "mncs:0.2:obligation:body:machine-intent:a1d82ff32b430a76bdebbac16afb9d3b2b48d5ed849a3299925ab4ec59615923",
+    "mncs:0.2:obligation:body:machine-intent:b4df6d4c42e0254d917b179f0031268d4a3b4a7a7900748e1cc32b827ca67b91",
+    "mncs:0.2:obligation:body:machine-intent:b97a08a171fbb124c3b7828f01786245bcc7cdeaaf1097042eb3f900427aec1d"
+  ],
+  "replay": "Set MNCS_LIBRARY_PATH to the Ingest language directory. Save source as slice.mncs and corpus as corpus.json. Run mncs experiment run slice.mncs --backend BACKEND --corpus corpus.json --output-dir OUT for each named backend. Run mncs obligations on language/mncs/ingest/vocab.mncs."
+}

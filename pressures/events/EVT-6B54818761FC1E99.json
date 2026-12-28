@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:95d77dea173f93ed40aeff83eb8872e4b663516d0e0e76322e2cf754b2532590",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-438BF5EE1996--OBS-6AE5A6A0941C"
+  ],
+  "from": "confirmed",
+  "id": "EVT-6B54818761FC1E99",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:40:21Z",
+  "pressureId": "MNCS-LANG-438BF5EE1996",
+  "previousEvent": "EVT-B88A2B78AEE51210",
+  "reason": "Require bounded view-to-view slicing without staging word bytes.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

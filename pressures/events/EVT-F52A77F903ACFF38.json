@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:bb743cc0cb7570bfa4af24a5bd930bdc967227a35f7ceab6201ad9bba2921f0f",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-438BF5EE1996--OBS-6AE5A6A0941C"
+  ],
+  "from": "accepted",
+  "id": "EVT-F52A77F903ACFF38",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:40:24Z",
+  "pressureId": "MNCS-LANG-438BF5EE1996",
+  "previousEvent": "EVT-6B54818761FC1E99",
+  "reason": "Migrate the vocabulary classifiers and prove dynamic index and endpoint guards.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

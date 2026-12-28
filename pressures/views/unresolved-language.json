@@ -962,41 +962,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-ingest"
-      ],
-      "capability": "legacy.ingest-p-002",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "type-system.views",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-438BF5EE1996",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-438BF5EE1996--OBS-6AE5A6A0941C",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-ingest",
-        "summary": "Current Profile 0.18 supplies part of this boundary, but the narrower remaining gap is still real: No arbitrary view sub-slicing (partially relieved by 0.14)."
-      },
-      "reporters": [
-        "mncs-ingest"
-      ],
-      "revalidationRequired": true,
-      "severity": "blocker",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No arbitrary view sub-slicing (partially relieved by 0.14)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-002",
@@ -3684,7 +3649,7 @@
       "BACKEND_ONLY": 5,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 12,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 31,
+      "PARTIALLY_RESOLVED": 30,
       "STILL_REPRODUCES": 26,
       "UNRECONCILED": 13
     },

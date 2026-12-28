@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-ingest",
+  "contentDigest": "sha256:1917e40df4d84097e23a2060b03ddabf9319fceabb20bd1074bbe16fb8da69a4",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-438BF5EE1996--OBS-A15DA0AC523C"
+  ],
+  "from": "verifying",
+  "id": "EVT-265A163D609FBDBB",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:40:33Z",
+  "pressureId": "MNCS-LANG-438BF5EE1996",
+  "previousEvent": "EVT-76D7F88FA2D29DEC",
+  "reason": "Ingest now passes bounded words into classifiers and slices plural stems directly. No staging in the classifier path. Generated C11 packs the adjusted original base and length. Five backends returned all eight expected results. All seven vocabulary bounds obligations passed. Four exact iteration costs and four machine intents remain UNKNOWN. No allocation claim for other backends or discontiguous input.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

@@ -1,0 +1,41 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "bb9191176e04eac3d65072de47ce96524fd521b3"
+  },
+  "contentDigest": "sha256:cc3da13719fb52e056da3e9d5539c2b8344c763d3708507e9c286da4b7521b4b",
+  "evidence": [
+    {
+      "id": "ingest-views-3fbbbc2",
+      "kind": "verification",
+      "ref": "evidence/ingest-word-views-3fbbbc2.json",
+      "status": "PASS",
+      "summary": "Ingest now passes bounded words into classifiers and slices plural stems directly. No staging in the classifier path. Generated C11 packs the adjusted original base and length. Five backends returned all eight expected results. All seven vocabulary bounds obligations passed. Four exact iteration costs and four machine intents remain UNKNOWN. No allocation claim for other backends or discontiguous input."
+    }
+  ],
+  "id": "MNCS-LANG-438BF5EE1996--OBS-A15DA0AC523C",
+  "kind": "verification",
+  "languageProfile": "0.19",
+  "metadata": {
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T15:40:31Z",
+  "pressureId": "MNCS-LANG-438BF5EE1996",
+  "repository": "mncs-ingest",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "language/mncs/ingest/vocab.mncs",
+    "repository": "mncs-ingest",
+    "revision": "3fbbbc23a802e20c0ddbf53f53be2e39544b634f"
+  },
+  "summary": "Ingest now passes bounded words into classifiers and slices plural stems directly. No staging in the classifier path. Generated C11 packs the adjusted original base and length. Five backends returned all eight expected results. All seven vocabulary bounds obligations passed. Four exact iteration costs and four machine intents remain UNKNOWN. No allocation claim for other backends or discontiguous input.",
+  "version": "1",
+  "workaround": {
+    "removed": true
+  }
+}

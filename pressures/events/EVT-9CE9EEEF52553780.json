@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:379f1545e94631615117ef2a4c8b4cacdc082532b50257eb28c542491df7c4f6",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-438BF5EE1996--OBS-6AE5A6A0941C"
+  ],
+  "from": "implementing",
+  "id": "EVT-9CE9EEEF52553780",
+  "implementation": {
+    "ref": "mncs-compiler@bb9191176e04eac3d65072de47ce96524fd521b3"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:40:27Z",
+  "pressureId": "MNCS-LANG-438BF5EE1996",
+  "previousEvent": "EVT-F52A77F903ACFF38",
+  "reason": "Profile 0.19 supports direct sub-slicing. Compiler bb91911 proves the Ingest guards.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

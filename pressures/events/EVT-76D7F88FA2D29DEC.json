@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:019653acafa2682c98ca4f809c57271e89caf1368c4b6082880d078b9a576f05",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-438BF5EE1996--OBS-6AE5A6A0941C"
+  ],
+  "from": "available",
+  "id": "EVT-76D7F88FA2D29DEC",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:40:30Z",
+  "pressureId": "MNCS-LANG-438BF5EE1996",
+  "previousEvent": "EVT-9CE9EEEF52553780",
+  "reason": "Replay Ingest and inspect emitted C11 view descriptors.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "verifying",
+  "version": "1"
+}

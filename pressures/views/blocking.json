@@ -176,7 +176,7 @@
       ],
       "capability": "legacy.ingest-p-002",
       "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "type-system.views",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-438BF5EE1996",
@@ -190,18 +190,18 @@
       "reporters": [
         "mncs-ingest"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "blocker",
-      "status": "confirmed",
+      "status": "resolved",
       "target": "language",
       "title": "No arbitrary view sub-slicing (partially relieved by 0.14)",
-      "unresolved": true,
+      "unresolved": false,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "ready",
       "verificationSummary": {
         "affected": 1,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },
