@@ -1,0 +1,38 @@
+{
+  "compiler": "2d14e76d0ce3794bf919b0e6dbdd799e793ea596",
+  "command": "python3 tools/check_seeded_project.py",
+  "platform": "Linux x86_64",
+  "probeBuild": "evidence/gen10-cranelift-retention-a2e138f.json",
+  "probeSha256": "41e2580a54e017bc7cac0ec61cb9580794960b19a64d91245cceaa1e02dbc0bb",
+  "summary": "A single Cranelift Project session retained compile_project<1024,1024> across three requests. Complete returned bytes matched the reference interpreter for a standalone module, imported call and missing dependency diagnostic.",
+  "statuses": [
+    {
+      "backend": "cranelift",
+      "compact_encoding_supported": true,
+      "modules": 1,
+      "retained_by_module": {
+        "mncs.compiler.project.v1": true
+      },
+      "retained_sessions": 1
+    },
+    {
+      "backend": null,
+      "compact_encoding_supported": true,
+      "modules": 0,
+      "retained_by_module": {},
+      "retained_sessions": 0
+    }
+  ],
+  "returnedCanonicalJsonSha256": {
+    "cranelift": {
+      "single": "c2d4ff1d48bc9c19bb692d8ca9260e8aa1b1bba386374f13fb152a1006ae4b5e",
+      "import": "4f7f6fff5de349916b69a3b434aea8b9b2a9a9623e1988eb9ec9dc62a31cec21",
+      "missing": "52eb39522c25205a0c60f2f5997481c5c779a2e665ef932c52aa60e16d8a90a7"
+    },
+    "reference_interpreter": {
+      "single": "c2d4ff1d48bc9c19bb692d8ca9260e8aa1b1bba386374f13fb152a1006ae4b5e",
+      "import": "4f7f6fff5de349916b69a3b434aea8b9b2a9a9623e1988eb9ec9dc62a31cec21",
+      "missing": "52eb39522c25205a0c60f2f5997481c5c779a2e665ef932c52aa60e16d8a90a7"
+    }
+  }
+}

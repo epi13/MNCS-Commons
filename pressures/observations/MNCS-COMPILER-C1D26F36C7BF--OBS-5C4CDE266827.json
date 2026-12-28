@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:7691ca439291a58fc2fda7400947ea283f460bdcb6fa712b18ebece3444c5230",
+  "evidence": [
+    {
+      "id": "seeded-project-2d14e76",
+      "kind": "verification",
+      "ref": "evidence/gen10-seeded-project-2d14e76.json",
+      "status": "PASS",
+      "summary": "A single Cranelift Project session retained compile_project<1024,1024> across three requests. Complete returned bytes matched the reference interpreter for a standalone module, imported call and missing dependency diagnostic."
+    }
+  ],
+  "id": "MNCS-COMPILER-C1D26F36C7BF--OBS-5C4CDE266827",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:58:10Z",
+  "pressureId": "MNCS-COMPILER-C1D26F36C7BF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/check_seeded_project.py",
+    "repository": "mncs-compiler",
+    "revision": "2d14e76d0ce3794bf919b0e6dbdd799e793ea596"
+  },
+  "summary": "A single Cranelift Project session retained compile_project<1024,1024> across three requests. Complete returned bytes matched the reference interpreter for a standalone module, imported call and missing dependency diagnostic.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
