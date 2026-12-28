@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:e695d27b27af47a84c03fc8f175094bb521d536bb5508a4f3bec97f9432302d9",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-89053DBC555F--OBS-1E8D551BB69F",
+    "MNCS-COMPILER-89053DBC555F--OBS-73AF8DE59566"
+  ],
+  "from": "discovered",
+  "id": "EVT-339C99D19825D626",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:15:05Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "previousEvent": null,
+  "reason": "The original native producer failed the literal workload. The successor replay documents the corrected behavior.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "confirmed",
+  "version": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:b75095f869db231180ab71c6668060239f78c3b0b122b6457dc7539af0f18d54",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-89053DBC555F--OBS-1E8D551BB69F",
+    "MNCS-COMPILER-89053DBC555F--OBS-73AF8DE59566"
+  ],
+  "from": "confirmed",
+  "id": "EVT-86F7770AA5541781",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:15:08Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "previousEvent": "EVT-339C99D19825D626",
+  "reason": "Exact binary64 bits for nine literals including zero and execution of three VM scalar tests required on the native producer.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

@@ -1,0 +1,22 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:b6be1dd55f9b32cfa57b98c6c65c4d9b7349b235b2832c22eaa97ed54772649f",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-89053DBC555F--OBS-1E8D551BB69F",
+    "MNCS-COMPILER-89053DBC555F--OBS-73AF8DE59566"
+  ],
+  "from": "implementing",
+  "id": "EVT-C337C1DEB1293745",
+  "implementation": {
+    "ref": "mncs-compiler@9adfec91fba5a5a5d93ca5cee2c78f043baa3b2c"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:15:14Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "previousEvent": "EVT-C6DE60928EB307EE",
+  "reason": "Combined Linux x86-64 native producer and VM identities are recorded in the verification receipt.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

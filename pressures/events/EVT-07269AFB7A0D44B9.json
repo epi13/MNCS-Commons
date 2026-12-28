@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:8c1a61fd017e24e8c14df90da92696d65a12db0002c1e32d0ce4807ce72beaaf",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-89053DBC555F--OBS-1E8D551BB69F",
+    "MNCS-COMPILER-89053DBC555F--OBS-73AF8DE59566"
+  ],
+  "from": "verifying",
+  "id": "EVT-07269AFB7A0D44B9",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:15:20Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "previousEvent": "EVT-75A8F3BCF0B2EC98",
+  "reason": "Exact binary64 bits for nine literals including zero and execution of three VM scalar tests. Fresh Linux x86-64 replay matched the recorded results byte for byte.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

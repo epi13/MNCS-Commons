@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:1abf76c4686eff76999bd17908e1565a5c5526a7d25d6a98722bb7b924854a0c",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-EBDA960DD998--OBS-40721E35C3CB",
+    "MNCS-COMPILER-EBDA960DD998--OBS-D3219F2229C0"
+  ],
+  "from": "verifying",
+  "id": "EVT-8A2235F081BA6F6F",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:15:38Z",
+  "pressureId": "MNCS-COMPILER-EBDA960DD998",
+  "previousEvent": "EVT-6E1DFF3E90DB1ED6",
+  "reason": "Exact readback of 20 legal integer cases and refusal of 22 invalid cases before publication. Fresh Linux x86-64 replay matched the recorded results byte for byte.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

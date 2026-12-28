@@ -178,6 +178,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "native-binary64-literal-emission",
+      "classification": "UNRECONCILED",
+      "currentValidation": true,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-89053DBC555F",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": false,
+      "severity": "blocking",
+      "status": "resolved",
+      "target": "compiler",
+      "title": "Native Gen-10 compilation traps on nonzero binary64 literals",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-language"
       ],
@@ -267,6 +298,37 @@
       "status": "resolved",
       "target": "compiler",
       "title": "CP-0012",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "native-integer-literal-range",
+      "classification": "UNRECONCILED",
+      "currentValidation": true,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-EBDA960DD998",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": false,
+      "severity": "blocking",
+      "status": "resolved",
+      "target": "compiler",
+      "title": "Native compiler silently changes out-of-range integer literals",
       "unresolved": false,
       "valid": true,
       "verificationState": "ready",
@@ -1316,9 +1378,9 @@
     "classificationCounts": {
       "RESOLVED": 24,
       "STILL_REPRODUCES": 1,
-      "UNRECONCILED": 11
+      "UNRECONCILED": 13
     },
-    "unreconciled": 11
+    "unreconciled": 13
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "recently-resolved"

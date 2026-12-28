@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:629a189aee79f039074a0a4ef36bf57f97c68a81a18ba4cbe56ff9901245e0dc",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-EBDA960DD998--OBS-40721E35C3CB",
+    "MNCS-COMPILER-EBDA960DD998--OBS-D3219F2229C0"
+  ],
+  "from": "accepted",
+  "id": "EVT-B3B03E9B7C4AFF80",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T15:15:30Z",
+  "pressureId": "MNCS-COMPILER-EBDA960DD998",
+  "previousEvent": "EVT-732C16E6C4B0E99E",
+  "reason": "Check the literal producer against the original VM workload and boundary controls.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}
