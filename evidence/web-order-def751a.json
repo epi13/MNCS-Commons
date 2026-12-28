@@ -1,0 +1,84 @@
+{
+  "compiler": "def751a0bde770f71a2e318c7ab45fd409c5d280",
+  "web": "922b4bb4aa173c64e451314431895b5b4f240094",
+  "baselineCompiler": "79d66d68b322272a032e2052015b53b55cdf51ff",
+  "command": "mncs obligations src/web/<module>.mncs",
+  "summary": "Gen-10 proves three previously unresolved checked unsigned differences in Web query.key_eq, router.prefix_eq and router.param_match. All 15 index proofs remain current. Of 81 integer overflow obligations, 70 rely on explicit wrapping semantics and eight concern loop counters. 37 machine intent and eight resource cost obligations remain UNKNOWN. No runtime check removal claimed.",
+  "modules": {
+    "method": {
+      "changed": [],
+      "unresolved": {
+        "iteration-exact-resource-cost": 1,
+        "machine-intent": 4
+      },
+      "integerMethods": {
+        "language-explicit-Wrapping-semantics": 20,
+        "language-bounded-iteration-counter-decrement": 1
+      }
+    },
+    "query": {
+      "changed": [
+        {
+          "subject": "mncs:0.2:operation:web.query.v1::key_eq::b9::%24mncs%24v%2424",
+          "before": "UNKNOWN",
+          "after": "PASS",
+          "method": "language-ordered-unsigned-subtraction"
+        }
+      ],
+      "unresolved": {
+        "iteration-exact-resource-cost": 3,
+        "machine-intent": 14
+      },
+      "integerMethods": {
+        "language-bounded-iteration-counter-decrement": 3,
+        "language-ordered-unsigned-subtraction": 1,
+        "language-explicit-Wrapping-semantics": 22
+      }
+    },
+    "router": {
+      "changed": [
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::prefix_eq::b9::%24mncs%24v%2417",
+          "before": "UNKNOWN",
+          "after": "PASS",
+          "method": "language-ordered-unsigned-subtraction"
+        },
+        {
+          "subject": "mncs:0.2:operation:web.router.v1::param_match::b6::%24mncs%24v%2410",
+          "before": "UNKNOWN",
+          "after": "PASS",
+          "method": "language-ordered-unsigned-subtraction"
+        }
+      ],
+      "unresolved": {
+        "iteration-exact-resource-cost": 3,
+        "machine-intent": 15
+      },
+      "integerMethods": {
+        "language-explicit-Wrapping-semantics": 12,
+        "language-bounded-iteration-counter-decrement": 3,
+        "language-ordered-unsigned-subtraction": 2
+      }
+    },
+    "uri": {
+      "changed": [],
+      "unresolved": {
+        "iteration-exact-resource-cost": 1,
+        "machine-intent": 3
+      },
+      "integerMethods": {
+        "language-explicit-Wrapping-semantics": 9,
+        "language-bounded-iteration-counter-decrement": 1
+      }
+    },
+    "version": {
+      "changed": [],
+      "unresolved": {
+        "machine-intent": 1
+      },
+      "integerMethods": {
+        "language-explicit-Wrapping-semantics": 7
+      }
+    }
+  }
+}

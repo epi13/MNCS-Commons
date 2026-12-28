@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "def751a0bde770f71a2e318c7ab45fd409c5d280"
+  },
+  "contentDigest": "sha256:b7b6afb664a5bd52c7164bb593e56858033b3aaee7451bb05de4874c0f69ac35",
+  "evidence": [
+    {
+      "id": "web-order-def751a",
+      "kind": "compiler-obligations",
+      "ref": "evidence/web-order-def751a.json",
+      "status": "PASS",
+      "summary": "Gen-10 proves three previously unresolved checked unsigned differences in Web query.key_eq, router.prefix_eq and router.param_match. All 15 index proofs remain current. Of 81 integer overflow obligations, 70 rely on explicit wrapping semantics and eight concern loop counters. 37 machine intent and eight resource cost obligations remain UNKNOWN. No runtime check removal claimed."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-779B08A8B0C2",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T18:16:02Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-web",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-web",
+    "revision": "922b4bb4aa173c64e451314431895b5b4f240094"
+  },
+  "summary": "Gen-10 proves three previously unresolved checked unsigned differences in Web query.key_eq, router.prefix_eq and router.param_match. All 15 index proofs remain current. Of 81 integer overflow obligations, 70 rely on explicit wrapping semantics and eight concern loop counters. 37 machine intent and eight resource cost obligations remain UNKNOWN. No runtime check removal claimed.",
+  "version": "1",
+  "workaround": {}
+}

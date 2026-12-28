@@ -1344,10 +1344,10 @@
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-3F7961C943F5",
-        "observedAt": "2026-12-28T17:43:48Z",
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-779B08A8B0C2",
+        "observedAt": "2026-12-28T18:16:02Z",
         "repository": "mncs-web",
-        "summary": "All 15 Web sequence index obligations pass in method, version, router, query and uri. The compiler alone proves four additional accesses on Web 70f28b4. Five more use explicit span and slot guards. All 45 queries, routes and service Wasm cases met expectations. Other compilation obligations remain UNKNOWN. No runtime check removal claimed."
+        "summary": "Gen-10 proves three previously unresolved checked unsigned differences in Web query.key_eq, router.prefix_eq and router.param_match. All 15 index proofs remain current. Of 81 integer overflow obligations, 70 rely on explicit wrapping semantics and eight concern loop counters. 37 machine intent and eight resource cost obligations remain UNKNOWN. No runtime check removal claimed."
       },
       "reporters": [
         "mncs-compiler",
