@@ -31,24 +31,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: epi13/mncs-language
-          # Pinned review-line revision carrying the kernel surface this
-          # lane proves (qualified record construction, text_map stdlib).
-          # Advance deliberately with the corpora, never to a moving ref.
-          # b360ce6 carries the issue-108 corpus-scoped execution sessions
-          # (per-case decode/validate moved to once per corpus); budgets
-          # below are calibrated for that toolchain.
-          ref: b360ce64a7901f3727b74652bc5e982ba0a7803b
+          # Use the same Gen-10 compiler as the classifier job. The pressure
+          # kernel needs profile 0.18, which the previous 0.17 pin rejected.
+          ref: f06513c35583ab74258b360ca4a903d9b487f14f
+          persist-credentials: false
           path: mncs-language
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
-      - name: Install Rust 1.85
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: 1.85
 
       - name: Build the mncs toolchain
         working-directory: mncs-language
