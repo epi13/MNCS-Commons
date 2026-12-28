@@ -32,7 +32,7 @@ jobs:
         with:
           repository: epi13/mncs-language
           # Use the same Gen-10 compiler as the classifier job. The pressure
-          # kernel needs profile 0.18, which the previous 0.17 pin rejected.
+          # kernel needs profile 0.18, which b360ce6 did not support.
           ref: f06513c35583ab74258b360ca4a903d9b487f14f
           persist-credentials: false
           path: mncs-language
@@ -72,7 +72,18 @@ jobs:
 
       - name: Prove mesh kernels on both backends
         working-directory: interop-reference
-        run: python -m pytest tests/test_mesh_interop.py -q
+        # This exact reference suite has 31 cases including both backends.
+        # Pytest alone permits a missing toolchain to skip the kernel checks.
+        run: |
+          set -euo pipefail
+          python -m pytest tests/test_mesh_interop.py -q --junitxml="$RUNNER_TEMP/mesh.xml"
+          python - "$RUNNER_TEMP/mesh.xml" <<'PY'
+          import sys
+          from xml.etree import ElementTree
+          cases = ElementTree.parse(sys.argv[1]).findall(".//testcase")
+          if len(cases) != 31 or any(c.find("skipped") is not None for c in cases):
+              raise SystemExit("All 31 pinned mesh cases must execute")
+          PY
 
   native-family-classifier:
     runs-on: ubuntu-latest
