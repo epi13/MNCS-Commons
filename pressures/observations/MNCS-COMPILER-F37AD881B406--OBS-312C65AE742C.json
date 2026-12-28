@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "641177c9caa4abf281b93675818f2beb402248b7"
+  },
+  "contentDigest": "sha256:78d62b02575f757545af9b9d757d8372c768bbcd065d4a9797c9f617659a984f",
+  "evidence": [
+    {
+      "id": "pressure-entry-steps-641177c",
+      "kind": "verification",
+      "ref": "evidence/pressure-entry-steps-641177c.json",
+      "status": "PASS",
+      "summary": "The Gen-10 compiler bounds Environment pressure_sync.run at 44 to 88,086,297 reference steps including nested loops and structured read/write operations. The six reports from Commons CI 52380913429 took 23,946 steps and reproduced the plan byte for byte. No provider time or general obligation discharge is implied."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-312C65AE742C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T21:09:03Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_pressure_steps.py",
+    "repository": "mncs-compiler",
+    "revision": "641177c9caa4abf281b93675818f2beb402248b7"
+  },
+  "summary": "The Gen-10 compiler bounds Environment pressure_sync.run at 44 to 88,086,297 reference steps including nested loops and structured read/write operations. The six reports from Commons CI 52380913429 took 23,946 steps and reproduced the plan byte for byte. No provider time or general obligation discharge is implied.",
+  "version": "1",
+  "workaround": {}
+}

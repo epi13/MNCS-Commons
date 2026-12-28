@@ -564,10 +564,10 @@
       "id": "MNCS-COMPILER-F37AD881B406",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-EA9E0DDE1BFE",
-        "observedAt": "2026-12-28T20:46:53Z",
+        "observationId": "MNCS-COMPILER-F37AD881B406--OBS-312C65AE742C",
+        "observedAt": "2026-12-28T21:09:03Z",
         "repository": "mncs-compiler",
-        "summary": "Gen-10 now bounds aliased Stdlib calls in Environment pressure_sync.valid. All six registry sources from run 52380913429 passed and three malformed controls returned false within 43 to 18999 reference steps. The outer run function still has no bound. Generating 144 obligations does not discharge them."
+        "summary": "The Gen-10 compiler bounds Environment pressure_sync.run at 44 to 88,086,297 reference steps including nested loops and structured read/write operations. The six reports from Commons CI 52380913429 took 23,946 steps and reproduced the plan byte for byte. No provider time or general obligation discharge is implied."
       },
       "reporters": [
         "mncs-commons",

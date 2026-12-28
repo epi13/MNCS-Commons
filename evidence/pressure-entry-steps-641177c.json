@@ -1,0 +1,32 @@
+{
+  "compiler": "641177c9caa4abf281b93675818f2beb402248b7",
+  "environment": "2bd40598f3414686bc57e7c988723ec36152b4aa",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "summary": "The Gen-10 compiler bounds Environment pressure_sync.run at 44 to 88,086,297 reference steps including nested loops and structured read/write operations. The six reports from Commons CI 52380913429 took 23,946 steps and reproduced the plan byte for byte. No provider time or general obligation discharge is implied.",
+  "source": "src/environment/pressure_sync.mncs",
+  "coverageRun": 52380913429,
+  "command": "mncs iteration-steps src/environment/pressure_sync.mncs --library ../mncs-stdlib/library",
+  "bounds": {
+    "exact": false,
+    "maxSteps": 88086297,
+    "minSteps": 44
+  },
+  "observedSteps": 23946,
+  "current": 6,
+  "artifacts": {
+    "inventory.json": "192bed28a83e5f5710d1bc83f7d7919556fd8ef3ae43e328ba7aecbc02638fb8",
+    "commons.json": "a02e797f18342a2109a8205f6054bffe115a8186cd8f81c4eb74795f45f1a328",
+    "pressure-plan.json": "8386ca665b1c5ec84becd88b79286b37cbfafbb7b1e105e04bdb48db1834f777"
+  },
+  "controls": [
+    "0 [0] 4699",
+    "5 [2, 1] 8002",
+    "3 None 7952",
+    "3 None 4903"
+  ],
+  "controlColumns": [
+    "applicationExit",
+    "decisionsOrNoPlan",
+    "steps"
+  ]
+}
