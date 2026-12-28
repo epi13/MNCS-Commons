@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:7f052366a60aba783df908c8b5448bf4fefd3393421b1eb35ed2b2ec5bf19f32",
+  "evidence": [
+    {
+      "id": "prs_c2a41e2e5f3230f4",
+      "kind": "historical-report",
+      "ref": "evidence/environment-source-refresh-c92a8a0.json",
+      "status": "UNKNOWN",
+      "summary": "Reviewed Environment revision after coverage run 52398136914. The registry blob and individual report digest are unchanged. No new reproduction or resolution verdict."
+    }
+  ],
+  "id": "MNCS-TOOLING-9E7E149C94D9--OBS-DCAC2354688D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_c2a41e2e5f3230f4",
+    "sourceSha256": "b5a04ff3feca800f195c3aa768af594e989764e31e54e71c00661470b52afabe"
+  },
+  "observedAt": "2026-12-28T22:29:41Z",
+  "pressureId": "MNCS-TOOLING-9E7E149C94D9",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "c92a8a024c4c65d7c67df9008155563b66872072"
+  },
+  "summary": "Reviewed Environment revision after coverage run 52398136914. The registry blob and individual report digest are unchanged. No new reproduction or resolution verdict.",
+  "version": "1",
+  "workaround": {}
+}
