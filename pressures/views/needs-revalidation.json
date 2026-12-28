@@ -203,13 +203,17 @@
         "mncs-compiler"
       ],
       "capability": "ssa-slot-equality-diagnostic",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "compiler.diagnostics",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-66242624C329",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-66242624C329--OBS-04CB8A95A2A3",
+        "observedAt": "2026-12-28T20:35:26Z",
+        "repository": "mncs-compiler",
+        "summary": "Pinned Gen 10 stage3 rejects the CP-0037 list comparison without publication. Single-source --source-context shows a == b at line 5, byte column 12 and both parameter declarations. Default diagnostics remain source-free. Typed emitter details and multi-file attribution remain open."
       },
       "reporters": [
         "mncs-compiler"
@@ -4383,12 +4387,12 @@
       "BACKEND_ONLY": 1,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 28,
+      "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 11,
-      "UNRECONCILED": 60
+      "UNRECONCILED": 59
     },
-    "unreconciled": 60
+    "unreconciled": 59
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

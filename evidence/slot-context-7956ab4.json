@@ -1,0 +1,18 @@
+{
+  "compiler": "7956ab4ddbb4716ce626b73e677c717955a6e475",
+  "summary": "Pinned Gen 10 stage3 rejects the CP-0037 list comparison without publication. Single-source --source-context shows a == b at line 5, byte column 12 and both parameter declarations. Default diagnostics remain source-free. Typed emitter details and multi-file attribution remain open.",
+  "command": "python3 -m unittest tools.test_gen9_transport",
+  "diagnostic": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[138,144)",
+  "context": {
+    "line": 5,
+    "byte_column": 12,
+    "preceding": "\nfn same(a: [u64; up_to 512], b: [u64; up_to 512]) -> (result: bool) {\n    return ",
+    "span": "a == b",
+    "truncated": false
+  },
+  "tests": [
+    "Ran 27 tests in 70.065s",
+    "",
+    "OK"
+  ]
+}

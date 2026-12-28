@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "7956ab4ddbb4716ce626b73e677c717955a6e475"
+  },
+  "contentDigest": "sha256:28e129646a997d0643fd41275fe96f2caeee486006bf223b0554964e2ad8633d",
+  "evidence": [
+    {
+      "id": "slot-context-7956ab4",
+      "kind": "verification",
+      "ref": "evidence/slot-context-7956ab4.json",
+      "status": "PASS",
+      "summary": "Pinned Gen 10 stage3 rejects the CP-0037 list comparison without publication. Single-source --source-context shows a == b at line 5, byte column 12 and both parameter declarations. Default diagnostics remain source-free. Typed emitter details and multi-file attribution remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-66242624C329--OBS-04CB8A95A2A3",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T20:35:26Z",
+  "pressureId": "MNCS-COMPILER-66242624C329",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressure/0037-ssa-slot-equality.md",
+    "repository": "mncs-compiler",
+    "revision": "7956ab4ddbb4716ce626b73e677c717955a6e475"
+  },
+  "summary": "Pinned Gen 10 stage3 rejects the CP-0037 list comparison without publication. Single-source --source-context shows a == b at line 5, byte column 12 and both parameter declarations. Default diagnostics remain source-free. Typed emitter details and multi-file attribution remain open.",
+  "version": "1",
+  "workaround": {}
+}
