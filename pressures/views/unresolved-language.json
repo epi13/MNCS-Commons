@@ -1477,17 +1477,17 @@
         "mncs-web"
       ],
       "capability": "legacy.web-p-009",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-72F0CEB9ABD3",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-5E98BCF68825",
+        "observedAt": "2026-12-28T17:18:06Z",
+        "repository": "mncs-web",
+        "summary": "Web query and router byte_at now clamp the supplied length to buf.len. Both index checks changed from UNKNOWN to PASS. All 12 query and 18 route Wasm cases met their expectations. Nine index checks across query, router and uri remain UNKNOWN, and both experiments retain unresolved compilation obligations."
       },
       "reporters": [
         "mncs-compiler",
@@ -3651,8 +3651,8 @@
       "BACKEND_ONLY": 5,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 13,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 30,
-      "STILL_REPRODUCES": 25,
+      "PARTIALLY_RESOLVED": 31,
+      "STILL_REPRODUCES": 24,
       "UNRECONCILED": 13
     },
     "unreconciled": 13

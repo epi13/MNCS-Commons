@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "dba9446f2f2bebe5fb74795d752c865de30ca730"
+  },
+  "contentDigest": "sha256:0407452e9eb0f719d245b80701108fcf01b18d45917b9735afd2616d6df6685e",
+  "evidence": [
+    {
+      "id": "web-bounds-1374065",
+      "kind": "compiler-obligations",
+      "ref": "evidence/web-bounds-1374065.json",
+      "status": "PASS",
+      "summary": "Web query and router byte_at now clamp the supplied length to buf.len. Both index checks changed from UNKNOWN to PASS. All 12 query and 18 route Wasm cases met their expectations. Nine index checks across query, router and uri remain UNKNOWN, and both experiments retain unresolved compilation obligations."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-5E98BCF68825",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T17:18:06Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-web",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-web",
+    "revision": "1374065f2823b62199c8923ed7940b140e90b070"
+  },
+  "summary": "Web query and router byte_at now clamp the supplied length to buf.len. Both index checks changed from UNKNOWN to PASS. All 12 query and 18 route Wasm cases met their expectations. Nine index checks across query, router and uri remain UNKNOWN, and both experiments retain unresolved compilation obligations.",
+  "version": "1",
+  "workaround": {}
+}
