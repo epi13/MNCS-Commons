@@ -59,6 +59,7 @@
       "MNCS-LANG-59894A2D6A3D"
     ],
     "compiler.assurance": [
+      "MNCS-COMPILER-2479CCE5F848",
       "MNCS-COMPILER-F37AD881B406"
     ],
     "compiler.bootstrap": [

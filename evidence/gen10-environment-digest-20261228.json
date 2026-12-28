@@ -1,0 +1,144 @@
+{
+  "revisions": {
+    "mncs-compiler": "3000d41ce1fd60a6a5ebc4a55365c2300ab5b1dd",
+    "mncs-vm": "ca2666682315892c5f38ec2b9f04093af2e60111",
+    "mncs-test": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6",
+    "mncs-stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+    "mncs-environment": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "platform": "Linux x86_64",
+  "source": "pressures/registry.json",
+  "sourceSha256": "3278b2bdbafa5924eb96fd7737293bc305dd7484fb76e4b04293e745183b8e2c",
+  "identity": "prs_9ae3906509ef67c7",
+  "importFix": "98845d1fd10e9612a961cbb4314db50588f84353",
+  "executor": {
+    "obligation": "mncs-compiler.native-test-digest-effectful-app-canonical-vm",
+    "command": "python3 tools/test_vm_test_digest_app.py",
+    "exit": 1,
+    "reason": "test_vm_native_application.resolve_workspace_root requires mncs-vm/Cargo.toml. The current VM checkout no longer has that file. The failure precedes digest compilation."
+  },
+  "application": {
+    "command": "mncs run-app PATH_TO_MNCS_TEST/native-applications/test-digest.json --grant-structured test_artifact -- mixed.json mixed-result.json",
+    "binary": "ade9aed1fcb9c6efd5dbf1a14fb605d3d915bdc1b97448a6310285e65a116fa6",
+    "input": {
+      "schema_version": "mncs.test-digest-request/1",
+      "max_failures": 1,
+      "result": {
+        "schema_version": "mncs.test-result/1",
+        "run_id": "1",
+        "scope": {
+          "module_name": "s",
+          "source": "s.mncs"
+        },
+        "execution": {
+          "backend": "vm",
+          "artifact_identity": "1"
+        },
+        "tests": [
+          {
+            "source": "sample.mncs",
+            "source_span": {
+              "line": 1,
+              "column": 1
+            },
+            "semantic": {
+              "qualified_name": "sample.test0",
+              "semantic_fingerprint": "abc0"
+            },
+            "native_result": {
+              "verdict": "PASS",
+              "failure_kind": "none",
+              "assertions": 1,
+              "failures": 0,
+              "expected": 7,
+              "actual": 7,
+              "assertion_code": 100
+            }
+          },
+          {
+            "source": "sample.mncs",
+            "source_span": {
+              "line": 2,
+              "column": 1
+            },
+            "semantic": {
+              "qualified_name": "sample.test1",
+              "semantic_fingerprint": "abc1"
+            },
+            "native_result": {
+              "verdict": "FAIL",
+              "failure_kind": "assertion",
+              "assertions": 1,
+              "failures": 1,
+              "expected": 7,
+              "actual": 8,
+              "assertion_code": 101
+            }
+          },
+          {
+            "source": "sample.mncs",
+            "source_span": {
+              "line": 3,
+              "column": 1
+            },
+            "semantic": {
+              "qualified_name": "sample.test2",
+              "semantic_fingerprint": "abc2"
+            },
+            "native_result": {
+              "verdict": "FAIL",
+              "failure_kind": "assertion",
+              "assertions": 1,
+              "failures": 1,
+              "expected": 7,
+              "actual": 9,
+              "assertion_code": 102
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "failure_rows": 2,
+      "failures": [
+        {
+          "actual": 8,
+          "assertion_code": 101,
+          "column": 1,
+          "expected": 7,
+          "line": 2,
+          "qualified_name": "sample.test1",
+          "semantic_fingerprint": "abc1",
+          "source": "sample.mncs"
+        }
+      ],
+      "failures_omitted": 1,
+      "run": {
+        "artifact_identity": "1",
+        "backend": "vm",
+        "module_name": "s",
+        "run_id": "1",
+        "source": "s.mncs"
+      },
+      "schema_version": "mncs.test-digest/1",
+      "summary": {
+        "assertion_count": 3,
+        "assertion_failures": 2,
+        "compile_failures": 0,
+        "failed": 2,
+        "failure_count": 2,
+        "infrastructure_failures": 0,
+        "passed": 1,
+        "runtime_failures": 0,
+        "setup_failures": 0,
+        "skipped": 0,
+        "timeout_failures": 0,
+        "total": 3,
+        "unsupported": 0,
+        "verdict": "FAIL",
+        "verdict_code": 1
+      }
+    },
+    "scope": "Native application CLI. The backend field in the synthetic input is echoed metadata. This does not verify the canonical VM differential oracle."
+  }
+}

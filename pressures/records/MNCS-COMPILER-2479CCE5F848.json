@@ -1,0 +1,41 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-environment"
+  ],
+  "capability": "digest-canonical-vm-verification",
+  "contentDigest": "sha256:c372916acc2a2185dbbad5a2fbbadeb9dc6b89295d9d4a74be9f19f4d2c1e984",
+  "discoveredAt": "2026-12-28T08:42:01Z",
+  "discoveredBy": "mncs-environment",
+  "domain": "compiler.assurance",
+  "id": "MNCS-COMPILER-2479CCE5F848",
+  "identity": {
+    "capability": "digest-canonical-vm-verification",
+    "domain": "compiler.assurance",
+    "reproducerSignature": "legacy:mncs-environment:prs_9ae3906509ef67c7",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-environment:prs_9ae3906509ef67c7"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/registry.json",
+    "signature": "legacy:mncs-environment:prs_9ae3906509ef67c7"
+  },
+  "requiredBehavior": "Verify the current Test digest import closure, capability dispatch and output against the canonical VM through the declared executor. Preserve the independent differential oracle.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "68fcdd92db047e8fa55eefe94a05c4dfd038a10c"
+  },
+  "summary": "Environment reported the missing sequence import. Compiler 98845d1 added it, but the declared executor now fails workspace discovery because it requires the retired VM Cargo manifest. The separate Gen-10 application CLI returned the expected bounded digest.",
+  "target": "compiler",
+  "title": "Compiler digest verification still requires a retired VM workspace",
+  "version": "1"
+}

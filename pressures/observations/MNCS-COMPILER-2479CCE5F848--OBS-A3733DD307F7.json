@@ -1,0 +1,41 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:0e64b2a187253b0966b5725f106da7a9e5e45478f75adad633477fcaedb2d7c3",
+  "evidence": [
+    {
+      "id": "canonical-vm-digest-executor",
+      "kind": "verification",
+      "ref": "evidence/gen10-environment-digest-20261228.json#/executor",
+      "status": "FAIL",
+      "summary": "Environment reported the missing sequence import. Compiler 98845d1 added it, but the declared executor now fails workspace discovery because it requires the retired VM Cargo manifest. The separate Gen-10 application CLI returned the expected bounded digest."
+    },
+    {
+      "id": "digest-structured-application",
+      "kind": "native-application",
+      "ref": "evidence/gen10-environment-digest-20261228.json#/application",
+      "status": "PASS",
+      "summary": "Three test rows, two failures, one retained and one omitted, assertion code 101."
+    }
+  ],
+  "id": "MNCS-COMPILER-2479CCE5F848--OBS-A3733DD307F7",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:42:01Z",
+  "pressureId": "MNCS-COMPILER-2479CCE5F848",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "FAIL"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/test_vm_test_digest_app.py",
+    "repository": "mncs-compiler",
+    "revision": "3000d41ce1fd60a6a5ebc4a55365c2300ab5b1dd"
+  },
+  "summary": "Environment reported the missing sequence import. Compiler 98845d1 added it, but the declared executor now fails workspace discovery because it requires the retired VM Cargo manifest. The separate Gen-10 application CLI returned the expected bounded digest.",
+  "version": "1",
+  "workaround": {}
+}
