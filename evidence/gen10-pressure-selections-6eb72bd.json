@@ -1,0 +1,130 @@
+{
+  "summary": "The three pressure lifecycle selections passed independent LLVM IR checks. In the recorded Linux x86-64 Clang 22.1.8 -O0 object, swapping each candidate pair reversed one distinct conditional move. Source verification retains eight exact costs and three machine intents as UNKNOWN. No constant-time or cross-target verdict.",
+  "compiler": "6eb72bd2f13a86f4312e326df5fc029dee0641ce",
+  "sourcePass": 117,
+  "unresolved": [
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:03ef75e3bdf87ad6626c3b3683cc7d8a10b63c8a58dab6a38881f48cefb1c0f1",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::advance_pressure_lifecycle::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:2e5007106608d32cb5e021407bf72bd3dacb14f4aca44f0df3d63fb6a8180a9e",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::bytes_equal::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:2f12c6e7b2b065db78319bc660595e1b9e8bf87204cb98d4b1bb1698a7cd8f3e",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::query_pressure_view::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:5a2b95a2404cd1b1ccde8a34ea0805e6efdd041caa4b579bd65f4c026a9f780f",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::contains_repository::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:7268dadbc3873490f9813a9de9dddd51099252f1589b263f88f639ff66595b5f",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::profile_matches::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:864d755cad468e231c615b15343ec35e311c77bad0cb892590f745b5ad05e622",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::query_pressure_rows::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:8b01bcb4b56f2ffb46b045e4e9ef5c30cd424b8691d9932972325849ce9d58b8",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::pressure_lifecycle_projection::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:iteration-exact-resource-cost:995d6ee5a4b7f578769b24fba2513f56fc6e850f8a88c735cfde622edee980c7",
+      "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::severity_matches::i",
+      "method": "no-exact-body-cost-evidence",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:machine-intent:47b90831dd754d90b8ee7def2d7ec8f1a34784c1022de90c8fe2876f0c11447c",
+      "subject": "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b7::%24mncs%24sel%2432",
+      "method": "body-machine-intent",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:machine-intent:9c4ccec63168a54a98de29942f2013832e97ca415414263b28dbd655cec9835c",
+      "subject": "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b10::%24mncs%24sel%2464",
+      "method": "body-machine-intent",
+      "status": "UNKNOWN"
+    },
+    {
+      "identity": "mncs:0.2:obligation:body:machine-intent:cd7cfb701d1c681e782ad7d543828541fc71d15265ef459821666060c38a251c",
+      "subject": "mncs:0.2:operation:commons.pressure.lifecycle::query_item::entry::%24mncs%24sel%244",
+      "method": "body-machine-intent",
+      "status": "UNKNOWN"
+    }
+  ],
+  "llvm": {
+    "llvmSelection": "PASS",
+    "machineCode": "UNKNOWN",
+    "constantTime": "UNKNOWN",
+    "llvmSha256": "4cb2709b262ce3ee0e2ea40dd33cfaeb53110c40dc7cd39ee47a13b86678670e",
+    "ssaSha256": "6abc2059755a5ab9e712e74789492c111dda2e42a45226baebe2ecba8e9c99e6",
+    "sites": [
+      {
+        "subject": "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b7::%24mncs%24sel%2432",
+        "symbol": "mncs_commons_pressure_lifecycle__advance__pressure__lifecycle",
+        "block": 7,
+        "slots": [
+          31,
+          32,
+          33,
+          34
+        ],
+        "width": 64
+      },
+      {
+        "subject": "mncs:0.2:operation:commons.pressure.lifecycle::advance_pressure_lifecycle::b10::%24mncs%24sel%2464",
+        "symbol": "mncs_commons_pressure_lifecycle__advance__pressure__lifecycle",
+        "block": 10,
+        "slots": [
+          63,
+          64,
+          65,
+          66
+        ],
+        "width": 64
+      },
+      {
+        "subject": "mncs:0.2:operation:commons.pressure.lifecycle::query_item::entry::%24mncs%24sel%244",
+        "symbol": "mncs_commons_pressure_lifecycle__query__item",
+        "block": 0,
+        "slots": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "width": 32
+      }
+    ],
+    "sourceSha256": "81e590e6e1df9fd8b51612f0cabfe1e8c4d607469334f2f0c45d02ad5ed1cb6e"
+  },
+  "objectEvidence": {
+    "path": "evidence/gen10-native/commons-llvm-selections.json",
+    "sha256": "7817fc740007b49374f658b449369c830f785f4b01a94d81f5d739ffecfd19a1",
+    "objectSha256": "faab92ebe4515102a88a0c07e0b3265d361b87ae350a690595730fcf6d75f4b2",
+    "scope": "identified ELF selection sequences only",
+    "target": [
+      "clang version 22.1.8 (Fedora 22.1.8-4.fc44)",
+      "Target: x86_64-redhat-linux-gnu"
+    ],
+    "optimization": "-O0"
+  }
+}

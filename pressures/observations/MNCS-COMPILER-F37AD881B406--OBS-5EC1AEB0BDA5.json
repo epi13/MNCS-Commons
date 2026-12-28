@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:cf67ea3d7138b2a4525c41e1257ab376155c998d2c35bbfb1cf03fa64e29c65f",
+  "evidence": [
+    {
+      "id": "pressure-selections-6eb72bd",
+      "kind": "verification",
+      "ref": "evidence/gen10-pressure-selections-6eb72bd.json",
+      "status": "PASS",
+      "summary": "The three pressure lifecycle selections passed independent LLVM IR checks. In the recorded Linux x86-64 Clang 22.1.8 -O0 object, swapping each candidate pair reversed one distinct conditional move. Source verification retains eight exact costs and three machine intents as UNKNOWN. No constant-time or cross-target verdict."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-5EC1AEB0BDA5",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T14:02:02Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/commons-llvm-selections.json",
+    "repository": "mncs-compiler",
+    "revision": "6eb72bd2f13a86f4312e326df5fc029dee0641ce"
+  },
+  "summary": "The three pressure lifecycle selections passed independent LLVM IR checks. In the recorded Linux x86-64 Clang 22.1.8 -O0 object, swapping each candidate pair reversed one distinct conditional move. Source verification retains eight exact costs and three machine intents as UNKNOWN. No constant-time or cross-target verdict.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

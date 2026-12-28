@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs'
+      - 'evidence/gen10-pressure-selections-6eb72bd.json'
       - 'pressures/records/**'
       - 'pressures/views/by-repository.json'
       - 'evidence/environment-pressure-heads.json'
@@ -128,10 +130,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: epi13/mncs-compiler
-          ref: b002d1c754e71b5f3f034dc85e4a4073b98ab44d
+          ref: 6eb72bd2f13a86f4312e326df5fc029dee0641ce
           path: compiler
           persist-credentials: false
-          sparse-checkout: bootstrap/gen10
+          sparse-checkout: |
+            bootstrap/gen10
+            evidence/gen10-native
       - uses: actions/checkout@v4
         with:
           repository: epi13/mncs-language
@@ -139,6 +143,7 @@ jobs:
           path: bootstrap
           persist-credentials: false
       - name: Build pinned Gen-10 comparison runtime
+        id: runtime
         working-directory: bootstrap
         run: |
           bash ../compiler/bootstrap/gen10/apply-unix.sh
@@ -169,6 +174,44 @@ jobs:
           if any(codes) or any(r['state'] != 'mapped' for r in coverage['reports'].values()):
               raise SystemExit('Environment pressure sources require Commons review')
           PY
+      - name: Replay Commons pressure obligations and LLVM selection evidence
+        if: always() && !cancelled() && steps.runtime.outcome == 'success'
+        run: |
+          set -eo pipefail
+          if ! command -v llvm-as || ! command -v llvm-dis; then
+            sudo apt-get update
+            sudo apt-get install -y llvm
+          fi
+          cli=bootstrap/target/debug/mncs
+          src=src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs
+          "$cli" obligations "$src" > pressure-obligations.json
+          python3 compiler/bootstrap/gen10/check_llvm_selections.py "$cli" "$src" > pressure-llvm.json
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+
+          evidence = json.loads(Path('evidence/gen10-pressure-selections-6eb72bd.json').read_bytes())
+          revision = subprocess.check_output(['git', '-C', 'compiler', 'rev-parse', 'HEAD'], text=True).strip()
+          if revision != evidence['compiler']:
+              raise ValueError('compiler revision changed')
+          # The object was measured on Fedora. Only its receipt is pinned here.
+          receipt = Path('compiler/evidence/gen10-native/commons-llvm-selections.json').read_bytes()
+          if hashlib.sha256(receipt).hexdigest() != evidence['objectEvidence']['sha256']:
+              raise ValueError('recorded object evidence changed')
+          llvm = json.loads(Path('pressure-llvm.json').read_bytes())
+          if llvm != evidence['llvm'] or llvm['machineCode'] != 'UNKNOWN':
+              raise ValueError('review LLVM artifact or selection mapping')
+          rows = json.loads(Path('pressure-obligations.json').read_bytes())['obligations']
+          pending = sorted([{k: row[k] for k in ('identity','subject','method','status')}
+                            for row in rows if row['status'] != 'PASS'], key=lambda r: r['identity'])
+          if (len(rows) - len(pending) != evidence['sourcePass'] or pending != evidence['unresolved']
+                  or len({row['identity'] for row in rows}) != len(rows)):
+              raise ValueError('pressure kernel proof inventory changed')
+          subjects = sorted(r['subject'] for r in pending if r['method'] == 'body-machine-intent')
+          if subjects != sorted(site['subject'] for site in llvm['sites']):
+              raise ValueError('LLVM selections do not cover the recorded machine intents')
+          print('Verified', len(subjects), 'LLVM selections with', len(pending), 'open source obligations')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -178,4 +221,6 @@ jobs:
             inventory.json
             commons.json
             pressure-plan.json
+            pressure-obligations.json
+            pressure-llvm.json
           if-no-files-found: error
