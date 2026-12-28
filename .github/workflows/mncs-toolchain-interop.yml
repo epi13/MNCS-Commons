@@ -54,10 +54,72 @@ jobs:
         working-directory: mncs-language
         run: cargo build --locked -p mncs-cli
 
-      - name: Install Commons with dev extras
-        working-directory: MNCS-Commons
+      # Keep the deleted Python oracle out of the native product checkout.
+      # Only the current tree supplies kernels, study inputs and golden data.
+      - name: Check out the last pre-conversion interoperability harness
+        uses: actions/checkout@v4
+        with:
+          ref: d0f2a8a037588d8d439418851f485e65e23c0368
+          path: interop-reference
+          persist-credentials: false
+
+      - name: Select current mesh and fixtures with no historical fallback
+        working-directory: interop-reference
+        run: |
+          set -euo pipefail
+          test -x ../mncs-language/target/debug/mncs
+          for tree in src/mncs_commons/mesh/mncs tests/fixtures; do
+            test -d "../MNCS-Commons/$tree"
+            mv "$tree" "$RUNNER_TEMP/$(basename "$tree")-historical"
+            cp -R "../MNCS-Commons/$tree" "$tree"
+          done
+
+      - name: Install reference harness with dev extras
+        working-directory: interop-reference
         run: python -m pip install -e ".[dev]"
 
       - name: Prove mesh kernels on both backends
-        working-directory: MNCS-Commons
+        working-directory: interop-reference
         run: python -m pytest tests/test_mesh_interop.py -q
+
+  native-family-classifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: MNCS-Commons
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-language
+          ref: f06513c35583ab74258b360ca4a903d9b487f14f
+          path: mncs-language
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-test
+          ref: 312bb983067d60b160424fe5397e9a53b917dad5
+          path: mncs-test
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-stdlib
+          ref: 90eaa0c5a94355ab7f3ecaf46c0f93c79d62e4b0
+          path: mncs-stdlib
+          persist-credentials: false
+      - name: Build pinned Gen-10 CLI
+        run: cargo build --locked --manifest-path mncs-language/Cargo.toml -p mncs-cli
+      - name: Verify the native classifier and published invocation
+        working-directory: MNCS-Commons
+        run: |
+          set -euo pipefail
+          cli=../mncs-language/target/debug/mncs
+          "$cli" test tests/native/family_classifier_tests.mncs --library programs \
+            --library src/mncs_commons/mesh --library ../mncs-test/native \
+            --library ../mncs-stdlib/library --no-elaboration-cache --step-budget 20000000 \
+            --format json | jq -e '.verdict == "PASS" and .execution.fallback == false
+              and .summary.passed >= 2 and .summary.passed == .selection.available_test_count'
+          mapfile -t args < <(jq -r '.contracts.provides[] | select(.contract == "family-change")
+            | .invocation.fixed_argv[]' .mncs/project.json)
+          "$cli" "${args[@]}" 1 1 0 0 0 1 1 1 | jq -e '.schema_version == "mncs.consumer-class/1" and .class == 1'

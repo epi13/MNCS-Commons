@@ -17,7 +17,7 @@ jobs:
       boundary: mncs-commons-mesh-boundary
       fail-on-unknown: true
       project-check-id: commons-mesh-tests
-      project-provider: mncs-commons-pytest
+      project-provider: mncs-commons-native
       project-command: >-
         python3 -c 'import json, subprocess, sys; from pathlib import Path;
         failures = [];
