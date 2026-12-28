@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:1a696d08c8d8436ff2edce2e31eda2cc05a81a2e92f30955bfa9bf0db826b5da",
+  "evidence": [
+    {
+      "id": "executed-closure-f565ddf",
+      "kind": "verification",
+      "ref": "evidence/gen10-executed-closure-f565ddf.json",
+      "status": "PASS",
+      "summary": "Native test receipts bind the exact saved result bytes and executed closure. Native Test reused only the matching run. Changing the selected case or source bytes triggered re-execution despite identical inventory identity. Pairing and non-source bindings were controlled harness inputs. Automatic Environment pairing remains unverified."
+    }
+  ],
+  "id": "MNCS-COMPILER-55E7318D1F14--OBS-C12577E28608",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T10:25:36Z",
+  "pressureId": "MNCS-COMPILER-55E7318D1F14",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/test-inventory-resolution-closure.md",
+    "repository": "mncs-compiler",
+    "revision": "f565ddf33fe5456b29ab550bc98b7ce41d05203f"
+  },
+  "summary": "Native test receipts bind the exact saved result bytes and executed closure. Native Test reused only the matching run. Changing the selected case or source bytes triggered re-execution despite identical inventory identity. Pairing and non-source bindings were controlled harness inputs. Automatic Environment pairing remains unverified.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
