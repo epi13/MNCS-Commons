@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:aa0689e64826daaa798e5dca594cfa9a9c7ab83f00138136cf98c536d0b86f18",
+  "evidence": [
+    {
+      "id": "environment-receipts-aefa39f",
+      "kind": "verification",
+      "ref": "evidence/gen10-environment-receipt-aefa39f.json",
+      "status": "PASS",
+      "summary": "Environment captured passing native compiler receipts, reopened a pinned packet and emitted a Test compiler_pair. Test reused the unchanged pair and queued a source edit. Tampering, wrong evidence ID, wrong obligation and failing tests published no packet. Session-level pin retention and non-source identity acquisition remain external."
+    }
+  ],
+  "id": "MNCS-COMPILER-55E7318D1F14--OBS-E51CCC35CB47",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T10:48:38Z",
+  "pressureId": "MNCS-COMPILER-55E7318D1F14",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/native-test-receipts.md",
+    "repository": "mncs-environment",
+    "revision": "aefa39fea929b27d1ee5c2025112e3a9e3ff1581"
+  },
+  "summary": "Environment captured passing native compiler receipts, reopened a pinned packet and emitted a Test compiler_pair. Test reused the unchanged pair and queued a source edit. Tampering, wrong evidence ID, wrong obligation and failing tests published no packet. Session-level pin retention and non-source identity acquisition remain external.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

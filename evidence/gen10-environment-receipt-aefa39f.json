@@ -1,0 +1,135 @@
+{
+  "environment": "aefa39fea929b27d1ee5c2025112e3a9e3ff1581",
+  "compiler": "73d808f979664f9b747c242a1782eab8c40dcbfb",
+  "test": "303f4ace7d9d4821dfb27247f78131b4fd6ef0ac",
+  "platform": "Linux x86_64 systemd user service, cgroup v2",
+  "summary": "Environment captured passing native compiler receipts, reopened a pinned packet and emitted a Test compiler_pair. Test reused the unchanged pair and queued a source edit. Tampering, wrong evidence ID, wrong obligation and failing tests published no packet. Session-level pin retention and non-source identity acquisition remain external.",
+  "environmentSuites": {
+    "mncs.environment.tests.ambience": 3,
+    "mncs.environment.tests.claims_rights": 5,
+    "mncs.environment.demand_tests": 11,
+    "mncs.environment.tests.github_lifecycle": 1,
+    "mncs.environment.tests.live_ops": 5,
+    "mncs.environment.tests.orchestrator_integration": 3,
+    "mncs.environment.tests.session_workspace": 2,
+    "mncs.environment.tests.test_receipts": 2
+  },
+  "limitations": "Controlled non-source identity and host measurements. Test adapter received Environment compiler_pair unchanged. No autonomous selection or pre-execution reuse claimed.",
+  "one": {
+    "packetDigest": "sha256:0d8beb9c567101b68c268aa1e2fd96dadfa66dac8532322553bf3905c04b0c41",
+    "receipt": {
+      "classification": "passed",
+      "evidence_id": "sha256:879ee959291a3cc957de78522660ce1e41e4acb80016aaff5c57cb4298046427",
+      "inventory_identity": "5a8ebf7119d8c93761d8c2d06615f0eda18f701144dc81ded0a2bbf55b2078c4",
+      "resolution_closure": {
+        "closure_digest": "sha256:b12f991ab535846e63e604d968272844b120d3bcf43fc37dacf2b23ded877e2f",
+        "compile_configuration": "sha256:c3d1929d26e05a1b3a29e701bfb7a61526a6025689b11e12ea882ac32a8096f8",
+        "complete": true,
+        "schema_version": "mncs.compiler.resolution-closure/1"
+      },
+      "schema_version": "mncs.native-test-receipt/1",
+      "selected_test_count": 7,
+      "verdict": "PASS"
+    }
+  },
+  "second": {
+    "packetDigest": "sha256:2c6d0300ed9b92c6a1af84ae9faac23856ae386a2cc29522e7aa7c739d59c3fe",
+    "receipt": {
+      "classification": "passed",
+      "evidence_id": "sha256:879ee959291a3cc957de78522660ce1e41e4acb80016aaff5c57cb4298046427",
+      "inventory_identity": "5a8ebf7119d8c93761d8c2d06615f0eda18f701144dc81ded0a2bbf55b2078c4",
+      "resolution_closure": {
+        "closure_digest": "sha256:b12f991ab535846e63e604d968272844b120d3bcf43fc37dacf2b23ded877e2f",
+        "compile_configuration": "sha256:c3d1929d26e05a1b3a29e701bfb7a61526a6025689b11e12ea882ac32a8096f8",
+        "complete": true,
+        "schema_version": "mncs.compiler.resolution-closure/1"
+      },
+      "schema_version": "mncs.native-test-receipt/1",
+      "selected_test_count": 7,
+      "verdict": "PASS"
+    }
+  },
+  "changed": {
+    "packetDigest": "sha256:89ab231aac541f4c8492d64bfefd5e813ebce0c223d115ccb0dc18ed7382cddd",
+    "receipt": {
+      "classification": "passed",
+      "evidence_id": "sha256:00fe6469c14fec0f79d653e9e1545a1410790809f9fd5504217d6b48aa44b84c",
+      "inventory_identity": "5a8ebf7119d8c93761d8c2d06615f0eda18f701144dc81ded0a2bbf55b2078c4",
+      "resolution_closure": {
+        "closure_digest": "sha256:36afb3bb4edf0dad415e8f930a78d6ef0f393f9c4867b15f9b6bebafa0dd2aac",
+        "compile_configuration": "sha256:c3d1929d26e05a1b3a29e701bfb7a61526a6025689b11e12ea882ac32a8096f8",
+        "complete": true,
+        "schema_version": "mncs.compiler.resolution-closure/1"
+      },
+      "schema_version": "mncs.native-test-receipt/1",
+      "selected_test_count": 7,
+      "verdict": "PASS"
+    }
+  },
+  "unbound": {
+    "packetDigest": "sha256:d8b63e8f027040a0784b414730072c97f7db4a4eff94952bf63fc9b914bef944",
+    "receipt": {
+      "classification": "passed",
+      "evidence_id": "sha256:879ee959291a3cc957de78522660ce1e41e4acb80016aaff5c57cb4298046427",
+      "inventory_identity": "5a8ebf7119d8c93761d8c2d06615f0eda18f701144dc81ded0a2bbf55b2078c4",
+      "resolution_closure": {
+        "closure_digest": "sha256:b12f991ab535846e63e604d968272844b120d3bcf43fc37dacf2b23ded877e2f",
+        "compile_configuration": "sha256:c3d1929d26e05a1b3a29e701bfb7a61526a6025689b11e12ea882ac32a8096f8",
+        "complete": true,
+        "schema_version": "mncs.compiler.resolution-closure/1"
+      },
+      "schema_version": "mncs.native-test-receipt/1",
+      "selected_test_count": 7,
+      "verdict": "PASS"
+    }
+  },
+  "rejectedWithoutPublication": [
+    "other",
+    "wrongid",
+    "tampered"
+  ],
+  "testDecision": {
+    "run_queue": [
+      "changed"
+    ],
+    "schema_version": "mncs.test-verification-coherence/1",
+    "summary": {
+      "contradictory": 0,
+      "current": 1,
+      "deferred": 0,
+      "excluded": 0,
+      "failed": 0,
+      "obligations": 2,
+      "queued": 1,
+      "unknown": 0,
+      "unresolved": 0,
+      "unsupported": 0
+    },
+    "verdicts": [
+      {
+        "deferred": false,
+        "evidence_id": "sha256:879ee959291a3cc957de78522660ce1e41e4acb80016aaff5c57cb4298046427",
+        "identity": "second",
+        "reason": "closure_current",
+        "resolved_test_identities": [],
+        "status": "current",
+        "unresolved_count": 0,
+        "verdict": "PASS",
+        "verdict_known": true
+      },
+      {
+        "deferred": false,
+        "evidence_id": "",
+        "identity": "changed",
+        "reason": "no_evidence",
+        "resolved_test_identities": [
+          "t1"
+        ],
+        "status": "new_execution_required",
+        "unresolved_count": 0,
+        "verdict": "UNKNOWN",
+        "verdict_known": false
+      }
+    ]
+  }
+}
