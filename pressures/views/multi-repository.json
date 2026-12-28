@@ -1344,10 +1344,10 @@
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-5E98BCF68825",
-        "observedAt": "2026-12-28T17:18:06Z",
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-3F7961C943F5",
+        "observedAt": "2026-12-28T17:43:48Z",
         "repository": "mncs-web",
-        "summary": "Web query and router byte_at now clamp the supplied length to buf.len. Both index checks changed from UNKNOWN to PASS. All 12 query and 18 route Wasm cases met their expectations. Nine index checks across query, router and uri remain UNKNOWN, and both experiments retain unresolved compilation obligations."
+        "summary": "All 15 Web sequence index obligations pass in method, version, router, query and uri. The compiler alone proves four additional accesses on Web 70f28b4. Five more use explicit span and slot guards. All 45 queries, routes and service Wasm cases met expectations. Other compilation obligations remain UNKNOWN. No runtime check removal claimed."
       },
       "reporters": [
         "mncs-compiler",

@@ -1,0 +1,98 @@
+{
+  "compiler": "79d66d68b322272a032e2052015b53b55cdf51ff",
+  "web": "922b4bb4aa173c64e451314431895b5b4f240094",
+  "baseline": "70f28b44749319a7e98356395f9a9db3c725f748",
+  "command": "mncs obligations src/web/<module>.mncs",
+  "summary": "All 15 Web sequence index obligations pass in method, version, router, query and uri. The compiler alone proves four additional accesses on Web 70f28b4. Five more use explicit span and slot guards. All 45 queries, routes and service Wasm cases met expectations. Other compilation obligations remain UNKNOWN. No runtime check removal claimed.",
+  "modules": {
+    "query": {
+      "current": {
+        "mncs:0.2:operation:web.query.v1::query_value::b11::%24mncs%24elem%2446": "PASS",
+        "mncs:0.2:operation:web.query.v1::pairs_valid::b11::%24mncs%24elem%2431": "PASS",
+        "mncs:0.2:operation:web.query.v1::byte_at::b4::%24mncs%24elem%249": "PASS",
+        "mncs:0.2:operation:web.query.v1::key_eq::b14::%24mncs%24elem%2447": "PASS",
+        "mncs:0.2:operation:web.query.v1::key_eq::b14::%24mncs%24elem%2446": "PASS"
+      },
+      "compilerOnly": {
+        "mncs:0.2:operation:web.query.v1::query_value::b11::%24mncs%24elem%2446": "PASS",
+        "mncs:0.2:operation:web.query.v1::key_eq::b11::%24mncs%24elem%2440": "PASS",
+        "mncs:0.2:operation:web.query.v1::pairs_valid::b11::%24mncs%24elem%2431": "PASS",
+        "mncs:0.2:operation:web.query.v1::byte_at::b4::%24mncs%24elem%249": "PASS",
+        "mncs:0.2:operation:web.query.v1::key_eq::b11::%24mncs%24elem%2439": "UNKNOWN"
+      }
+    },
+    "router": {
+      "current": {
+        "mncs:0.2:operation:web.router.v1::route_match::b8::%24mncs%24elem%2452": "PASS",
+        "mncs:0.2:operation:web.router.v1::param_match::b17::%24mncs%24elem%2438": "PASS",
+        "mncs:0.2:operation:web.router.v1::prefix_eq::b14::%24mncs%24elem%2442": "PASS",
+        "mncs:0.2:operation:web.router.v1::prefix_eq::b14::%24mncs%24elem%2443": "PASS",
+        "mncs:0.2:operation:web.router.v1::byte_at::b4::%24mncs%24elem%249": "PASS"
+      },
+      "compilerOnly": {
+        "mncs:0.2:operation:web.router.v1::param_match::b8::%24mncs%24elem%2425": "UNKNOWN",
+        "mncs:0.2:operation:web.router.v1::route_match::b8::%24mncs%24elem%2448": "UNKNOWN",
+        "mncs:0.2:operation:web.router.v1::prefix_eq::b2::%24mncs%24elem%2419": "UNKNOWN",
+        "mncs:0.2:operation:web.router.v1::byte_at::b4::%24mncs%24elem%249": "PASS",
+        "mncs:0.2:operation:web.router.v1::prefix_eq::b2::%24mncs%24elem%2418": "UNKNOWN"
+      }
+    },
+    "method": {
+      "current": {
+        "mncs:0.2:operation:web.method.v1::byte_at::b4::%24mncs%24elem%249": "PASS",
+        "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24elem%2431": "PASS"
+      },
+      "compilerOnly": {
+        "mncs:0.2:operation:web.method.v1::byte_at::b4::%24mncs%24elem%249": "PASS",
+        "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24elem%2431": "PASS"
+      }
+    },
+    "uri": {
+      "current": {
+        "mncs:0.2:operation:web.uri.v1::split_target::b17::%24mncs%24elem%2457": "PASS",
+        "mncs:0.2:operation:web.uri.v1::byte_at::b4::%24mncs%24elem%249": "PASS"
+      },
+      "compilerOnly": {
+        "mncs:0.2:operation:web.uri.v1::split_target::b17::%24mncs%24elem%2457": "PASS",
+        "mncs:0.2:operation:web.uri.v1::byte_at::b4::%24mncs%24elem%249": "PASS"
+      }
+    },
+    "version": {
+      "current": {
+        "mncs:0.2:operation:web.version.v1::byte_at::b4::%24mncs%24elem%249": "PASS"
+      },
+      "compilerOnly": {
+        "mncs:0.2:operation:web.version.v1::byte_at::b4::%24mncs%24elem%249": "PASS"
+      }
+    }
+  },
+  "experiments": {
+    "queries": {
+      "identity": "mncs:language:experiment:result:22462d5bb8bb61620a2afbea198491be998c06c3e9912165b15d6299242194f8",
+      "status": "UNKNOWN",
+      "casesMet": 12,
+      "backend": "mncs-portable-wasm-mvp",
+      "reasons": [
+        "compilation retained required unresolved obligations"
+      ]
+    },
+    "routes": {
+      "identity": "mncs:language:experiment:result:9a04f5b63bbe436beb9569c6736fcedc3edcc27eb81d48994c1db6f7acbee6db",
+      "status": "UNKNOWN",
+      "casesMet": 18,
+      "backend": "mncs-portable-wasm-mvp",
+      "reasons": [
+        "compilation retained required unresolved obligations"
+      ]
+    },
+    "service": {
+      "identity": "mncs:language:experiment:result:74bb1601bd058cd7ccda5e4cc4f988fe3c14fd3e949382ad7aa012d37147fe4a",
+      "status": "UNKNOWN",
+      "casesMet": 15,
+      "backend": "mncs-portable-wasm-mvp",
+      "reasons": [
+        "compilation retained required unresolved obligations"
+      ]
+    }
+  }
+}

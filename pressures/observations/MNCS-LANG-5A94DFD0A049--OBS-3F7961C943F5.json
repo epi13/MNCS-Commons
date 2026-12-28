@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "79d66d68b322272a032e2052015b53b55cdf51ff"
+  },
+  "contentDigest": "sha256:90a9fd1c29bbb769d3011e6b50956ddb5c21269f127a7a8aa13bd5dc4bb84aa2",
+  "evidence": [
+    {
+      "id": "web-slots-79d66d6",
+      "kind": "compiler-obligations",
+      "ref": "evidence/web-slots-79d66d6.json",
+      "status": "PASS",
+      "summary": "All 15 Web sequence index obligations pass in method, version, router, query and uri. The compiler alone proves four additional accesses on Web 70f28b4. Five more use explicit span and slot guards. All 45 queries, routes and service Wasm cases met expectations. Other compilation obligations remain UNKNOWN. No runtime check removal claimed."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-3F7961C943F5",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T17:43:48Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-web",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-web",
+    "revision": "922b4bb4aa173c64e451314431895b5b4f240094"
+  },
+  "summary": "All 15 Web sequence index obligations pass in method, version, router, query and uri. The compiler alone proves four additional accesses on Web 70f28b4. Five more use explicit span and slot guards. All 45 queries, routes and service Wasm cases met expectations. Other compilation obligations remain UNKNOWN. No runtime check removal claimed.",
+  "version": "1",
+  "workaround": {}
+}
