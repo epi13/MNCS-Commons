@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:3de81a67203fd87b6a81426d29815fdf9f5437eb7decdaaf4eefa6645c941402",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-A0C3744B0B9A--OBS-1577387DFE7B"
+  ],
+  "from": "accepted",
+  "id": "EVT-39EBE1E4A01B5E4D",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T16:21:00Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "previousEvent": "EVT-B73107308817DDCE",
+  "reason": "Extend exclusive creation with durable positioned write, shrink and delete, and verify failures against disk.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

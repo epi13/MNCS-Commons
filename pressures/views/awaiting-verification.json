@@ -3,6 +3,43 @@
   "pressures": [
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-store"
+      ],
+      "capability": "legacy.p2-004.append-only-host-write-cannot-express-store-file-semantics",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+      "currentValidation": true,
+      "domain": "io.filesystem",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-A0C3744B0B9A",
+      "reconciliation": {
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-LANG-A0C3744B0B9A--OBS-880D0F00F3F4",
+        "observedAt": "2026-12-28T16:21:01Z",
+        "repository": "mncs-compiler",
+        "summary": "Unix Gen-10 Profile 0.19 provides status-returning exclusive creation, positioned write, shrink and regular-file deletion under fs_root. Linux CLI checks passed with real files. Store adoption and downstream recovery verification remain open."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-store"
+      ],
+      "revalidationRequired": false,
+      "severity": "blocker",
+      "status": "available",
+      "target": "language",
+      "title": "Append-only host_write cannot express store file semantics",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language",
@@ -218,6 +255,7 @@
   ],
   "reconciliation": {
     "classificationCounts": {
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "CONSUMER_DEBT": 1,
       "UNRECONCILED": 5
     },

@@ -1,0 +1,19 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:d005f5efa8ce2014dcd8fa0d7cca9c3e5c9e5a6a24add5795b0fcfb626aa57e8",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-A0C3744B0B9A--OBS-1577387DFE7B"
+  ],
+  "from": "confirmed",
+  "id": "EVT-B73107308817DDCE",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T16:20:57Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "previousEvent": "EVT-E18B1291D521B572",
+  "reason": "Require bounded file operations with MNCS-visible status results on a granted namespace.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

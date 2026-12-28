@@ -2160,25 +2160,25 @@
         "mncs-store"
       ],
       "capability": "legacy.p2-004.append-only-host-write-cannot-express-store-file-semantics",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+      "currentValidation": true,
       "domain": "io.filesystem",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-A0C3744B0B9A",
       "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-A0C3744B0B9A--OBS-1577387DFE7B",
-        "observedAt": "2026-12-28T16:01:05Z",
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-LANG-A0C3744B0B9A--OBS-880D0F00F3F4",
+        "observedAt": "2026-12-28T16:21:01Z",
         "repository": "mncs-compiler",
-        "summary": "Gen-10 Unix Profile 0.19 fs_try_create_file returns created (0) or occupied (1) without reopening the name. Eight competing CLI calls returned one creation and seven collisions. Store P2-004 fixture verified chunk readback, mismatch preservation, retry barriers and exact head replacement. Compiler probe only. Store adoption, positioned write, truncate and delete with non-trapping status contracts remain open. Grant and argument failures remain outside the status contract. No Windows or independent native producer claim."
+        "summary": "Unix Gen-10 Profile 0.19 provides status-returning exclusive creation, positioned write, shrink and regular-file deletion under fs_root. Linux CLI checks passed with real files. Store adoption and downstream recovery verification remain open."
       },
       "reporters": [
         "mncs-compiler",
         "mncs-store"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "blocker",
-      "status": "confirmed",
+      "status": "available",
       "target": "language",
       "title": "Append-only host_write cannot express store file semantics",
       "unresolved": true,
@@ -2187,7 +2187,7 @@
       "verificationSummary": {
         "affected": 2,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },
@@ -4157,10 +4157,10 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 4,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 2,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 3,
       "CONSUMER_DEBT": 2,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 17,
+      "PARTIALLY_RESOLVED": 16,
       "RESOLVED": 19,
       "STILL_REPRODUCES": 17,
       "UNRECONCILED": 46

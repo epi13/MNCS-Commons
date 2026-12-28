@@ -1,0 +1,22 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:17bb47555f9a0c7f7c67cc61a6fe5ae8ea8d5bb6bd7c8d5d6b5fcf88b6d4767f",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-A0C3744B0B9A--OBS-1577387DFE7B",
+    "MNCS-LANG-A0C3744B0B9A--OBS-880D0F00F3F4"
+  ],
+  "from": "implementing",
+  "id": "EVT-E0242BF7322498AB",
+  "implementation": {
+    "ref": "mncs-compiler@9ccfdb1917e0ae05fdb7394cf05e5e25cd3d6bf4"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-28T16:21:03Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "previousEvent": "EVT-39EBE1E4A01B5E4D",
+  "reason": "Unix Gen-10 Profile 0.19 provides status-returning exclusive creation, positioned write, shrink and regular-file deletion under fs_root. Linux CLI checks passed with real files. Store adoption and downstream recovery verification remain open.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

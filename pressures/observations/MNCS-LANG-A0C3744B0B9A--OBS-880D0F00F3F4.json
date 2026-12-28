@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:93a9071475496d42a1c56837f208372c8178cb9c12c9d7532a0aeae4dbd33ad9",
+  "evidence": [
+    {
+      "id": "named-mutations-9ccfdb1",
+      "kind": "verification",
+      "ref": "evidence/named-mutations-9ccfdb1.json",
+      "status": "PASS",
+      "summary": "Unix Gen-10 Profile 0.19 provides status-returning exclusive creation, positioned write, shrink and regular-file deletion under fs_root. Linux CLI checks passed with real files. Store adoption and downstream recovery verification remain open."
+    }
+  ],
+  "id": "MNCS-LANG-A0C3744B0B9A--OBS-880D0F00F3F4",
+  "kind": "verification",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T16:21:01Z",
+  "pressureId": "MNCS-LANG-A0C3744B0B9A",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tests/fixtures/gen10_fs_mutate.mncs",
+    "repository": "mncs-compiler",
+    "revision": "9ccfdb1917e0ae05fdb7394cf05e5e25cd3d6bf4"
+  },
+  "summary": "Unix Gen-10 Profile 0.19 provides status-returning exclusive creation, positioned write, shrink and regular-file deletion under fs_root. Linux CLI checks passed with real files. Store adoption and downstream recovery verification remain open.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

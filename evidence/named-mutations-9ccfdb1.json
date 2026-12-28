@@ -1,0 +1,23 @@
+{
+  "compiler": "9ccfdb1917e0ae05fdb7394cf05e5e25cd3d6bf4",
+  "scope": "Linux x86-64, patched Gen-10 CLI, mncs-research-bytecode",
+  "summary": "Unix Gen-10 Profile 0.19 provides status-returning exclusive creation, positioned write, shrink and regular-file deletion under fs_root. Linux CLI checks passed with real files. Store adoption and downstream recovery verification remain open.",
+  "previous": "evidence/store-exclusive-status-b4f5edd.json",
+  "contract": "docs/GENERATION-10.md",
+  "fixture": "tests/fixtures/gen10_fs_mutate.mncs",
+  "commands": [
+    "python3 tools/check_file_mutation.py /path/to/mncs",
+    "python3 tools/check_store_publication.py /path/to/mncs /path/to/mncs-platform/src",
+    "cargo test --locked -p mncs-model --lib fs_resource"
+  ],
+  "platform": "13425a6dbfd361b92ba5eeb639122d753870c476",
+  "checks": [
+    "64 non-UTF-8 name bytes, 64-byte extension, binary overwrite, shrink to zero, delete and absent retry",
+    "Mismatched size, out-of-range offset and growth rejected",
+    "Traversal, missing grant, symlink, directory and shared hard link controls",
+    "Injected file and directory barrier failures return uncertain after mutation",
+    "Intent-only calls preserved bytes",
+    "Exclusive creation race, matching retry, mismatch preservation and eight-byte head replacement"
+  ],
+  "limitations": "Caller must serialize namespace writers under a stable grant root. Expected length does not identify same-sized replacements. Invalid arguments, authority and initial snapshot failures can still fail the call. No Windows, independent native producer or Store adoption claim."
+}

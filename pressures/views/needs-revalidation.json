@@ -2410,43 +2410,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-compiler",
-        "mncs-store"
-      ],
-      "capability": "legacy.p2-004.append-only-host-write-cannot-express-store-file-semantics",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "io.filesystem",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-A0C3744B0B9A",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-A0C3744B0B9A--OBS-1577387DFE7B",
-        "observedAt": "2026-12-28T16:01:05Z",
-        "repository": "mncs-compiler",
-        "summary": "Gen-10 Unix Profile 0.19 fs_try_create_file returns created (0) or occupied (1) without reopening the name. Eight competing CLI calls returned one creation and seven collisions. Store P2-004 fixture verified chunk readback, mismatch preservation, retry barriers and exact head replacement. Compiler probe only. Store adoption, positioned write, truncate and delete with non-trapping status contracts remain open. Grant and argument failures remain outside the status contract. No Windows or independent native producer claim."
-      },
-      "reporters": [
-        "mncs-compiler",
-        "mncs-store"
-      ],
-      "revalidationRequired": true,
-      "severity": "blocker",
-      "status": "confirmed",
-      "target": "language",
-      "title": "Append-only host_write cannot express store file semantics",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 2,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-index"
       ],
       "capability": "legacy.press-005",
@@ -4416,7 +4379,7 @@
       "BACKEND_ONLY": 1,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 28,
+      "PARTIALLY_RESOLVED": 27,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 11,
       "UNRECONCILED": 61
