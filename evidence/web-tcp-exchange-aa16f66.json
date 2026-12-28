@@ -1,0 +1,23 @@
+{
+  "compiler": "aa16f661be6677e0880cf9a92f4733e9cc9c6633",
+  "web": "a29b2fc7291799a40558062b7501abd06dc5c84b",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "scope": "Linux x86-64, IPv4 127.0.0.1 ephemeral port, patched CLI, application boundary only",
+  "command": "python3 bootstrap/gen10/check_tcp_exchange.py /path/to/mncs /path/to/mncs-web /path/to/mncs-stdlib",
+  "applications": [
+    "examples/tcp/server.json",
+    "examples/tcp/client.json"
+  ],
+  "handler": "web.app.v1::serve_bytes",
+  "verified": "Two MNCS applications exchanged a health request and the exact 105-byte HTTP response over explicitly granted loopback TCP. The same Web handler returned exact user and missing-route responses for split writes. Oversized input and six invalid grant configurations were refused.",
+  "controls": [
+    "missing endpoint",
+    "role mismatch",
+    "wildcard bind",
+    "DNS name",
+    "multiple endpoints",
+    "additional filesystem authority",
+    "1025-byte request with limit 1024"
+  ],
+  "remaining": "Unix Gen-10 run-app owns one half-close framed connection per process. Source-level socket effects, persistent guest handles, incremental reads and backpressure remain open."
+}

@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "aa16f661be6677e0880cf9a92f4733e9cc9c6633"
+  },
+  "contentDigest": "sha256:20d50bfeefc95a6511a23b7a071f9f15e3813150285baec765f95f17a6e4a345",
+  "evidence": [
+    {
+      "id": "web-loopback-aa16f66",
+      "kind": "test",
+      "ref": "evidence/web-tcp-exchange-aa16f66.json",
+      "status": "PASS",
+      "summary": "Two MNCS applications exchanged a health request and the exact 105-byte HTTP response over explicitly granted loopback TCP. The same Web handler returned exact user and missing-route responses for split writes. Oversized input and six invalid grant configurations were refused."
+    }
+  ],
+  "id": "MNCS-LANG-11473A6AEAC0--OBS-F24785F8A2DD",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "remainingGap": "Unix Gen-10 run-app owns one half-close framed connection per process. Source-level socket effects, persistent guest handles, incremental reads and backpressure remain open."
+  },
+  "observedAt": "2026-12-28T16:50:57Z",
+  "pressureId": "MNCS-LANG-11473A6AEAC0",
+  "repository": "mncs-web",
+  "reproduction": {
+    "instructions": "python3 bootstrap/gen10/check_tcp_exchange.py /path/to/mncs /path/to/mncs-web /path/to/mncs-stdlib",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "examples/tcp/server.mncs",
+    "repository": "mncs-web",
+    "revision": "a29b2fc7291799a40558062b7501abd06dc5c84b"
+  },
+  "summary": "Two MNCS applications exchanged a health request and the exact 105-byte HTTP response over explicitly granted loopback TCP. The same Web handler returned exact user and missing-route responses for split writes. Oversized input and six invalid grant configurations were refused. Unix Gen-10 run-app owns one half-close framed connection per process. Source-level socket effects, persistent guest handles, incremental reads and backpressure remain open.",
+  "version": "1",
+  "workaround": {}
+}

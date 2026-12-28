@@ -139,17 +139,17 @@
         "mncs-web"
       ],
       "capability": "legacy.web-p-001",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-11473A6AEAC0",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-11473A6AEAC0--OBS-2DA6DA7A48FF",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-11473A6AEAC0--OBS-F24785F8A2DD",
+        "observedAt": "2026-12-28T16:50:57Z",
+        "repository": "mncs-web",
+        "summary": "Two MNCS applications exchanged a health request and the exact 105-byte HTTP response over explicitly granted loopback TCP. The same Web handler returned exact user and missing-route responses for split writes. Oversized input and six invalid grant configurations were refused. Unix Gen-10 run-app owns one half-close framed connection per process. Source-level socket effects, persistent guest handles, incremental reads and backpressure remain open."
       },
       "reporters": [
         "mncs-language",
@@ -614,9 +614,8 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 2,
       "OBSOLETE": 4,
-      "PARTIALLY_RESOLVED": 3,
+      "PARTIALLY_RESOLVED": 4,
       "RESOLVED": 1,
-      "STILL_REPRODUCES": 1,
       "UNRECONCILED": 6
     },
     "unreconciled": 6
