@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:efec6c4d1e110c621219b9fd14b10f0858ecca4b25fa66f3623f43e597529537",
+  "evidence": [
+    {
+      "id": "prs_32060ffc9553d4e0",
+      "kind": "historical-report",
+      "ref": "evidence/environment-source-refresh-8b5c995.json",
+      "status": "UNKNOWN",
+      "summary": "Source revision refreshed after Environment comparison 52332040539. Report content unchanged. No new reproduction or resolution verdict."
+    }
+  ],
+  "id": "MNCS-VERIFY-816DAB5DB3B1--OBS-50F0AAB1F16F",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "environmentPressureId": "prs_32060ffc9553d4e0",
+    "sourceSha256": "ccb04c4c416c54f508afc160292263758ab6cfa896954703513754299cbe2bce"
+  },
+  "observedAt": "2026-12-28T16:07:38Z",
+  "pressureId": "MNCS-VERIFY-816DAB5DB3B1",
+  "repository": "mncs-environment",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "pressures/registry.json",
+    "repository": "mncs-environment",
+    "revision": "8b5c9959af666e4ec03d3c6279dc5d111376eb7f"
+  },
+  "summary": "Source revision refreshed after Environment comparison 52332040539. Report content unchanged. No new reproduction or resolution verdict.",
+  "version": "1",
+  "workaround": {}
+}
