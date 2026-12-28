@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67aab8d0ec920fd23694664ef05b861ee310f9ef"
+  },
+  "contentDigest": "sha256:3874b1678488fa7d3a16076750a340f4c360d63893678e706123b146d665707c",
+  "evidence": [
+    {
+      "id": "environment-import-steps-67aab8d",
+      "kind": "verification",
+      "ref": "evidence/environment-import-steps-67aab8d.json",
+      "status": "PASS",
+      "summary": "Gen-10 now bounds aliased Stdlib calls in Environment pressure_sync.valid. All six registry sources from run 52380913429 passed and three malformed controls returned false within 43 to 18999 reference steps. The outer run function still has no bound. Generating 144 obligations does not discharge them."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-EA9E0DDE1BFE",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T20:46:53Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_import_steps.py",
+    "repository": "mncs-compiler",
+    "revision": "67aab8d0ec920fd23694664ef05b861ee310f9ef"
+  },
+  "summary": "Gen-10 now bounds aliased Stdlib calls in Environment pressure_sync.valid. All six registry sources from run 52380913429 passed and three malformed controls returned false within 43 to 18999 reference steps. The outer run function still has no bound. Generating 144 obligations does not discharge them.",
+  "version": "1",
+  "workaround": {}
+}

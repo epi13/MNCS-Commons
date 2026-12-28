@@ -1,0 +1,61 @@
+{
+  "compiler": "67aab8d0ec920fd23694664ef05b861ee310f9ef",
+  "environment": "2bd40598f3414686bc57e7c988723ec36152b4aa",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "summary": "Gen-10 now bounds aliased Stdlib calls in Environment pressure_sync.valid. All six registry sources from run 52380913429 passed and three malformed controls returned false within 43 to 18999 reference steps. The outer run function still has no bound. Generating 144 obligations does not discharge them.",
+  "source": "src/environment/pressure_sync.mncs",
+  "inventoryRun": 52380913429,
+  "command": "mncs iteration-steps src/environment/pressure_sync.mncs --library ../mncs-stdlib/library",
+  "bounds": {
+    "exact": false,
+    "maxSteps": 18999,
+    "minSteps": 43
+  },
+  "cases": [
+    {
+      "input": "prs_05cd84ec3eed3bdd",
+      "returned": true,
+      "steps": 2678
+    },
+    {
+      "input": "prs_21cdeca1813f412e",
+      "returned": true,
+      "steps": 2727
+    },
+    {
+      "input": "prs_32060ffc9553d4e0",
+      "returned": true,
+      "steps": 2678
+    },
+    {
+      "input": "prs_9ae3906509ef67c7",
+      "returned": true,
+      "steps": 2713
+    },
+    {
+      "input": "prs_a3d2234e5564f0a1",
+      "returned": true,
+      "steps": 2713
+    },
+    {
+      "input": "prs_c2a41e2e5f3230f4",
+      "returned": true,
+      "steps": 2706
+    },
+    {
+      "input": "sha256=x repeated 64 times",
+      "returned": false,
+      "steps": 3363
+    },
+    {
+      "input": "empty revision",
+      "returned": false,
+      "steps": 1668
+    },
+    {
+      "input": "empty path",
+      "returned": false,
+      "steps": 2678
+    }
+  ]
+}
