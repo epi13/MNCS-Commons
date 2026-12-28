@@ -398,37 +398,6 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
-      "capability": "native-source-construction",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "compiler.bootstrap",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-A4589921FB5D",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "Native compiler construction still depends on the image producer",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "unknown",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 1
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-compiler"
-      ],
       "capability": "single-session-jit-finalize-overflow",
       "classification": "UNRECONCILED",
       "currentValidation": false,
@@ -4392,9 +4361,9 @@
       "PARTIALLY_RESOLVED": 29,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 59
+      "UNRECONCILED": 58
     },
-    "unreconciled": 59
+    "unreconciled": 58
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

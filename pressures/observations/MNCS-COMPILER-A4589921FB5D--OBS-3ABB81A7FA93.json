@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:4594ac6ee1ea7908e82c0d9d332d663b96cbc9a231b9b2a65cfb3e039d8220ea",
+  "evidence": [
+    {
+      "id": "constructor-c8f9192",
+      "kind": "verification",
+      "ref": "evidence/gen10-construction-c8f9192.json",
+      "status": "PASS",
+      "summary": "The checkout successor builds the 31-module standalone AMD64 constructor. Both image formats reuse interior call-result storage, including a live projected field. The return suite passed 55,101 comparisons. A 28-helper installation renews all 40 tools without archives. A fresh install still needs 25 VM artifacts and three C projections plus a compiler seed. Python packaging, the VM, C11 and the 48-word frame limit remain."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-3ABB81A7FA93",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "c8f91924e72c880216dccd7eb92c6e78fdf129ba"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-28T23:46:27Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/constructor-gaps.json",
+    "repository": "mncs-compiler",
+    "revision": "c8f91924e72c880216dccd7eb92c6e78fdf129ba"
+  },
+  "summary": "The checkout successor builds the 31-module standalone AMD64 constructor. Both image formats reuse interior call-result storage, including a live projected field. The return suite passed 55,101 comparisons. A 28-helper installation renews all 40 tools without archives. A fresh install still needs 25 VM artifacts and three C projections plus a compiler seed. Python packaging, the VM, C11 and the 48-word frame limit remain.",
+  "version": "1",
+  "workaround": {}
+}
