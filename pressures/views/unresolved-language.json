@@ -1684,6 +1684,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-environment",
         "mncs-language"
       ],
@@ -1697,6 +1698,7 @@
         "classification": "UNRECONCILED"
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -1708,9 +1710,9 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
-        "pass": 0,
+        "pass": 1,
         "unknown": 0
       }
     },

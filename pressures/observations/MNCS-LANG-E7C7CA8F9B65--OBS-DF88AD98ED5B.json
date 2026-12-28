@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8841e05a1615a7d122386fb741d2f7d99a7861f2549696be277f23cacd961eb4",
+  "evidence": [
+    {
+      "id": "compiler-replay-8886e12",
+      "kind": "verification",
+      "ref": "https://github.com/epi13/mncs-compiler/actions/runs/52264931691",
+      "status": "PASS",
+      "summary": "GitHub Linux backend CI passed the cold cache lock test, eight simultaneous generic executions and the three backend suites after per-digest locking. This verifies the compiler workflow independently of the original Forge runs."
+    }
+  ],
+  "id": "MNCS-LANG-E7C7CA8F9B65--OBS-DF88AD98ED5B",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:24:36Z",
+  "pressureId": "MNCS-LANG-E7C7CA8F9B65",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".github/workflows/gen10-backends.yml",
+    "repository": "mncs-compiler",
+    "revision": "8886e12273b4e2670d3be883eb3ab12dad5e5912"
+  },
+  "summary": "GitHub Linux backend CI passed the cold cache lock test, eight simultaneous generic executions and the three backend suites after per-digest locking. This verifies the compiler workflow independently of the original Forge runs.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

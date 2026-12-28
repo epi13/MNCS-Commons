@@ -1,0 +1,37 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:21fdeaa0ccedb90f06a1927c6768db0c56bf7ef7e41e98d97b499672ce0225ea",
+  "evidence": [
+    {
+      "id": "compiler-replay-155ce24",
+      "kind": "verification",
+      "ref": "mncs-compiler@155ce2478ee68004be057c5a7aad41f300789cf7:bootstrap/gen10/README.md#finite-values-in-the-gen-10-call-schema",
+      "status": "PASS",
+      "summary": "Gen-10 call schema now documents named inputs and identity-bearing results. The Linux CLI built from 8886e12 passed three Doc 92659d4 RegionStatus round trips, two Language f06513c Verdict payloads and seven invalid requests with both warm and fresh caches. No wire format change."
+    }
+  ],
+  "id": "MNCS-LANG-6C4C98A69E44--OBS-AC9703B38316",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T09:24:36Z",
+  "pressureId": "MNCS-LANG-6C4C98A69E44",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_finite_wire.py",
+    "repository": "mncs-compiler",
+    "revision": "155ce2478ee68004be057c5a7aad41f300789cf7"
+  },
+  "summary": "Gen-10 call schema now documents named inputs and identity-bearing results. The Linux CLI built from 8886e12 passed three Doc 92659d4 RegionStatus round trips, two Language f06513c Verdict payloads and seven invalid requests with both warm and fresh caches. No wire format change.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
