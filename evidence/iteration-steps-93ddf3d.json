@@ -1,0 +1,365 @@
+{
+  "compiler": "93ddf3d2a41ff3929bb71c3abbcb6545374b4023",
+  "commons": "2a61412a4ddd9a19e39f890ad62d4947e4fd4f55",
+  "web": "922b4bb4aa173c64e451314431895b5b4f240094",
+  "summary": "Gen-10 iteration-steps derives local traversal costs before execution. All eight Commons formulas matched the independent checker and 18 recorded cases. Eight Web traces matched local costs plus descendant and outside steps. Exact budgets returned and one fewer step exhausted. Nonlinear outer loops, general resource costs and early exits remain unresolved.",
+  "command": "mncs iteration-steps <source>",
+  "commonsCosts": {
+    "iterations": [
+      {
+        "formula": {
+          "body": "b5",
+          "callsPerTrip": [],
+          "countValue": "$mncs$iteration_domain_len$4",
+          "exit": "b6",
+          "finalHeader": 3,
+          "header": "b4",
+          "localCeiling": 2819,
+          "maxTrips": 256,
+          "minTrips": 0,
+          "perTrip": 11,
+          "preheader": "b3"
+        },
+        "function": "bytes_equal",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::bytes_equal::i"
+      },
+      {
+        "formula": {
+          "body": "b2",
+          "callsPerTrip": [
+            "bytes_equal"
+          ],
+          "countValue": "$mncs$iteration_domain_len$0",
+          "exit": "b3",
+          "finalHeader": 3,
+          "header": "b1",
+          "localCeiling": 323,
+          "maxTrips": 32,
+          "minTrips": 0,
+          "perTrip": 10,
+          "preheader": "entry"
+        },
+        "function": "contains_repository",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::contains_repository::i"
+      },
+      {
+        "formula": {
+          "body": "b5",
+          "callsPerTrip": [
+            "include_pressure_transition"
+          ],
+          "countValue": "$mncs$iteration_domain_len$10",
+          "exit": "b6",
+          "finalHeader": 3,
+          "header": "b4",
+          "localCeiling": 2819,
+          "maxTrips": 256,
+          "minTrips": 0,
+          "perTrip": 11,
+          "preheader": "b3"
+        },
+        "function": "advance_pressure_lifecycle",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::advance_pressure_lifecycle::i"
+      },
+      {
+        "formula": {
+          "body": "b2",
+          "callsPerTrip": [
+            "advance_pressure_lifecycle"
+          ],
+          "countValue": "$mncs$iteration_domain_len$7",
+          "exit": "b3",
+          "finalHeader": 3,
+          "header": "b1",
+          "localCeiling": 2051,
+          "maxTrips": 256,
+          "minTrips": 0,
+          "perTrip": 8,
+          "preheader": "entry"
+        },
+        "function": "pressure_lifecycle_projection",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::pressure_lifecycle_projection::i"
+      },
+      {
+        "formula": {
+          "body": "b5",
+          "callsPerTrip": [
+            "pressure_severity_code",
+            "pressure_severity_code"
+          ],
+          "countValue": "$mncs$iteration_domain_len$4",
+          "exit": "b6",
+          "finalHeader": 3,
+          "header": "b4",
+          "localCeiling": 75,
+          "maxTrips": 6,
+          "minTrips": 0,
+          "perTrip": 12,
+          "preheader": "b3"
+        },
+        "function": "severity_matches",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::severity_matches::i"
+      },
+      {
+        "formula": {
+          "body": "b5",
+          "callsPerTrip": [
+            "bytes_equal"
+          ],
+          "countValue": "$mncs$iteration_domain_len$9",
+          "exit": "b6",
+          "finalHeader": 3,
+          "header": "b4",
+          "localCeiling": 355,
+          "maxTrips": 32,
+          "minTrips": 0,
+          "perTrip": 11,
+          "preheader": "b3"
+        },
+        "function": "profile_matches",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::profile_matches::i"
+      },
+      {
+        "formula": {
+          "body": "b2",
+          "callsPerTrip": [
+            "query_item",
+            "pressure_matches_item",
+            "push_query_item"
+          ],
+          "countValue": "$mncs$iteration_domain_len$1",
+          "exit": "b3",
+          "finalHeader": 3,
+          "header": "b1",
+          "localCeiling": 3331,
+          "maxTrips": 256,
+          "minTrips": 0,
+          "perTrip": 13,
+          "preheader": "entry"
+        },
+        "function": "query_pressure_rows",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::query_pressure_rows::i"
+      },
+      {
+        "formula": {
+          "body": "b2",
+          "callsPerTrip": [
+            "query_item",
+            "pressure_view_matches_item",
+            "push_query_item"
+          ],
+          "countValue": "$mncs$iteration_domain_len$1",
+          "exit": "b3",
+          "finalHeader": 3,
+          "header": "b1",
+          "localCeiling": 3331,
+          "maxTrips": 256,
+          "minTrips": 0,
+          "perTrip": 13,
+          "preheader": "entry"
+        },
+        "function": "query_pressure_view",
+        "status": "DERIVED",
+        "subject": "mncs:0.2:iteration:commons.pressure.lifecycle::query_pressure_view::i"
+      }
+    ],
+    "schema_version": "0.1",
+    "scope": "exhausted_reference_frame"
+  },
+  "commonsReplay": "evidence/gen10-native/commons-iteration-steps.json in mncs-compiler",
+  "webReplay": {
+    "token_valid": {
+      "formula": {
+        "body": "b14",
+        "callsPerTrip": [
+          "is_token_char"
+        ],
+        "countValue": "$mncs$iteration_domain_len$19",
+        "exit": "b15",
+        "finalHeader": 3,
+        "header": "b13",
+        "localCeiling": 16387,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 16,
+        "preheader": "b12"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 51,
+        "nested": 192,
+        "outside": 27,
+        "total": 270
+      }
+    },
+    "key_eq": {
+      "formula": {
+        "body": "b14",
+        "callsPerTrip": [],
+        "countValue": "$mncs$iteration_domain_len$27",
+        "exit": "b15",
+        "finalHeader": 3,
+        "header": "b13",
+        "localCeiling": 24579,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 24,
+        "preheader": "b12"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 75,
+        "nested": 0,
+        "outside": 34,
+        "total": 109
+      }
+    },
+    "pairs_valid": {
+      "formula": {
+        "body": "b11",
+        "callsPerTrip": [
+          "pct_ok"
+        ],
+        "countValue": "$mncs$iteration_domain_len$16",
+        "exit": "b12",
+        "finalHeader": 3,
+        "header": "b10",
+        "localCeiling": 19459,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 19,
+        "preheader": "b9"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 60,
+        "nested": 18,
+        "outside": 23,
+        "total": 101
+      }
+    },
+    "query_value": {
+      "formula": {
+        "body": "b11",
+        "callsPerTrip": [
+          "step_pair"
+        ],
+        "countValue": "$mncs$iteration_domain_len$28",
+        "exit": "b12",
+        "finalHeader": 3,
+        "header": "b10",
+        "localCeiling": 19459,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 19,
+        "preheader": "b9"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 60,
+        "nested": 59,
+        "outside": 179,
+        "total": 298
+      }
+    },
+    "split_target": {
+      "formula": {
+        "body": "b17",
+        "callsPerTrip": [
+          "extend_target"
+        ],
+        "countValue": "$mncs$iteration_domain_len$40",
+        "exit": "b18",
+        "finalHeader": 3,
+        "header": "b16",
+        "localCeiling": 16387,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 16,
+        "preheader": "b15"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 51,
+        "nested": 294,
+        "outside": 57,
+        "total": 402
+      }
+    },
+    "param_match": {
+      "formula": {
+        "body": "b17",
+        "callsPerTrip": [],
+        "countValue": "$mncs$iteration_domain_len$20",
+        "exit": "b18",
+        "finalHeader": 3,
+        "header": "b16",
+        "localCeiling": 24579,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 24,
+        "preheader": "b15"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 75,
+        "nested": 0,
+        "outside": 141,
+        "total": 216
+      }
+    },
+    "prefix_eq": {
+      "formula": {
+        "body": "b14",
+        "callsPerTrip": [],
+        "countValue": "$mncs$iteration_domain_len$20",
+        "exit": "b15",
+        "finalHeader": 3,
+        "header": "b13",
+        "localCeiling": 27651,
+        "maxTrips": 1024,
+        "minTrips": 0,
+        "perTrip": 27,
+        "preheader": "b12"
+      },
+      "observed": {
+        "trips": 3,
+        "local": 84,
+        "nested": 0,
+        "outside": 28,
+        "total": 112
+      }
+    },
+    "route_match": {
+      "formula": {
+        "body": "b8",
+        "callsPerTrip": [
+          "fold_route"
+        ],
+        "countValue": "$mncs$iteration_domain_len$26",
+        "exit": "b9",
+        "finalHeader": 3,
+        "header": "b7",
+        "localCeiling": 339,
+        "maxTrips": 16,
+        "minTrips": 16,
+        "perTrip": 21,
+        "preheader": "b6"
+      },
+      "observed": {
+        "trips": 16,
+        "local": 339,
+        "nested": 197,
+        "outside": 26,
+        "total": 562
+      }
+    }
+  }
+}

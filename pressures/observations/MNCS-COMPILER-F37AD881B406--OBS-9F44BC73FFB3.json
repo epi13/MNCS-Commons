@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "93ddf3d2a41ff3929bb71c3abbcb6545374b4023"
+  },
+  "contentDigest": "sha256:3050825af759bb20fe85a0ad604dd4c91d100e4fc196474d18169ca77fe35019",
+  "evidence": [
+    {
+      "id": "iteration-steps-93ddf3d",
+      "kind": "verification",
+      "ref": "evidence/iteration-steps-93ddf3d.json",
+      "status": "PASS",
+      "summary": "Gen-10 iteration-steps derives local traversal costs before execution. All eight Commons formulas matched the independent checker and 18 recorded cases. Eight Web traces matched local costs plus descendant and outside steps. Exact budgets returned and one fewer step exhausted. Nonlinear outer loops, general resource costs and early exits remain unresolved."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-9F44BC73FFB3",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-28T19:13:10Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-commons",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_iteration_steps.py",
+    "repository": "mncs-compiler",
+    "revision": "93ddf3d2a41ff3929bb71c3abbcb6545374b4023"
+  },
+  "summary": "Gen-10 iteration-steps derives local traversal costs before execution. All eight Commons formulas matched the independent checker and 18 recorded cases. Eight Web traces matched local costs plus descendant and outside steps. Exact budgets returned and one fewer step exhausted. Nonlinear outer loops, general resource costs and early exits remain unresolved.",
+  "version": "1",
+  "workaround": {}
+}
