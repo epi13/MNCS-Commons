@@ -1,0 +1,231 @@
+{
+  "platform": "Linux x86_64",
+  "compiler": "b65bec12078fcceb21d4e57920958547452daca0",
+  "bootstrap": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "baselineBinary": "216df3f098426baee67b3b2080d36d595a5993decba168e5512d1c790c2d40a8",
+  "candidateBinary": "fc798e681c6a044d211bc7812a8ad1af51d7895c1381aee310b105e587441603",
+  "command": "mncs obligations SOURCE",
+  "scope": "Nine standalone Web modules without use declarations and the Commons pressure lifecycle kernel. Compilation obligations only. Runtime checks retained.",
+  "results": {
+    "src/web/method.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "0f167cd97234f9a90d95f109f0f9063c658df7641b563acd07e2d11a4a1212f8",
+      "before": {
+        "PASS": 54,
+        "UNKNOWN": 7
+      },
+      "after": {
+        "PASS": 56,
+        "UNKNOWN": 5
+      },
+      "changed": [
+        {
+          "identity": "mncs:0.2:obligation:body:sequence-index-bounds:7606aed9d5113a02cc53b9be100f8fab38d72bf560859b1cc497d0b0941d2510",
+          "subject": "mncs:0.2:operation:web.method.v1::byte_at::b4::%24mncs%24elem%249",
+          "before": "runtime-checked-sequence-index",
+          "after": "language-guarded-sequence-range",
+          "dependencies": 19
+        },
+        {
+          "identity": "mncs:0.2:obligation:body:sequence-index-bounds:8c51f04ca2d700944b8c3eb04b72d519a62b396f22d954565027978d126f467d",
+          "subject": "mncs:0.2:operation:web.method.v1::token_valid::b14::%24mncs%24elem%2431",
+          "before": "runtime-checked-sequence-index",
+          "after": "language-guarded-sequence-range",
+          "dependencies": 51
+        }
+      ],
+      "remaining": {
+        "no-exact-body-cost-evidence": 1,
+        "body-machine-intent": 4
+      }
+    },
+    "src/web/error.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "cbc7e805cfd057b6702df6dcd4101b24a7b5ff0da8b88071c23014aa2b32f86b",
+      "before": {
+        "PASS": 2
+      },
+      "after": {
+        "PASS": 2
+      },
+      "changed": [],
+      "remaining": {}
+    },
+    "src/web/limits.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "0656b95f3ea14e6a1eccf9ada1bb98ba691493d15a6a699f45ba3711564e6f73",
+      "before": {
+        "PASS": 7,
+        "UNKNOWN": 2
+      },
+      "after": {
+        "PASS": 7,
+        "UNKNOWN": 2
+      },
+      "changed": [],
+      "remaining": {
+        "body-machine-intent": 2
+      }
+    },
+    "src/web/query.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "f1eaaf7313adaa3fd027ddc5ff616a5ae82e1362180d4750a5fec7722357adbf",
+      "before": {
+        "PASS": 50,
+        "UNKNOWN": 21
+      },
+      "after": {
+        "PASS": 50,
+        "UNKNOWN": 21
+      },
+      "changed": [],
+      "remaining": {
+        "no-exact-body-cost-evidence": 3,
+        "body-machine-intent": 13,
+        "runtime-checked-sequence-index": 5
+      }
+    },
+    "src/web/router.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "ad9d6e46b40d9607cf4735ca4cf05aed8b97fabd71495a5ddd47d32de925354d",
+      "before": {
+        "PASS": 54,
+        "UNKNOWN": 21
+      },
+      "after": {
+        "PASS": 55,
+        "UNKNOWN": 20
+      },
+      "changed": [
+        {
+          "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:9d2b64fcdbfd164f3d3844a75dd50dfeca5e6a1fbe6e8371d63dfb72cc4702ab",
+          "subject": "mncs:0.2:operation:web.router.v1::table_push::b3::%24mncs%24rep%2410",
+          "before": "runtime-checked-functional-update",
+          "after": "language-guarded-sequence-range",
+          "dependencies": 16
+        }
+      ],
+      "remaining": {
+        "no-exact-body-cost-evidence": 3,
+        "body-machine-intent": 12,
+        "runtime-checked-sequence-index": 5
+      }
+    },
+    "src/web/status.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "13fa5519c3d12978b7b820a8a2e3475a75c5dd38c3341405eef0870ee850db6c",
+      "before": {
+        "PASS": 3
+      },
+      "after": {
+        "PASS": 3
+      },
+      "changed": [],
+      "remaining": {}
+    },
+    "src/web/transport.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "8e2bbf0ce48a0dfac60e2ad05b21ef904a30548b26837b1a478b0bf8f3e0dba4",
+      "before": {
+        "PASS": 3,
+        "UNKNOWN": 10
+      },
+      "after": {
+        "PASS": 3,
+        "UNKNOWN": 10
+      },
+      "changed": [],
+      "remaining": {
+        "symbolic-Checked": 4,
+        "body-machine-intent": 4,
+        "runtime-checked-span-copy": 2
+      }
+    },
+    "src/web/uri.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "49968c267f5c09fa51cf00a19f2a27e1da31e2da4a05d9ac9ab0e8c8464ccb6b",
+      "before": {
+        "PASS": 31,
+        "UNKNOWN": 6
+      },
+      "after": {
+        "PASS": 32,
+        "UNKNOWN": 5
+      },
+      "changed": [
+        {
+          "identity": "mncs:0.2:obligation:body:sequence-index-bounds:4d5a95f90ed826be917b94b058566dd669e48a025462ff45cfb7bf23e0ded82c",
+          "subject": "mncs:0.2:operation:web.uri.v1::byte_at::b4::%24mncs%24elem%249",
+          "before": "runtime-checked-sequence-index",
+          "after": "language-guarded-sequence-range",
+          "dependencies": 19
+        }
+      ],
+      "remaining": {
+        "no-exact-body-cost-evidence": 1,
+        "body-machine-intent": 3,
+        "runtime-checked-sequence-index": 1
+      }
+    },
+    "src/web/version.mncs": {
+      "repository": "mncs-web",
+      "revision": "a86a336aaada54fdd3fc0f05de168601fdfba045",
+      "sourceSha256": "65da4ea8d3c7f8c483c8eae9451f7186ad001a52cd5efee1ed188bb11b618a90",
+      "before": {
+        "PASS": 17,
+        "UNKNOWN": 2
+      },
+      "after": {
+        "PASS": 18,
+        "UNKNOWN": 1
+      },
+      "changed": [
+        {
+          "identity": "mncs:0.2:obligation:body:sequence-index-bounds:94705840766457f4712a7f01811b1ed6006173d788c4a19bc5df4a49e98bb74c",
+          "subject": "mncs:0.2:operation:web.version.v1::byte_at::b4::%24mncs%24elem%249",
+          "before": "runtime-checked-sequence-index",
+          "after": "language-guarded-sequence-range",
+          "dependencies": 19
+        }
+      ],
+      "remaining": {
+        "body-machine-intent": 1
+      }
+    },
+    "src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs": {
+      "repository": "MNCS-Commons",
+      "revision": "d62c0081c7353094cfaffa77b1ceebedcebcbfec",
+      "sourceSha256": "048d6615b59b07164adbc5c1cea319103bccf7285b2ec79b794a6e5476ddcb73",
+      "before": {
+        "PASS": 115,
+        "UNKNOWN": 13
+      },
+      "after": {
+        "PASS": 116,
+        "UNKNOWN": 12
+      },
+      "changed": [
+        {
+          "identity": "mncs:0.2:obligation:body:sequence-replace-bounds:2c1e9aa436def7daa0ee24d5063a5677d3cb461677d334890478dbcf1eae2bb1",
+          "subject": "mncs:0.2:operation:commons.pressure.lifecycle::push_query_item::b3::%24mncs%24rep%2410",
+          "before": "runtime-checked-functional-update",
+          "after": "language-guarded-sequence-range",
+          "dependencies": 15
+        }
+      ],
+      "remaining": {
+        "no-exact-body-cost-evidence": 8,
+        "body-machine-intent": 3,
+        "checked-view-range-construction": 1
+      }
+    }
+  }
+}

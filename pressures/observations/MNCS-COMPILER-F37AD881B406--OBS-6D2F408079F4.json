@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:738708054e274bf10edd0f5c840007ca1947505b7d0c8b2c99214b3fc0eea01f",
+  "evidence": [
+    {
+      "id": "guarded-sequence-kernel-b65bec1",
+      "kind": "compiler-obligations",
+      "ref": "evidence/gen10-guarded-bounds-20261228.json",
+      "status": "PASS",
+      "summary": "Commons push_query_item exact replacement proved using the guard on the same immutable builder field. Kernel moved from 115 to 116 PASS, 12 UNKNOWN remain including the unguarded finish_query view. No change to machine intent or cost evidence."
+    }
+  ],
+  "id": "MNCS-COMPILER-F37AD881B406--OBS-6D2F408079F4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:17:40Z",
+  "pressureId": "MNCS-COMPILER-F37AD881B406",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/static-proofs.patch",
+    "repository": "mncs-compiler",
+    "revision": "b65bec12078fcceb21d4e57920958547452daca0"
+  },
+  "summary": "Commons push_query_item exact replacement proved using the guard on the same immutable builder field. Kernel moved from 115 to 116 PASS, 12 UNKNOWN remain including the unguarded finish_query view. No change to machine intent or cost evidence.",
+  "version": "1",
+  "workaround": {}
+}

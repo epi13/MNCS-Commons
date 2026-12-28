@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ab7388fb38b746d1459e6219b4896cf0a9d10a470d3127e983f7556e9a30db9d",
+  "evidence": [
+    {
+      "id": "guarded-sequence-web-b65bec1",
+      "kind": "compiler-obligations",
+      "ref": "evidence/gen10-guarded-bounds-20261228.json",
+      "status": "PASS",
+      "summary": "Web method.byte_at and token_valid now discharge their index obligations. Five previously UNKNOWN sequence accesses proved across method, router, uri and version. Nine standalone modules compared by obligation identity. Five non-index obligations remain UNKNOWN in method. No runtime check removal or whole-parser claim."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-710EFC351CD9",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-28T08:17:40Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/static-proofs.patch",
+    "repository": "mncs-compiler",
+    "revision": "b65bec12078fcceb21d4e57920958547452daca0"
+  },
+  "summary": "Web method.byte_at and token_valid now discharge their index obligations. Five previously UNKNOWN sequence accesses proved across method, router, uri and version. Nine standalone modules compared by obligation identity. Five non-index obligations remain UNKNOWN in method. No runtime check removal or whole-parser claim.",
+  "version": "1",
+  "workaround": {}
+}
