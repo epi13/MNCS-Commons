@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:034922e516d374c8a637a6e676c0d7e6ef499bcbea8f3cfefa16a5aad9cbcd73",
+  "evidence": [
+    {
+      "id": "native-a54ebe0",
+      "kind": "test",
+      "ref": "mncs-compiler@a54ebe06b060d74227595415f20d8ee1c0d85adc:evidence/gen10-native/binary32-signed.json",
+      "status": "PASS",
+      "summary": "The opt-in Linux AMD64 compiler now proves signed binary32 intervals and safe opposite-sign sums. Across 43 programs, 19,780 executions including 7,362 expected traps matched the previous results while emitted finiteness checks fell from 165 to 140."
+    },
+    {
+      "id": "vm-a54ebe0",
+      "kind": "test",
+      "ref": "mncs-compiler@a54ebe06b060d74227595415f20d8ee1c0d85adc:evidence/gen10-native/binary32-ranges.json",
+      "status": "FAIL",
+      "summary": "The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-0DF49BE4E45B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "1e30ac2a86c9a33761296cf2678890502f9049d67207e28a33e9d409d77f16be"
+  },
+  "observedAt": "2026-12-29T11:35:20Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "a54ebe06b060d74227595415f20d8ee1c0d85adc",
+    "sha256": "1e30ac2a86c9a33761296cf2678890502f9049d67207e28a33e9d409d77f16be"
+  },
+  "summary": "The opt-in Linux AMD64 compiler now proves signed binary32 intervals and safe opposite-sign sums. Across 43 programs, 19,780 executions including 7,362 expected traps matched the previous results while emitted finiteness checks fell from 165 to 140. The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified.",
+  "version": "1",
+  "workaround": {}
+}
