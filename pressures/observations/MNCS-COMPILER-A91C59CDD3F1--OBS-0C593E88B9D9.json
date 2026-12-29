@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:522855e4f1eb6a126847426613156a8871eff9c4f8d784bf3027c9efd2174429",
+  "evidence": [
+    {
+      "id": "vm-boundaries-01f9eaf",
+      "kind": "test",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "Default and arbitrary-precision JSON configurations preserve integer nodes through the supported 64-bit extrema. Wider values remain outside the format."
+    }
+  ],
+  "id": "MNCS-COMPILER-A91C59CDD3F1--OBS-0C593E88B9D9",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "603df3cbef340a00b58f1eed2db335112436858d656ddd24f494f8b7a4237767",
+    "vmPressureId": "P-VM-COMPILER-002"
+  },
+  "observedAt": "2026-12-29T04:09:09Z",
+  "pressureId": "MNCS-COMPILER-A91C59CDD3F1",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-COMPILER-002",
+    "path": "pressures/P-VM-COMPILER-002.md",
+    "repository": "mncs-vm",
+    "revision": "74f9b806c135098c04e27bafb5167b94d13c388a",
+    "sha256": "603df3cbef340a00b58f1eed2db335112436858d656ddd24f494f8b7a4237767"
+  },
+  "summary": "Default and arbitrary-precision JSON configurations preserve integer nodes through the supported 64-bit extrema. Wider values remain outside the format.",
+  "version": "1",
+  "workaround": {}
+}

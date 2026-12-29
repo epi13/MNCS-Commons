@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-language",
+    "mncs-vm"
+  ],
+  "capability": "executable-section-embeds-compiler-internals",
+  "contentDigest": "sha256:3907578922f373b27898d2f8f62ed601b9d81f45511e087195427ab13e9d8b7f",
+  "discoveredAt": "2026-12-29T04:09:09Z",
+  "discoveredBy": "mncs-vm",
+  "domain": "artifact.projection",
+  "id": "MNCS-LANG-399DCBCC0A21",
+  "identity": {
+    "capability": "executable-section-embeds-compiler-internals",
+    "domain": "artifact.projection",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-LANG-002",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-LANG-002"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-LANG-002.md",
+    "signature": "legacy:mncs-vm:P-VM-LANG-002"
+  },
+  "requiredBehavior": "Separate selected SSA code from compiler program internals",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "P-VM-LANG-002",
+    "path": "pressures/P-VM-LANG-002.md",
+    "repository": "mncs-vm",
+    "revision": "6ab5624d8639c5ca76d2ac0d3d058e3c118129bb",
+    "sha256": "8a41d3f13baf946bcf5a1ff74bb49604c605edc024d3e4776df68ad00452d7cb"
+  },
+  "summary": "The native emitter produced standalone selected SSA graphs. The historical research payload was not retested.",
+  "target": "language",
+  "title": "Separate selected SSA code from compiler program internals",
+  "version": "1"
+}

@@ -10,7 +10,20 @@
       "MNCS-ECO-C1893173AD98"
     ],
     "artifact.admission": [
-      "MNCS-COMPILER-927FF9F3CFC8"
+      "MNCS-COMPILER-927FF9F3CFC8",
+      "MNCS-RUNTIME-3F974AE6C27B"
+    ],
+    "artifact.cli": [
+      "MNCS-COMPILER-25519EDBA2F1"
+    ],
+    "artifact.emission": [
+      "MNCS-COMPILER-8DFA79190A9B"
+    ],
+    "artifact.encoding": [
+      "MNCS-COMPILER-A91C59CDD3F1"
+    ],
+    "artifact.projection": [
+      "MNCS-LANG-399DCBCC0A21"
     ],
     "backend": [
       "MNCS-LANG-21A2AA307869",
@@ -168,6 +181,9 @@
     ],
     "evidence.identity": [
       "MNCS-TOOLING-9FEE08F6756E"
+    ],
+    "execution.identity": [
+      "MNCS-LANG-8C0FD1E86404"
     ],
     "fabric.native-artifact-distribution": [
       "MNCS-RUNTIME-1424E0F55483"

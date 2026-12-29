@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-language",
+    "mncs-vm"
+  ],
+  "capability": "requests-are-name-bound,-not-identity-bound",
+  "contentDigest": "sha256:0b2e324e26cd2539433cd6e3ac6f33ce75845eb4686ecd12bc0e7ed0db253616",
+  "discoveredAt": "2026-12-29T04:09:09Z",
+  "discoveredBy": "mncs-vm",
+  "domain": "execution.identity",
+  "id": "MNCS-LANG-8C0FD1E86404",
+  "identity": {
+    "capability": "requests-are-name-bound,-not-identity-bound",
+    "domain": "execution.identity",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-LANG-001",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-LANG-001"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-LANG-001.md",
+    "signature": "legacy:mncs-vm:P-VM-LANG-001"
+  },
+  "requiredBehavior": "Support identity-bound callable execution requests",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "P-VM-LANG-001",
+    "path": "pressures/P-VM-LANG-001.md",
+    "repository": "mncs-vm",
+    "revision": "6ab5624d8639c5ca76d2ac0d3d058e3c118129bb",
+    "sha256": "48581878e30c8a267364746fbf71c233b69ef22a24745f7ee3ee4f5ddb5769ae"
+  },
+  "summary": "The installed runner accepted SSA identities and rejected semantic IDs in the SSA field. The Language request API remains unverified.",
+  "target": "language",
+  "title": "Support identity-bound callable execution requests",
+  "version": "1"
+}

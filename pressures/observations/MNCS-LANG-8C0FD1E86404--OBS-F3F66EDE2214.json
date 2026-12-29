@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:777a0128f1e9e7a74c03bc00f444d75e2c4ba7bc5492966250e295747828b343",
+  "evidence": [
+    {
+      "id": "vm-boundaries-01f9eaf",
+      "kind": "test",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "The installed runner accepted SSA identities and rejected semantic IDs in the SSA field. The Language request API remains unverified."
+    }
+  ],
+  "id": "MNCS-LANG-8C0FD1E86404--OBS-F3F66EDE2214",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "48581878e30c8a267364746fbf71c233b69ef22a24745f7ee3ee4f5ddb5769ae",
+    "vmPressureId": "P-VM-LANG-001"
+  },
+  "observedAt": "2026-12-29T04:09:09Z",
+  "pressureId": "MNCS-LANG-8C0FD1E86404",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-LANG-001",
+    "path": "pressures/P-VM-LANG-001.md",
+    "repository": "mncs-vm",
+    "revision": "6ab5624d8639c5ca76d2ac0d3d058e3c118129bb",
+    "sha256": "48581878e30c8a267364746fbf71c233b69ef22a24745f7ee3ee4f5ddb5769ae"
+  },
+  "summary": "The installed runner accepted SSA identities and rejected semantic IDs in the SSA field. The Language request API remains unverified.",
+  "version": "1",
+  "workaround": {}
+}

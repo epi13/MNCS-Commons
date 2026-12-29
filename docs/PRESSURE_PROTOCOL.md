@@ -331,3 +331,17 @@ A current plan establishes source coverage only. Historical reports of
 resolution and design decisions remain unverified until checked against
 the relevant workload. The scheduled job has read-only access and retains
 the inventory, authority projection and plan for review.
+
+### VM reports
+
+The same workflow checks `mncs-vm/pressures/P-VM-*.md` using each filename
+stem as its local identity, `metadata.vmPressureId` and
+`evidence/vm-pressure-heads.json`. It runs a separate native comparison
+against the VM repository view. A compiler-side test with a retained VM
+executable must identify its digest and scope. It cannot qualify a new
+launcher solely because the report files are unchanged.
+
+The historical registry adapter used for the first import lacked the
+`mncs-vm` alias. The import used an isolated copy with the exact mapping
+`mncs-vm` to `mncs-vm` after checking all three reporter inventories.
+Check that mapping before using an older adapter to regenerate views.

@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-vm"
+  ],
+  "capability": "no-direct-canonical-artifact-emission",
+  "contentDigest": "sha256:5375322ef8d1c0bc2b56f4cfede48a3778a9e9afd72d473a8048700598a9fd09",
+  "discoveredAt": "2026-12-29T04:09:09Z",
+  "discoveredBy": "mncs-vm",
+  "domain": "artifact.emission",
+  "id": "MNCS-COMPILER-8DFA79190A9B",
+  "identity": {
+    "capability": "no-direct-canonical-artifact-emission",
+    "domain": "artifact.emission",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-COMPILER-001",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-COMPILER-001"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-COMPILER-001.md",
+    "signature": "legacy:mncs-vm:P-VM-COMPILER-001"
+  },
+  "requiredBehavior": "Emit canonical selected SSA artifacts directly",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "P-VM-COMPILER-001",
+    "path": "pressures/P-VM-COMPILER-001.md",
+    "repository": "mncs-vm",
+    "revision": "6ab5624d8639c5ca76d2ac0d3d058e3c118129bb",
+    "sha256": "969a1e2659fb24cdf011ddebb28f642bb7d0a6f4dfe9e4244a6aa3e0537c1d2a"
+  },
+  "summary": "Native emission supplied 20 code-only artifacts for typed integer functions. Research backend promotion remains separate.",
+  "target": "compiler",
+  "title": "Emit canonical selected SSA artifacts directly",
+  "version": "1"
+}

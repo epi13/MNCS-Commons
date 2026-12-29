@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:82a3c102524dd8cd1299c61e9340adc29bb4d23296745a25cf80fc8e8391892f",
+  "evidence": [
+    {
+      "id": "vm-boundaries-01f9eaf",
+      "kind": "test",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "The installed VM returned exact 64-bit extrema. Current native VM admission and wider integer support remain unverified."
+    }
+  ],
+  "id": "MNCS-RUNTIME-3F974AE6C27B--OBS-0870DFE13F89",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "529431b4da37e15d916e1dfaba5995660d34cf86a6965f46278643242846c458",
+    "vmPressureId": "P-VM-ARTIFACT-007"
+  },
+  "observedAt": "2026-12-29T04:09:09Z",
+  "pressureId": "MNCS-RUNTIME-3F974AE6C27B",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-ARTIFACT-007",
+    "path": "pressures/P-VM-ARTIFACT-007.md",
+    "repository": "mncs-vm",
+    "revision": "74f9b806c135098c04e27bafb5167b94d13c388a",
+    "sha256": "529431b4da37e15d916e1dfaba5995660d34cf86a6965f46278643242846c458"
+  },
+  "summary": "The installed VM returned exact 64-bit extrema. Current native VM admission and wider integer support remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

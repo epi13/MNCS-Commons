@@ -66,6 +66,42 @@
     {
       "affectedRepositories": [
         "mncs-compiler",
+        "mncs-vm"
+      ],
+      "capability": "no-cli-surface-emits-frozen-artifact-bytes",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "artifact.cli",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-25519EDBA2F1",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-25519EDBA2F1--OBS-23E32FFD39C5",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "The Gen-10 transport CLI emitted a standalone callable artifact for 1.5. A general Language CLI contract with library roots remains unverified."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Publish frozen VM artifact bytes through a stable CLI",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
         "mncs-doctor",
         "mncs-environment",
         "mncs-forge"
@@ -421,6 +457,42 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-vm"
+      ],
+      "capability": "no-direct-canonical-artifact-emission",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "artifact.emission",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-8DFA79190A9B",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-8DFA79190A9B--OBS-2BD12586EA55",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "Native emission supplied 20 code-only artifacts for typed integer functions. Research backend promotion remains separate."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Emit canonical selected SSA artifacts directly",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-compiler"
       ],
       "capability": "c11-loop-sequence-storage",
@@ -476,6 +548,42 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-vm"
+      ],
+      "capability": "frozen-interchange-integer-fidelity",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "artifact.encoding",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-A91C59CDD3F1",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-A91C59CDD3F1--OBS-0C593E88B9D9",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "Default and arbitrary-precision JSON configurations preserve integer nodes through the supported 64-bit extrema. Wider values remain outside the format."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Preserve integer fidelity in frozen SSA interchange",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -1332,6 +1440,42 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-language",
+        "mncs-vm"
+      ],
+      "capability": "executable-section-embeds-compiler-internals",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "artifact.projection",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-399DCBCC0A21",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-399DCBCC0A21--OBS-2B8DFFEFAD68",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "The native emitter produced standalone selected SSA graphs. The historical research payload was not retested."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Separate selected SSA code from compiler program internals",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2235,6 +2379,42 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-language",
+        "mncs-vm"
+      ],
+      "capability": "requests-are-name-bound,-not-identity-bound",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "execution.identity",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-8C0FD1E86404",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-8C0FD1E86404--OBS-F3F66EDE2214",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "The installed runner accepted SSA identities and rejected semantic IDs in the SSA field. The Language request API remains unverified."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Support identity-bound callable execution requests",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3282,6 +3462,41 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-vm"
+      ],
+      "capability": "vm-owned-bignum-exact-frozen-encoding",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "artifact.admission",
+      "fallbackLanguages": [],
+      "id": "MNCS-RUNTIME-3F974AE6C27B",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-RUNTIME-3F974AE6C27B--OBS-0870DFE13F89",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "The installed VM returned exact 64-bit extrema. Current native VM admission and wider integer support remain unverified."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "runtime",
+      "title": "Admit frozen integer boundaries without rounding",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -4387,7 +4602,7 @@
       "BACKEND_ONLY": 1,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 9,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 25,
+      "PARTIALLY_RESOLVED": 31,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
       "UNRECONCILED": 67

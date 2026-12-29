@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:e0186698527a6a765b0a4102fd40e05f3795341984d28bda32798ff541e2dafc",
+  "evidence": [
+    {
+      "id": "vm-boundaries-01f9eaf",
+      "kind": "test",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "The Gen-10 transport CLI emitted a standalone callable artifact for 1.5. A general Language CLI contract with library roots remains unverified."
+    }
+  ],
+  "id": "MNCS-COMPILER-25519EDBA2F1--OBS-23E32FFD39C5",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "4d15f142bcc3b3a683f6d987aaddada919d2e23719d2fc23f1081667f5bc98a1",
+    "vmPressureId": "P-VM-COMPILER-003"
+  },
+  "observedAt": "2026-12-29T04:09:09Z",
+  "pressureId": "MNCS-COMPILER-25519EDBA2F1",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-COMPILER-003",
+    "path": "pressures/P-VM-COMPILER-003.md",
+    "repository": "mncs-vm",
+    "revision": "74f9b806c135098c04e27bafb5167b94d13c388a",
+    "sha256": "4d15f142bcc3b3a683f6d987aaddada919d2e23719d2fc23f1081667f5bc98a1"
+  },
+  "summary": "The Gen-10 transport CLI emitted a standalone callable artifact for 1.5. A general Language CLI contract with library roots remains unverified.",
+  "version": "1",
+  "workaround": {}
+}

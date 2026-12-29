@@ -38,7 +38,8 @@
     },
     {
       "affectedRepositories": [
-        "mncs-compiler"
+        "mncs-compiler",
+        "mncs-vm"
       ],
       "capability": "native-binary64-literal-emission",
       "classification": "RESOLVED",
@@ -48,13 +49,14 @@
       "id": "MNCS-COMPILER-89053DBC555F",
       "reconciliation": {
         "classification": "RESOLVED",
-        "observationId": "MNCS-COMPILER-89053DBC555F--OBS-30C67EB6B185",
-        "observedAt": "2026-12-28T23:23:04Z",
-        "repository": "mncs-compiler",
-        "summary": "Linux x86-64 checkout successor c4c797ec0d32. Nine binary64 literals read back exactly and three VM scalar fixtures passed. This reconciles the resolved native literal report only."
+        "observationId": "MNCS-COMPILER-89053DBC555F--OBS-D0908931E581",
+        "observedAt": "2026-12-29T04:10:32Z",
+        "repository": "mncs-vm",
+        "summary": "Nine binary64 literals including all four originally reported nonzero values returned exact bits on the Linux integer successor. Historical stage3 remains affected."
       },
       "reporters": [
-        "mncs-compiler"
+        "mncs-compiler",
+        "mncs-vm"
       ],
       "revalidationRequired": false,
       "severity": "blocking",
@@ -65,9 +67,9 @@
       "valid": true,
       "verificationState": "ready",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
-        "pass": 1,
+        "pass": 2,
         "unknown": 0
       }
     },

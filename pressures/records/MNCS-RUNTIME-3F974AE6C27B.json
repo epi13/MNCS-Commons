@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-vm"
+  ],
+  "capability": "vm-owned-bignum-exact-frozen-encoding",
+  "contentDigest": "sha256:ab91193288ffa94884e2cb207c56af9864de956dfa4adf33adebfbd634052c6f",
+  "discoveredAt": "2026-12-29T04:09:09Z",
+  "discoveredBy": "mncs-vm",
+  "domain": "artifact.admission",
+  "id": "MNCS-RUNTIME-3F974AE6C27B",
+  "identity": {
+    "capability": "vm-owned-bignum-exact-frozen-encoding",
+    "domain": "artifact.admission",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-ARTIFACT-007",
+    "target": "runtime"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-ARTIFACT-007"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-ARTIFACT-007.md",
+    "signature": "legacy:mncs-vm:P-VM-ARTIFACT-007"
+  },
+  "requiredBehavior": "Admit frozen integer boundaries without rounding",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "P-VM-ARTIFACT-007",
+    "path": "pressures/P-VM-ARTIFACT-007.md",
+    "repository": "mncs-vm",
+    "revision": "74f9b806c135098c04e27bafb5167b94d13c388a",
+    "sha256": "529431b4da37e15d916e1dfaba5995660d34cf86a6965f46278643242846c458"
+  },
+  "summary": "The installed VM returned exact 64-bit extrema. Current native VM admission and wider integer support remain unverified.",
+  "target": "runtime",
+  "title": "Admit frozen integer boundaries without rounding",
+  "version": "1"
+}

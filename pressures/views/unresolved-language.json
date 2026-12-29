@@ -892,6 +892,42 @@
     },
     {
       "affectedRepositories": [
+        "mncs-language",
+        "mncs-vm"
+      ],
+      "capability": "executable-section-embeds-compiler-internals",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "artifact.projection",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-399DCBCC0A21",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-399DCBCC0A21--OBS-2B8DFFEFAD68",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "The native emitter produced standalone selected SSA graphs. The historical research payload was not retested."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Separate selected SSA code from compiler program internals",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-engine"
       ],
       "capability": "engine.neighborhood-query-grid",
@@ -2272,6 +2308,42 @@
       "status": "confirmed",
       "target": "language",
       "title": "Record corpus field order: bytecode accepts declaration order, compiled backends demand canonical order",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-language",
+        "mncs-vm"
+      ],
+      "capability": "requests-are-name-bound,-not-identity-bound",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "execution.identity",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-8C0FD1E86404",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-8C0FD1E86404--OBS-F3F66EDE2214",
+        "observedAt": "2026-12-29T04:09:09Z",
+        "repository": "mncs-vm",
+        "summary": "The installed runner accepted SSA identities and rejected semantic IDs in the SSA field. The Language request API remains unverified."
+      },
+      "reporters": [
+        "mncs-vm"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Support identity-bound callable execution requests",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -3748,7 +3820,7 @@
       "BACKEND_ONLY": 5,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 13,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 34,
+      "PARTIALLY_RESOLVED": 36,
       "STILL_REPRODUCES": 21,
       "UNRECONCILED": 16
     },

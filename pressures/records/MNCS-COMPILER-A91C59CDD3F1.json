@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-vm"
+  ],
+  "capability": "frozen-interchange-integer-fidelity",
+  "contentDigest": "sha256:febb1a00408311917269425a68bcb323d16b099b1fad58a447d69e8c283341bf",
+  "discoveredAt": "2026-12-29T04:09:09Z",
+  "discoveredBy": "mncs-vm",
+  "domain": "artifact.encoding",
+  "id": "MNCS-COMPILER-A91C59CDD3F1",
+  "identity": {
+    "capability": "frozen-interchange-integer-fidelity",
+    "domain": "artifact.encoding",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-COMPILER-002",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-COMPILER-002"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-COMPILER-002.md",
+    "signature": "legacy:mncs-vm:P-VM-COMPILER-002"
+  },
+  "requiredBehavior": "Preserve integer fidelity in frozen SSA interchange",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "P-VM-COMPILER-002",
+    "path": "pressures/P-VM-COMPILER-002.md",
+    "repository": "mncs-vm",
+    "revision": "74f9b806c135098c04e27bafb5167b94d13c388a",
+    "sha256": "603df3cbef340a00b58f1eed2db335112436858d656ddd24f494f8b7a4237767"
+  },
+  "summary": "Default and arbitrary-precision JSON configurations preserve integer nodes through the supported 64-bit extrema. Wider values remain outside the format.",
+  "target": "compiler",
+  "title": "Preserve integer fidelity in frozen SSA interchange",
+  "version": "1"
+}

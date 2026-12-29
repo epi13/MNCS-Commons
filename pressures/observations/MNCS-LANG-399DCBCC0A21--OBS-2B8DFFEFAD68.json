@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d6dec56257cb5569bebc1c75a27ffeb02ebb7812142ba23f420a27c9e75881c8",
+  "evidence": [
+    {
+      "id": "vm-boundaries-01f9eaf",
+      "kind": "test",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "The native emitter produced standalone selected SSA graphs. The historical research payload was not retested."
+    }
+  ],
+  "id": "MNCS-LANG-399DCBCC0A21--OBS-2B8DFFEFAD68",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "8a41d3f13baf946bcf5a1ff74bb49604c605edc024d3e4776df68ad00452d7cb",
+    "vmPressureId": "P-VM-LANG-002"
+  },
+  "observedAt": "2026-12-29T04:09:09Z",
+  "pressureId": "MNCS-LANG-399DCBCC0A21",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-LANG-002",
+    "path": "pressures/P-VM-LANG-002.md",
+    "repository": "mncs-vm",
+    "revision": "6ab5624d8639c5ca76d2ac0d3d058e3c118129bb",
+    "sha256": "8a41d3f13baf946bcf5a1ff74bb49604c605edc024d3e4776df68ad00452d7cb"
+  },
+  "summary": "The native emitter produced standalone selected SSA graphs. The historical research payload was not retested.",
+  "version": "1",
+  "workaround": {}
+}

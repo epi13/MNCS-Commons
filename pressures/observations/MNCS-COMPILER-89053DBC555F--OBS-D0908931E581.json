@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "01f9eaf0c7b1541289ed80ed2fa3814e55b12141",
+    "sha256": "3078fab7f73ba6776d16957baf6964a902cc8a3a9b5d895454e26610842d2f92"
+  },
+  "contentDigest": "sha256:98cb9630309f0970d8351e866599e58b4d67e7dc1928037303e104e9e0235d09",
+  "evidence": [
+    {
+      "id": "vm-literals-01f9eaf",
+      "kind": "verification",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "Nine binary64 literals including all four originally reported nonzero values returned exact bits on the Linux integer successor. Historical stage3 remains affected."
+    }
+  ],
+  "id": "MNCS-COMPILER-89053DBC555F--OBS-D0908931E581",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentValidation": true,
+    "sourceSha256": "98593689d99c1ca5aeef8aea89d9e150176803fdd430cbc6f6f0c6ad2e2f73a0",
+    "vmPressureId": "P-VM-GEN10-FLOAT-LIT"
+  },
+  "observedAt": "2026-12-29T04:10:32Z",
+  "pressureId": "MNCS-COMPILER-89053DBC555F",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-GEN10-FLOAT-LIT",
+    "path": "pressures/P-VM-GEN10-FLOAT-LIT.md",
+    "repository": "mncs-vm",
+    "revision": "ca2666682315892c5f38ec2b9f04093af2e60111",
+    "sha256": "98593689d99c1ca5aeef8aea89d9e150176803fdd430cbc6f6f0c6ad2e2f73a0"
+  },
+  "summary": "Nine binary64 literals including all four originally reported nonzero values returned exact bits on the Linux integer successor. Historical stage3 remains affected.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

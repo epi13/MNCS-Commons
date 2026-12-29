@@ -12,6 +12,7 @@ on:
       - 'pressures/views/by-repository.json'
       - 'evidence/environment-pressure-heads.json'
       - 'evidence/compiler-pressure-heads.json'
+      - 'evidence/vm-pressure-heads.json'
       - 'pressures/observations/**'
       - 'evidence/environment-pressure-sources.json'
       - '.github/workflows/environment-pressure-coverage.yml'
@@ -184,37 +185,51 @@ jobs:
           sparse-checkout: pressure
           fetch-depth: 0
           persist-credentials: false
-      - name: Compare numbered compiler reports with reviewed Commons heads
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-vm
+          ref: main
+          path: vm-ledger
+          sparse-checkout: pressures
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare compiler and VM reports with reviewed Commons heads
         if: always() && !cancelled() && steps.runtime.outcome == 'success'
         run: |
           set -eo pipefail
-          python3 - <<'PY'
-          import hashlib, json, re, subprocess
+          for ledger in compiler vm; do
+          python3 - "$ledger" <<'PY'
+          import hashlib, json, re, subprocess, sys
+          ledger = sys.argv[1]
           from pathlib import Path
 
           def read(path):
               return json.loads(Path(path).read_bytes())
 
           def git(*args):
-              return subprocess.check_output(['git', '-C', 'compiler-ledger', *args])
+              return subprocess.check_output(['git', '-C', ledger + '-ledger', *args])
 
           root = Path('pressures')
-          repo = 'mncs-compiler'
-          heads = read('evidence/compiler-pressure-heads.json')
+          repo = 'mncs-' + ledger
+          if ledger == 'compiler':
+              directory, prefix, pattern = 'pressure', 'CP-', r'pressure/(\d+)-.+\.md'
+          else:
+              directory, prefix, pattern = 'pressures', 'P-VM-', r'pressures/P-VM-(.+)\.md'
+          heads = read(f'evidence/{ledger}-pressure-heads.json')
           links = {}
           for path in (root / 'records').glob('*.json'):
               for alias in read(path)['legacyIds']:
-                  if alias.startswith(repo + ':CP-'):
+                  if alias.startswith(repo + ':' + prefix):
                       key = alias.split(':')[1]
                       if key in links or read(path)['id'] != path.stem:
-                          raise ValueError('ambiguous compiler pressure ' + key)
+                          raise ValueError('ambiguous pressure ' + key)
                       links[key] = path.stem
           sources, accepted = {}, []
-          for path in git('ls-tree', '-r', '--name-only', 'HEAD', 'pressure').decode().splitlines():
-              match = re.fullmatch(r'pressure/(\d+)-.+\.md', path)
+          for path in git('ls-tree', '-r', '--name-only', 'HEAD', directory).decode().splitlines():
+              match = re.fullmatch(pattern, path)
               if not match or match[1] == '0000':
                   continue
-              key = 'CP-' + match[1]
+              key = prefix + match[1]
               if key in sources:
                   raise ValueError('duplicate report ' + key)
               revision = git('log', '-1', '--format=%H', 'HEAD', '--', path).decode().strip()
@@ -226,36 +241,38 @@ jobs:
               obs = read(root / 'observations' / (head + '.json'))
               ref = obs['sourceRef']
               if (obs['id'] != head or obs['pressureId'] != links[key] or obs['repository'] != repo
-                      or obs['metadata']['compilerPressureId'] != key or ref['identity'] != key
+                      or obs['metadata'][ledger + 'PressureId'] != key or ref['identity'] != key
                       or obs['metadata']['sourceSha256'] != ref['sha256'] or ref['repository'] != repo):
                   raise ValueError('invalid source head ' + key)
               accepted.append(dict(source=ref, pressure=links[key], accepted=True))
           visible = read(root / 'views/by-repository.json')['repositories'][repo]
           revision = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
-          Path('compiler-inventory.json').write_text(json.dumps(dict(
+          Path(ledger + '-inventory.json').write_text(json.dumps(dict(
               schema_version='mncs.pressures/1', sources=list(sources.values()))))
-          Path('compiler-commons.json').write_text(json.dumps(dict(
+          Path(ledger + '-commons.json').write_text(json.dumps(dict(
               schema_version='mncs.commons/1', revision=revision, observations=accepted, visible=visible)))
           if not sources or heads.keys() - sources.keys() or links.keys() != heads.keys():
-              raise ValueError('empty inventory, removed report or unreviewed compiler alias')
+              raise ValueError('empty inventory, removed report or unreviewed alias')
           PY
           result=0
           bootstrap/target/debug/mncs run-app replay/environment/native-applications/pressure-sync.json \
             --grant-structured snapshot --step-budget 20000000 -- \
-            compiler-inventory.json compiler-commons.json compiler-plan.json || result=$?
+            "${ledger}-inventory.json" "${ledger}-commons.json" "${ledger}-plan.json" || result=$?
           [[ "$result" == 0 || "$result" == 5 ]] || exit "$result"
-          python3 - <<'PY'
-          import json
+          python3 - "$ledger" <<'PY'
+          import json, sys
+          ledger = sys.argv[1]
           from pathlib import Path
-          plan, inv, authority = [json.loads(Path('compiler-'+name+'.json').read_bytes())
+          plan, inv, authority = [json.loads(Path(ledger + '-'+name+'.json').read_bytes())
                                   for name in ('plan','inventory','commons')]
           sources = inv['sources']
           if (plan['schema_version'] != 'mncs.plan/1' or plan['sources'] != sources
                   or plan['commons_revision'] != authority['revision']
                   or plan['current'] != len(sources) or plan['decisions'][:len(sources)] != [0]*len(sources)):
-              raise SystemExit('Compiler pressure sources require Commons review')
+              raise SystemExit(ledger + ' pressure sources require Commons review')
           PY
-          exit "$result"
+          [[ "$result" == 0 ]] || exit "$result"
+          done
       - name: Replay Commons pressure obligations and LLVM selection evidence
         if: always() && !cancelled() && steps.runtime.outcome == 'success'
         run: |
@@ -327,6 +344,9 @@ jobs:
             compiler-inventory.json
             compiler-commons.json
             compiler-plan.json
+            vm-inventory.json
+            vm-commons.json
+            vm-plan.json
             pressure-obligations.json
             pressure-llvm.json
             pressure-costs.json

@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-vm"
+  ],
+  "capability": "no-cli-surface-emits-frozen-artifact-bytes",
+  "contentDigest": "sha256:5f5aef84b93522963942725a648ed0470596fec3677409239054bdc301844b63",
+  "discoveredAt": "2026-12-29T04:09:09Z",
+  "discoveredBy": "mncs-vm",
+  "domain": "artifact.cli",
+  "id": "MNCS-COMPILER-25519EDBA2F1",
+  "identity": {
+    "capability": "no-cli-surface-emits-frozen-artifact-bytes",
+    "domain": "artifact.cli",
+    "reproducerSignature": "legacy:mncs-vm:P-VM-COMPILER-003",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-vm:P-VM-COMPILER-003"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressures/P-VM-COMPILER-003.md",
+    "signature": "legacy:mncs-vm:P-VM-COMPILER-003"
+  },
+  "requiredBehavior": "Publish frozen VM artifact bytes through a stable CLI",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "P-VM-COMPILER-003",
+    "path": "pressures/P-VM-COMPILER-003.md",
+    "repository": "mncs-vm",
+    "revision": "74f9b806c135098c04e27bafb5167b94d13c388a",
+    "sha256": "4d15f142bcc3b3a683f6d987aaddada919d2e23719d2fc23f1081667f5bc98a1"
+  },
+  "summary": "The Gen-10 transport CLI emitted a standalone callable artifact for 1.5. A general Language CLI contract with library roots remains unverified.",
+  "target": "compiler",
+  "title": "Publish frozen VM artifact bytes through a stable CLI",
+  "version": "1"
+}

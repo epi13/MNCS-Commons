@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:1fe78c9f23be25cfa32d8941e18dc6188306f78d870c5452a2001b146eec5514",
+  "evidence": [
+    {
+      "id": "vm-boundaries-01f9eaf",
+      "kind": "test",
+      "ref": "evidence/gen10-vm-boundaries-01f9eaf.json",
+      "status": "PASS",
+      "summary": "Native emission supplied 20 code-only artifacts for typed integer functions. Research backend promotion remains separate."
+    }
+  ],
+  "id": "MNCS-COMPILER-8DFA79190A9B--OBS-2BD12586EA55",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "969a1e2659fb24cdf011ddebb28f642bb7d0a6f4dfe9e4244a6aa3e0537c1d2a",
+    "vmPressureId": "P-VM-COMPILER-001"
+  },
+  "observedAt": "2026-12-29T04:09:09Z",
+  "pressureId": "MNCS-COMPILER-8DFA79190A9B",
+  "repository": "mncs-vm",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-VM-COMPILER-001",
+    "path": "pressures/P-VM-COMPILER-001.md",
+    "repository": "mncs-vm",
+    "revision": "6ab5624d8639c5ca76d2ac0d3d058e3c118129bb",
+    "sha256": "969a1e2659fb24cdf011ddebb28f642bb7d0a6f4dfe9e4244a6aa3e0537c1d2a"
+  },
+  "summary": "Native emission supplied 20 code-only artifacts for typed integer functions. Research backend promotion remains separate.",
+  "version": "1",
+  "workaround": {}
+}
