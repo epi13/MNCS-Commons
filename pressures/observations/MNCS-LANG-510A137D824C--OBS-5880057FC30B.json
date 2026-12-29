@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:a7bd1d556d98c20d340b06e903034af6f2515684b88301bbd23245ee37e0fa3d",
+  "evidence": [
+    {
+      "id": "capacity-10390ed",
+      "kind": "test",
+      "ref": "mncs-compiler@10390edbcf4d44187ea9611ac607c535f3ae3c7d:evidence/gen10-native/profile-capacity.json#/report",
+      "status": "PASS",
+      "summary": "Profile 0.19 executed 4096-element byte and i64 views, a 3072-byte suffix and an empty end slice. All 24 property checks passed on the reference executor, bytecode, Wasm, C11, LLVM IR and Cranelift."
+    },
+    {
+      "id": "literal-10390ed",
+      "kind": "test",
+      "ref": "mncs-compiler@10390edbcf4d44187ea9611ac607c535f3ae3c7d:evidence/gen10-native/profile-capacity.json#/limits",
+      "status": "FAIL",
+      "summary": "Literal iteration at 1024 ran. Bounds 1025 and 4096 still produced MNE142. The higher literal limit and consumer verification remain open."
+    }
+  ],
+  "id": "MNCS-LANG-510A137D824C--OBS-5880057FC30B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "cliSha256": "b172df0b4f7bab6a63c5e56f73c6c86e78d3ec8da384a1f13fb542316c4f8d71"
+  },
+  "observedAt": "2026-12-29T16:56:24Z",
+  "pressureId": "MNCS-LANG-510A137D824C",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/profile_capacity.mncs",
+    "repository": "mncs-compiler",
+    "revision": "10390edbcf4d44187ea9611ac607c535f3ae3c7d",
+    "sha256": "3634e602d52cf871289dccea4dbfc7782f2b9576bcc2ff84225a05ee415eaf2f"
+  },
+  "summary": "Profile 0.19 executed 4096-element byte and i64 views, a 3072-byte suffix and an empty end slice. All 24 property checks passed on the reference executor, bytecode, Wasm, C11, LLVM IR and Cranelift. Literal iteration at 1024 ran. Bounds 1025 and 4096 still produced MNE142. The higher literal limit and consumer verification remain open.",
+  "version": "1",
+  "workaround": {}
+}

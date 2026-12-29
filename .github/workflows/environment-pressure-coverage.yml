@@ -369,6 +369,53 @@ jobs:
                   or Path('pressure-predictions.txt').read_text().splitlines() != costs['predictions']):
               raise ValueError('reference step evidence changed')
           PY
+      - name: Check cross-page registry queries and views
+        run: |
+          PYTHONPATH=compiler/bootstrap/gen10 python3 - <<'PY'
+          import copy, json, subprocess, tempfile
+          from pathlib import Path
+          from check_iteration_steps import fixtures
+
+          cli = 'bootstrap/target/debug/mncs'
+          src = 'src/mncs_commons/mesh/mncs/commons/pressure/lifecycle.mncs'
+          program = json.loads(subprocess.check_output([cli, 'canonicalize', src]))['json']
+          ids = sorted(p.stem for p in Path('pressures/records').glob('*.json'))
+          for name, field_name in [('by-domain', 'domains'), ('by-repository', 'repositories')]:
+              groups = json.loads(Path('pressures/views', name + '.json').read_bytes())[field_name]
+              if sorted(set().union(*groups.values())) != ids:
+                  raise ValueError((name, 'missing or unexpected registry identities'))
+          if len(ids) <= 256:
+              raise ValueError('expected a multi-page registry')
+
+          def field(record, key):
+              return dict(record['record']['fields'])[key]
+
+          with tempfile.TemporaryDirectory() as tmp:
+              source, request = Path(tmp)/'program.json', Path(tmp)/'request.json'
+              source.write_text(program)
+              for name in ('query_pressure_rows', 'query_pressure_view'):
+                  args = fixtures(json.loads(program), 1)[name]
+                  rows = field(args[0], 'rows')['sequence']['values']
+                  template = rows[0]
+                  field(template, 'transitions')['sequence']['values'].clear()
+                  # Synthetic matching rows exercise identity transport independently of classification.
+                  for size in (256, 129):
+                      seen = []
+                      for start in range(0, len(ids), size):
+                          page = ids[start:start+size]
+                          rows[:] = [copy.deepcopy(template) for _ in page]
+                          for identity, row in zip(page, rows):
+                              field(row, 'pressure_identity')['sequence']['values'] = [
+                                  {'byte': {'value': b}} for b in identity.encode()]
+                          request.write_text(json.dumps(dict(schema_version='0.1', arguments=args,
+                              step_budget=10000000, target=dict(module='commons.pressure.lifecycle', function=name))))
+                          result = json.loads(subprocess.check_output([cli, 'execute', source, request], timeout=180))
+                          items = field(result['returned'][0], 'rows')['sequence']['values']
+                          seen.extend(bytes(b['byte']['value'] for b in field(r, 'pressure_identity')['sequence']['values']).decode()
+                                      for r in items)
+                      if seen != ids:
+                          raise ValueError((name, size, 'dropped or reordered registry rows'))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

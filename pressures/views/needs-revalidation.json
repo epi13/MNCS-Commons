@@ -565,10 +565,10 @@
       "id": "MNCS-COMPILER-9ABD619B76C0",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-41E36D5A8B59",
-        "observedAt": "2026-12-29T10:00:04Z",
+        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-D00C50A86282",
+        "observedAt": "2026-12-29T16:50:06Z",
         "repository": "mncs-compiler",
-        "summary": "The opt-in Linux AMD64 binary32 constructor now handles nested branches and positional block parameters. It passed 3,816 branch executions and preserved 11,824 arithmetic and range results. The default producer remains unchanged. All ten selected f32 arithmetic and comparison cases disagree with the pinned VM. All ten f64 controls agree. General VM support and GPU execution remain open."
+        "summary": "Gen-10 Linux AMD64 transitive binary32 comparisons reduced static guards from 69 to 57. All 6,176 executions matched, including 3,174 traps. Weak chains retain division checks and strict differences retain overflow checks. The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified."
       },
       "reporters": [
         "mncs-compiler"
@@ -784,13 +784,17 @@
         "mncs-compiler"
       ],
       "capability": "host-intrinsic-callee-model",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "semantic.intrinsics",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-E09D532297B6",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-E09D532297B6--OBS-4560FC6F513B",
+        "observedAt": "2026-12-29T15:27:53Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 now shares immutable field reads and integer constants within basic blocks after earlier image layouts fail. Dynamic requests send different stdin bytes to two successive children while three writers remain live. All 14 prior stream cases matched, three new guests passed, and the isolated build reproduced the adapter. The bounded pool and general C11 HostCalls remain open."
       },
       "reporters": [
         "mncs-compiler"
@@ -1667,15 +1671,20 @@
         "mncs-rights-provenance"
       ],
       "capability": "profile-019-4096-execution-and-iterate-bound",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "profile.sequence-and-iterate-bounds",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-510A137D824C",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-510A137D824C--OBS-5880057FC30B",
+        "observedAt": "2026-12-29T16:56:24Z",
+        "repository": "mncs-compiler",
+        "summary": "Profile 0.19 executed 4096-element byte and i64 views, a 3072-byte suffix and an empty end slice. All 24 property checks passed on the reference executor, bytecode, Wasm, C11, LLVM IR and Cranelift. Literal iteration at 1024 ran. Bounds 1025 and 4096 still produced MNE142. The higher literal limit and consumer verification remain open."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-rights-provenance"
       ],
       "revalidationRequired": true,
@@ -4677,12 +4686,12 @@
       "BACKEND_ONLY": 3,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 36,
+      "PARTIALLY_RESOLVED": 38,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 59
+      "UNRECONCILED": 57
     },
-    "unreconciled": 59
+    "unreconciled": 57
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"
