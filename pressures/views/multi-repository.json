@@ -3447,10 +3447,10 @@
       "id": "MNCS-RUNTIME-4FBDA5CC92C5",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-RUNTIME-4FBDA5CC92C5--OBS-DB89764504FE",
-        "observedAt": "2026-12-29T05:15:01Z",
+        "observationId": "MNCS-RUNTIME-4FBDA5CC92C5--OBS-4DAF04142BE8",
+        "observedAt": "2026-12-29T05:55:37Z",
         "repository": "mncs-compiler",
-        "summary": "The foreground grant passed Windows CLI console tests. The installed worker CLI rejected that grant, and independent MNCS-only supervision of the editor remains unverified."
+        "summary": "Isolated Collamore02 editor save and exit passed with d4e700e. The compiler replay accepted Fabric 7369f3d saved.bin and rejected sync-failed.bin. No Fabric job identity was issued. Authenticated worker integration and failure paths remain open."
       },
       "reporters": [
         "mncs-compiler"

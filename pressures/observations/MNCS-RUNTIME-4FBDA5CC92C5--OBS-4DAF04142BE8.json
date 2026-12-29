@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:6487ec117dff41814631e16cba73676ee81450bee0c27adcb8c49f3754e95258",
+  "evidence": [
+    {
+      "id": "console-save-ffdb99a",
+      "kind": "test",
+      "ref": "mncs-compiler@ffdb99afb3d06e63a5fce2a104f35f0b4d5e43de:pressure/0042-private-console.md",
+      "status": "PASS",
+      "summary": "Isolated Collamore02 editor save and exit passed with d4e700e. The compiler replay accepted Fabric 7369f3d saved.bin and rejected sync-failed.bin. No Fabric job identity was issued. Authenticated worker integration and failure paths remain open."
+    }
+  ],
+  "id": "MNCS-RUNTIME-4FBDA5CC92C5--OBS-4DAF04142BE8",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0042",
+    "sourceSha256": "d000809c6a479f90ba7275e17fe69c71181a89abb62b2790543287633794a826"
+  },
+  "observedAt": "2026-12-29T05:55:37Z",
+  "pressureId": "MNCS-RUNTIME-4FBDA5CC92C5",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0042",
+    "path": "pressure/0042-private-console.md",
+    "repository": "mncs-compiler",
+    "revision": "ffdb99afb3d06e63a5fce2a104f35f0b4d5e43de",
+    "sha256": "d000809c6a479f90ba7275e17fe69c71181a89abb62b2790543287633794a826"
+  },
+  "summary": "Isolated Collamore02 editor save and exit passed with d4e700e. The compiler replay accepted Fabric 7369f3d saved.bin and rejected sync-failed.bin. No Fabric job identity was issued. Authenticated worker integration and failure paths remain open.",
+  "version": "1",
+  "workaround": {}
+}
