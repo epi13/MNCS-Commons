@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:07e9dcd86bbfabe600679622d8ee7098c95ae839a23baee5aaf8b1c320d47972",
+  "evidence": [
+    {
+      "id": "native-20006ea",
+      "kind": "test",
+      "ref": "mncs-compiler@20006ea41d2968fd9facebbabde0860a0d97fcb3:evidence/gen10-native/constructor-intervals.json",
+      "status": "PASS",
+      "summary": "The Linux AMD64 Gen 10 constructor now propagates checked and saturating u64 bounds and refines equality and inequality branches. The staged and standalone range replays agree on 47,678 executions and comparisons. The new fixtures retain 3,440 expected traps. Host tooling and archive dependencies remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-CC8D2DF9DA96",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "50cd706b9f6c09519095b4a6cc1c42025b57eb0d1d380a37707e8b30e372efdc"
+  },
+  "observedAt": "2026-12-29T11:48:55Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "20006ea41d2968fd9facebbabde0860a0d97fcb3",
+    "sha256": "50cd706b9f6c09519095b4a6cc1c42025b57eb0d1d380a37707e8b30e372efdc"
+  },
+  "summary": "The Linux AMD64 Gen 10 constructor now propagates checked and saturating u64 bounds and refines equality and inequality branches. The staged and standalone range replays agree on 47,678 executions and comparisons. The new fixtures retain 3,440 expected traps. Host tooling and archive dependencies remain open.",
+  "version": "1",
+  "workaround": {}
+}
