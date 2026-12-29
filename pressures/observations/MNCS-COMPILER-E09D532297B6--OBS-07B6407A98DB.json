@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:5d81da615a8b6d9bf49b4114bed414a0099ac44c84e4d8d3d1c87cf7b3aeb077",
+  "evidence": [
+    {
+      "id": "native-57884a3",
+      "kind": "test",
+      "ref": "mncs-compiler@57884a3130bb3790965f68531cdc1d82eeb49c9e:evidence/gen10-native/four-writers.json",
+      "status": "PASS",
+      "summary": "The Linux Gen-10 stream profile now runs a 120-instruction guest with four distinct child requests. It consumes two 1152-byte chunks per writer and reaps all four. A fifth start is refused before dispatch with cleanup of all live children. Tested on VM ca2666682315892c5f38ec2b9f04093af2e60111 with the patched Linux provider. Portable readiness and general C11 HostCalls remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-E09D532297B6--OBS-07B6407A98DB",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0019",
+    "sourceSha256": "40b453b820145dd7bf0a3a6d8996a9865b07917ae7553b277b90502782c26891"
+  },
+  "observedAt": "2026-12-29T13:23:52Z",
+  "pressureId": "MNCS-COMPILER-E09D532297B6",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0019",
+    "path": "pressure/0019-host-intrinsic-callee-model.md",
+    "repository": "mncs-compiler",
+    "revision": "57884a3130bb3790965f68531cdc1d82eeb49c9e",
+    "sha256": "40b453b820145dd7bf0a3a6d8996a9865b07917ae7553b277b90502782c26891"
+  },
+  "summary": "The Linux Gen-10 stream profile now runs a 120-instruction guest with four distinct child requests. It consumes two 1152-byte chunks per writer and reaps all four. A fifth start is refused before dispatch with cleanup of all live children. Tested on VM ca2666682315892c5f38ec2b9f04093af2e60111 with the patched Linux provider. Portable readiness and general C11 HostCalls remain open.",
+  "version": "1",
+  "workaround": {}
+}
