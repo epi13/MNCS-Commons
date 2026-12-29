@@ -3216,7 +3216,7 @@
       ],
       "capability": "module-level-const-declarations",
       "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "syntax.module-constants",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-CB28F5A4290B",
@@ -3231,9 +3231,9 @@
         "mncs-compiler",
         "mncs-rights-provenance"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "moderate",
-      "status": "available",
+      "status": "verifying",
       "target": "language",
       "title": "No module-level const declarations in MNCS source profile",
       "unresolved": true,
@@ -3242,7 +3242,7 @@
       "verificationSummary": {
         "affected": 3,
         "fail": 0,
-        "pass": 0,
+        "pass": 2,
         "unknown": 0
       }
     },

@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:3a780f823c877a48375da8b4f242441d2081f22fd2d6c736fd1d91e87c80d4a9",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+    "MNCS-LANG-CB28F5A4290B--OBS-8EF4BE534CB1",
+    "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417"
+  ],
+  "from": "available",
+  "id": "EVT-248505DC14C02638",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:54:32Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "previousEvent": "EVT-B2944BACA84B451C",
+  "reason": "Verify Gen-10 Rights adoption against the pinned Gen 8 policy. Standalone Language integration remains open.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "verifying",
+  "version": "1"
+}

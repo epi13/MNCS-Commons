@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "d3a650d37b3f3d7cbcafec896878ccdfe1c628d5"
+  },
+  "contentDigest": "sha256:c7be07688d4818c75bcef76a6cd68f113f1a59bd3320406f49157739d258c4d5",
+  "evidence": [
+    {
+      "id": "policy-constants-mncs-rights-provenance",
+      "kind": "test",
+      "ref": "mncs-rights-provenance@989033b3296037e269b7e95fff03f4b94af57895:language/gen10/rights_policy.mncs",
+      "status": "PASS",
+      "summary": "LF-3 adopted for the backend agreement suite. Nine policy codes use typed constants, two nested matches use finite defaults. Token expansion matched pinned Gen 8 input. 633 tests passed with six skips. All 72 policy cases agreed across five backends. Legacy custody source unchanged."
+    }
+  ],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-DDCEDA886E43",
+  "kind": "verification",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "VERIFIED",
+    "currentValidation": true,
+    "sourceSha256": "98d2ebd6557e55bebecf0f8e748830b476150287037ccb701208f7d55a31be64"
+  },
+  "observedAt": "2026-12-29T23:54:32Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-rights-provenance",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "LF-3",
+    "path": "language/gen10/rights_policy.mncs",
+    "repository": "mncs-rights-provenance",
+    "revision": "989033b3296037e269b7e95fff03f4b94af57895",
+    "sha256": "98d2ebd6557e55bebecf0f8e748830b476150287037ccb701208f7d55a31be64"
+  },
+  "summary": "LF-3 adopted for the backend agreement suite. Nine policy codes use typed constants, two nested matches use finite defaults. Token expansion matched pinned Gen 8 input. 633 tests passed with six skips. All 72 policy cases agreed across five backends. Legacy custody source unchanged.",
+  "version": "1",
+  "workaround": {
+    "removed": true
+  }
+}

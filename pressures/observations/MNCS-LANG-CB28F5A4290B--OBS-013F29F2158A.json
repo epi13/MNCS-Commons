@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "d3a650d37b3f3d7cbcafec896878ccdfe1c628d5"
+  },
+  "contentDigest": "sha256:a8f4bb88c0165fe3515ee6ad9d9cb9846667a5d7dfe155327bbfc4adb8a049e5",
+  "evidence": [
+    {
+      "id": "policy-constants-mncs-compiler",
+      "kind": "test",
+      "ref": "mncs-compiler@44a7fdc85cbbcdeff21fa006f568e21e293fd2ef:bootstrap/gen10/check_rights_constants.py",
+      "status": "PASS",
+      "summary": "Gen-10 backend gate verified canonical equivalence of named and inline codes in the published Rights policy. All 360 outcomes matched independent 1aaad66 corpora. Standalone Language remains unverified."
+    }
+  ],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-013F29F2158A",
+  "kind": "verification",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "VERIFIED",
+    "currentValidation": true,
+    "sourceSha256": "3a20f54fcc90cb94669e2e25370e95cbb0af8e1b7a983e2f48d16f7ede095737"
+  },
+  "observedAt": "2026-12-29T23:54:32Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "LF-3",
+    "path": "bootstrap/gen10/check_rights_constants.py",
+    "repository": "mncs-compiler",
+    "revision": "44a7fdc85cbbcdeff21fa006f568e21e293fd2ef",
+    "sha256": "3a20f54fcc90cb94669e2e25370e95cbb0af8e1b7a983e2f48d16f7ede095737"
+  },
+  "summary": "Gen-10 backend gate verified canonical equivalence of named and inline codes in the published Rights policy. All 360 outcomes matched independent 1aaad66 corpora. Standalone Language remains unverified.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
