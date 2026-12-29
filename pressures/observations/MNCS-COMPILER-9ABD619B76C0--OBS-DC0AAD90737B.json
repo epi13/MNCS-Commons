@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:87f88333ba70b68f855b3e19b0e68d98f277ea029c0e18f95d1319a60cf2580e",
+  "evidence": [
+    {
+      "id": "native-051f0d6",
+      "kind": "test",
+      "ref": "mncs-compiler@051f0d6404ef07dad18b07239b07f29737dfa541:evidence/gen10-native/binary32-pairs.json",
+      "status": "PASS",
+      "summary": "The Linux AMD64 constructor reuses successful binary32 checks on the same path and excludes zero divisors after successful division. All 32,970 results matched, including 10,650 traps. Static checks fell from 169 to 157 and from 391 to 315 on the separate arithmetic matrix."
+    },
+    {
+      "id": "vm-051f0d6",
+      "kind": "test",
+      "ref": "mncs-compiler@051f0d6404ef07dad18b07239b07f29737dfa541:evidence/gen10-native/binary32-ranges.json",
+      "status": "FAIL",
+      "summary": "The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-DC0AAD90737B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "9ca90b0f21e91c467c10c8d9a5c9d11fb29d9759052925b99a8227c2d5611294"
+  },
+  "observedAt": "2026-12-29T16:14:41Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "051f0d6404ef07dad18b07239b07f29737dfa541",
+    "sha256": "9ca90b0f21e91c467c10c8d9a5c9d11fb29d9759052925b99a8227c2d5611294"
+  },
+  "summary": "The Linux AMD64 constructor reuses successful binary32 checks on the same path and excludes zero divisors after successful division. All 32,970 results matched, including 10,650 traps. Static checks fell from 169 to 157 and from 391 to 315 on the separate arithmetic matrix. The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified.",
+  "version": "1",
+  "workaround": {}
+}
