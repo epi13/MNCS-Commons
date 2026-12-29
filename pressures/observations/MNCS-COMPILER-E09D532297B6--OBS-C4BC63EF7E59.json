@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:6c67bf12ed9c3a3fb33cdd9835cfb5a5f248269effee446f8b548492a4edc8fb",
+  "evidence": [
+    {
+      "id": "native-1d93880",
+      "kind": "test",
+      "ref": "mncs-compiler@1d938801e7c2dc5c85d16dce9fac8668418109bd:evidence/gen10-native/rotating-writers.json",
+      "status": "PASS",
+      "summary": "A sealed Gen-10 guest supervised five generations in four slots with mixed stdout and stderr. Exit codes 17 and 23 reached the guest. A retired handle was refused before dispatch and four remaining children were cancelled and reaped. The Linux provider and aggregate capture limit remain constraints."
+    }
+  ],
+  "id": "MNCS-COMPILER-E09D532297B6--OBS-C4BC63EF7E59",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0019",
+    "sourceSha256": "10033945ceee8f10e0dca505952843b1fc62cb872d59db03243009471c1affba"
+  },
+  "observedAt": "2026-12-29T14:59:10Z",
+  "pressureId": "MNCS-COMPILER-E09D532297B6",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0019",
+    "path": "pressure/0019-host-intrinsic-callee-model.md",
+    "repository": "mncs-compiler",
+    "revision": "1d938801e7c2dc5c85d16dce9fac8668418109bd",
+    "sha256": "10033945ceee8f10e0dca505952843b1fc62cb872d59db03243009471c1affba"
+  },
+  "summary": "A sealed Gen-10 guest supervised five generations in four slots with mixed stdout and stderr. Exit codes 17 and 23 reached the guest. A retired handle was refused before dispatch and four remaining children were cancelled and reaped. The Linux provider and aggregate capture limit remain constraints.",
+  "version": "1",
+  "workaround": {}
+}
