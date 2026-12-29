@@ -1,0 +1,36 @@
+{
+  "compiler": "7e17350c2b4ad0400dd0abf751ee8103b495229f",
+  "web": "922b4bb4aa173c64e451314431895b5b4f240094",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "scope": "Linux x86-64, IPv4 127.0.0.1 ephemeral port, patched CLI, application boundary only",
+  "command": "python3 bootstrap/gen10/check_tcp_exchange.py /path/to/mncs /path/to/mncs-web /path/to/mncs-stdlib",
+  "applications": [
+    "examples/tcp/server.json",
+    "examples/tcp/client.json"
+  ],
+  "handler": "web.app.v1::serve_bytes",
+  "verified": "The original EOF exchange passed. With temporary tcp_frame_end descriptors, the unchanged Web server answered a bodyless health request at its exact byte limit before peer EOF. The connector delivered only the first binary-delimited reply while the sender kept its write side open.",
+  "controls": [
+    "missing endpoint",
+    "role mismatch",
+    "wildcard bind",
+    "DNS name",
+    "multiple endpoints",
+    "additional filesystem authority",
+    "1025-byte request with limit 1024",
+    "empty marker",
+    "33-byte marker",
+    "marker exceeding stdin limit",
+    "missing exchange role",
+    "EOF before marker",
+    "full input without marker"
+  ],
+  "remaining": "The host still owns one connection per invocation. Web main uses EOF by default. Source-level socket effects, persistent handles, incremental guest reads and backpressure remain open.",
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "cliSha256": "9e0215d3250c07a0eee57272a3eb9fc782209cfc815b6fd0a7ea5204bce0bdd8",
+  "checks": [
+    "Two MNCS applications exchanged all 105 expected HTTP response bytes",
+    "Verified split writes, oversize refusal and six grant controls",
+    "Verified both framing directions, exact cap, truncation, overflow and descriptor refusals"
+  ]
+}

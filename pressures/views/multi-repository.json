@@ -524,10 +524,10 @@
       "id": "MNCS-LANG-11473A6AEAC0",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-11473A6AEAC0--OBS-F24785F8A2DD",
-        "observedAt": "2026-12-28T16:50:57Z",
+        "observationId": "MNCS-LANG-11473A6AEAC0--OBS-BD2FFD167AB7",
+        "observedAt": "2026-12-29T03:13:06Z",
         "repository": "mncs-web",
-        "summary": "Two MNCS applications exchanged a health request and the exact 105-byte HTTP response over explicitly granted loopback TCP. The same Web handler returned exact user and missing-route responses for split writes. Oversized input and six invalid grant configurations were refused. Unix Gen-10 run-app owns one half-close framed connection per process. Source-level socket effects, persistent guest handles, incremental reads and backpressure remain open."
+        "summary": "The original EOF exchange passed. With temporary tcp_frame_end descriptors, the unchanged Web server answered a bodyless health request at its exact byte limit before peer EOF. The connector delivered only the first binary-delimited reply while the sender kept its write side open. The host still owns one connection per invocation. Web main uses EOF by default. Source-level socket effects, persistent handles, incremental guest reads and backpressure remain open."
       },
       "reporters": [
         "mncs-language",

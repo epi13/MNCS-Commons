@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "7e17350c2b4ad0400dd0abf751ee8103b495229f"
+  },
+  "contentDigest": "sha256:d1e02979f1c1692f07125cde3ef7697c43d3e995f1024d76ccb098a42325da05",
+  "evidence": [
+    {
+      "id": "web-frame-7e17350",
+      "kind": "test",
+      "ref": "evidence/web-tcp-frame-7e17350.json",
+      "status": "PASS",
+      "summary": "The original EOF exchange passed. With temporary tcp_frame_end descriptors, the unchanged Web server answered a bodyless health request at its exact byte limit before peer EOF. The connector delivered only the first binary-delimited reply while the sender kept its write side open."
+    }
+  ],
+  "id": "MNCS-LANG-11473A6AEAC0--OBS-BD2FFD167AB7",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "remainingGap": "The host still owns one connection per invocation. Web main uses EOF by default. Source-level socket effects, persistent handles, incremental guest reads and backpressure remain open."
+  },
+  "observedAt": "2026-12-29T03:13:06Z",
+  "pressureId": "MNCS-LANG-11473A6AEAC0",
+  "repository": "mncs-web",
+  "reproduction": {
+    "instructions": "python3 bootstrap/gen10/check_tcp_exchange.py /path/to/mncs /path/to/mncs-web /path/to/mncs-stdlib",
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "examples/tcp/server.mncs",
+    "repository": "mncs-web",
+    "revision": "922b4bb4aa173c64e451314431895b5b4f240094"
+  },
+  "summary": "The original EOF exchange passed. With temporary tcp_frame_end descriptors, the unchanged Web server answered a bodyless health request at its exact byte limit before peer EOF. The connector delivered only the first binary-delimited reply while the sender kept its write side open. The host still owns one connection per invocation. Web main uses EOF by default. Source-level socket effects, persistent handles, incremental guest reads and backpressure remain open.",
+  "version": "1",
+  "workaround": {}
+}
