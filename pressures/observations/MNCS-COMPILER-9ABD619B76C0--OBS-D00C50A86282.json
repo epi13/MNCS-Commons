@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c9ae391042d44de29cc2d508affe758a94277243db2e315053bf655ef9bb430a",
+  "evidence": [
+    {
+      "id": "native-c65136f",
+      "kind": "test",
+      "ref": "mncs-compiler@c65136f1b193f58bdf74d04d95f60e4c5dd5a67e:evidence/gen10-native/binary32-chains.json",
+      "status": "PASS",
+      "summary": "Gen-10 Linux AMD64 transitive binary32 comparisons reduced static guards from 69 to 57. All 6,176 executions matched, including 3,174 traps. Weak chains retain division checks and strict differences retain overflow checks."
+    },
+    {
+      "id": "vm-c65136f",
+      "kind": "test",
+      "ref": "mncs-compiler@c65136f1b193f58bdf74d04d95f60e4c5dd5a67e:evidence/gen10-native/binary32-ranges.json",
+      "status": "FAIL",
+      "summary": "The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-D00C50A86282",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "93a73215b17be303ba9d9931fe06ddf80c58bd726e359caf13a3ca4e84ff9db6"
+  },
+  "observedAt": "2026-12-29T16:50:06Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "c65136f1b193f58bdf74d04d95f60e4c5dd5a67e",
+    "sha256": "93a73215b17be303ba9d9931fe06ddf80c58bd726e359caf13a3ca4e84ff9db6"
+  },
+  "summary": "Gen-10 Linux AMD64 transitive binary32 comparisons reduced static guards from 69 to 57. All 6,176 executions matched, including 3,174 traps. Weak chains retain division checks and strict differences retain overflow checks. The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified.",
+  "version": "1",
+  "workaround": {}
+}
