@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8e03abc0a87b778048a5e6aa09512cb6c97f633214217f393dbb6311b66270b4",
+  "evidence": [
+    {
+      "id": "native-1f5b9fa",
+      "kind": "test",
+      "ref": "mncs-compiler@1f5b9fa95b3d883d56aa31646867383ea839ae69:evidence/gen10-native/subnormal-transport.json",
+      "status": "PASS",
+      "summary": "The subnormal producer regenerated 40 matching executables and identical receipts from cold archives and two installed configurations. The smaller configuration needs 17 parent helpers instead of 28, additional projection catalogues and 11 more compilations. Bootstrap now includes seven pinned MNCS library inputs. The initial compiler, cold archives, Python, VM admission and GCC remain necessary."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-AE671FFB1C3B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "74ef28ea9716c685d7b1a7e1d31922d3655c2d3ca72df209b2c8f365b50b9724"
+  },
+  "observedAt": "2026-12-29T10:22:31Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "1f5b9fa95b3d883d56aa31646867383ea839ae69",
+    "sha256": "74ef28ea9716c685d7b1a7e1d31922d3655c2d3ca72df209b2c8f365b50b9724"
+  },
+  "summary": "The subnormal producer regenerated 40 matching executables and identical receipts from cold archives and two installed configurations. The smaller configuration needs 17 parent helpers instead of 28, additional projection catalogues and 11 more compilations. Bootstrap now includes seven pinned MNCS library inputs. The initial compiler, cold archives, Python, VM admission and GCC remain necessary.",
+  "version": "1",
+  "workaround": {}
+}
