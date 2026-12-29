@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:20b9f5ed1c965b22eb31ad72065d032a9a47b246e2677cde6c57cf7d9c2885c7",
+  "evidence": [
+    {
+      "id": "native-0d7636b",
+      "kind": "test",
+      "ref": "mncs-compiler@0d7636bd5d164ac21c8b100633c279809e487d6d:evidence/gen10-native/binary32-literals.json",
+      "status": "PASS",
+      "summary": "The opt-in Linux AMD64 constructor narrows parsed binary64 literals exactly in required f32 contexts. All 156 executions matched including 50 traps. Seven unsupported literals were refused. Input guards remain and division by 0.5 retains its overflow check."
+    },
+    {
+      "id": "vm-0d7636b",
+      "kind": "test",
+      "ref": "mncs-compiler@0d7636bd5d164ac21c8b100633c279809e487d6d:evidence/gen10-native/binary32-ranges.json",
+      "status": "FAIL",
+      "summary": "The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-FC91D751CBE0",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "16df45997ec15447f96929055c3946f4053a3f4db937bb95b4ccde49a2b0ccb8"
+  },
+  "observedAt": "2026-12-29T16:26:11Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "0d7636bd5d164ac21c8b100633c279809e487d6d",
+    "sha256": "16df45997ec15447f96929055c3946f4053a3f4db937bb95b4ccde49a2b0ccb8"
+  },
+  "summary": "The opt-in Linux AMD64 constructor narrows parsed binary64 literals exactly in required f32 contexts. All 156 executions matched including 50 traps. Seven unsupported literals were refused. Input guards remain and division by 0.5 retains its overflow check. The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified.",
+  "version": "1",
+  "workaround": {}
+}
