@@ -565,10 +565,10 @@
       "id": "MNCS-COMPILER-9ABD619B76C0",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-4D942728EE71",
-        "observedAt": "2026-12-29T09:40:21Z",
+        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-41E36D5A8B59",
+        "observedAt": "2026-12-29T10:00:04Z",
         "repository": "mncs-compiler",
-        "summary": "The opt-in Gen-10 compiler preserved distinct f32 and f64 operands and results through three builds. Linux AMD64 source filters passed 5,512 executions. The default producer remains unchanged. The pinned VM admitted f32 addition but returned 0x8b000000 for 16777216 + 1 instead of 0x4b800000. The f64 control passed. GPU execution and general lowering remain open."
+        "summary": "The opt-in Linux AMD64 binary32 constructor now handles nested branches and positional block parameters. It passed 3,816 branch executions and preserved 11,824 arithmetic and range results. The default producer remains unchanged. All ten selected f32 arithmetic and comparison cases disagree with the pinned VM. All ten f64 controls agree. General VM support and GPU execution remain open."
       },
       "reporters": [
         "mncs-compiler"

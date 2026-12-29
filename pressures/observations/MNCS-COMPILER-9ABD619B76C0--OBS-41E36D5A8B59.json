@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:adad6407fa5dc6fb67cf859f27aba260598bbc38f78dd72a6fec174b6a17b036",
+  "evidence": [
+    {
+      "id": "native-34844b8",
+      "kind": "test",
+      "ref": "mncs-compiler@34844b80ccea84deef0d267246015b2eb82d0d60:evidence/gen10-native/binary32-flow.json",
+      "status": "PASS",
+      "summary": "The opt-in Linux AMD64 binary32 constructor now handles nested branches and positional block parameters. It passed 3,816 branch executions and preserved 11,824 arithmetic and range results. The default producer remains unchanged."
+    },
+    {
+      "id": "vm-34844b8",
+      "kind": "test",
+      "ref": "mncs-compiler@34844b80ccea84deef0d267246015b2eb82d0d60:evidence/gen10-native/binary32-ranges.json",
+      "status": "FAIL",
+      "summary": "All ten selected f32 arithmetic and comparison cases disagree with the pinned VM. All ten f64 controls agree. General VM support and GPU execution remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-41E36D5A8B59",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "eb9fb7f6b1b2da772794ffc487b145e9b7b85b5928903969ebbf036f24adef12"
+  },
+  "observedAt": "2026-12-29T10:00:04Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "34844b80ccea84deef0d267246015b2eb82d0d60",
+    "sha256": "eb9fb7f6b1b2da772794ffc487b145e9b7b85b5928903969ebbf036f24adef12"
+  },
+  "summary": "The opt-in Linux AMD64 binary32 constructor now handles nested branches and positional block parameters. It passed 3,816 branch executions and preserved 11,824 arithmetic and range results. The default producer remains unchanged. All ten selected f32 arithmetic and comparison cases disagree with the pinned VM. All ten f64 controls agree. General VM support and GPU execution remain open.",
+  "version": "1",
+  "workaround": {}
+}
