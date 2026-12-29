@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:62054f23a9689b6825513efc91ee938f8382a7132bf159033fe8bb2bd133a80e",
+  "evidence": [
+    {
+      "id": "math-731b7eb",
+      "kind": "test",
+      "ref": "mncs-compiler@731b7eb317931e775034d1bcde8d64ec8192ae30:evidence/gen10-native/math-surface.json",
+      "status": "PASS",
+      "summary": "Gen-10 Profile 0.19 elaborates sin and cos as float intrinsics. Separate exp(x), log(x), sqrt(x) and pow(x,x) calls each fail with MNE131. This reproduces the missing operations in Math P001. Rounding control and backend agreement were not tested."
+    }
+  ],
+  "id": "MNCS-LANG-35EF41F1B6E5--OBS-F9E8DC49D798",
+  "kind": "observation",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "STILL_REPRODUCES",
+    "sourceSha256": "94634d9cd53c1d060f3794f1fadeebb1ed19b7690aee200905106b440e0d6b04"
+  },
+  "observedAt": "2026-12-29T18:13:34Z",
+  "pressureId": "MNCS-LANG-35EF41F1B6E5",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "Run python3 tools/check_math_surface.py /path/to/gen10/mncs in the compiler checkout.",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "math.float-transcendentals",
+    "path": "tools/check_math_surface.py",
+    "repository": "mncs-compiler",
+    "revision": "731b7eb317931e775034d1bcde8d64ec8192ae30",
+    "sha256": "94634d9cd53c1d060f3794f1fadeebb1ed19b7690aee200905106b440e0d6b04"
+  },
+  "summary": "Gen-10 Profile 0.19 elaborates sin and cos as float intrinsics. Separate exp(x), log(x), sqrt(x) and pow(x,x) calls each fail with MNE131. This reproduces the missing operations in Math P001. Rounding control and backend agreement were not tested.",
+  "version": "1",
+  "workaround": {}
+}

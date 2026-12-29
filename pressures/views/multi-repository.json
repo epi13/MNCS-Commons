@@ -954,6 +954,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-math"
+      ],
+      "capability": "math.float-transcendentals",
+      "classification": "STILL_REPRODUCES",
+      "currentValidation": false,
+      "domain": "language-semantics",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-35EF41F1B6E5",
+      "reconciliation": {
+        "classification": "STILL_REPRODUCES",
+        "observationId": "MNCS-LANG-35EF41F1B6E5--OBS-F9E8DC49D798",
+        "observedAt": "2026-12-29T18:13:34Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 Profile 0.19 elaborates sin and cos as float intrinsics. Separate exp(x), log(x), sqrt(x) and pow(x,x) calls each fail with MNE131. This reproduces the missing operations in Math P001. Rounding control and backend agreement were not tested."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-math"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "No float transcendental or advanced float operations (exp/log/sqrt/pow, rounding control)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-vm"
       ],
@@ -4620,7 +4657,7 @@
       "OBSOLETE": 6,
       "PARTIALLY_RESOLVED": 32,
       "RESOLVED": 21,
-      "STILL_REPRODUCES": 15,
+      "STILL_REPRODUCES": 16,
       "UNRECONCILED": 34
     },
     "unreconciled": 34
