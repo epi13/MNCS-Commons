@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67205d58b5ef9ea6d8c5d80e0414386a80569bd2"
+  },
+  "contentDigest": "sha256:e3dba4d5b2fcc3d15b5e5452f6fa4b86ba346c64b4818e0c44d2a3f99a740a75",
+  "evidence": [
+    {
+      "id": "gen10-7d0187d21597",
+      "kind": "test",
+      "ref": "mncs-compiler@333dcec38b01f2b03c176fe6d0ba62593c7de7c2:.github/workflows/gen10-backends.yml",
+      "status": "PASS",
+      "summary": "Linux ABI tests passed for mask-only exports and mask-only modules without cells across admitted backends. This replay does not identify the historical CI cause or verify Forge."
+    }
+  ],
+  "id": "MNCS-LANG-7D0187D21597--OBS-4A8FBEA31E40",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "BACKEND_ONLY"
+  },
+  "observedAt": "2026-12-29T04:53:16Z",
+  "pressureId": "MNCS-LANG-7D0187D21597",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": ".github/workflows/gen10-backends.yml",
+    "repository": "mncs-compiler",
+    "revision": "333dcec38b01f2b03c176fe6d0ba62593c7de7c2"
+  },
+  "summary": "Linux ABI tests passed for mask-only exports and mask-only modules without cells across admitted backends. This replay does not identify the historical CI cause or verify Forge.",
+  "version": "1",
+  "workaround": {}
+}

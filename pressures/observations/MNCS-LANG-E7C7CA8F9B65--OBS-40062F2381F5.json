@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67205d58b5ef9ea6d8c5d80e0414386a80569bd2"
+  },
+  "contentDigest": "sha256:8c47b6fe41b747df6dd3a44e97f0d7136a96b671508088095d22186b23f8edbe",
+  "evidence": [
+    {
+      "id": "gen10-e7c7ca8f9b65",
+      "kind": "test",
+      "ref": "mncs-compiler@333dcec38b01f2b03c176fe6d0ba62593c7de7c2:bootstrap/gen10/check-cold-cache.sh",
+      "status": "PASS",
+      "summary": "Eight simultaneous repeated generic instantiation tests passed against one empty native cache on Linux. The compiler replay does not establish the outcome of the original Forge runs."
+    }
+  ],
+  "id": "MNCS-LANG-E7C7CA8F9B65--OBS-40062F2381F5",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T04:53:16Z",
+  "pressureId": "MNCS-LANG-E7C7CA8F9B65",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check-cold-cache.sh",
+    "repository": "mncs-compiler",
+    "revision": "333dcec38b01f2b03c176fe6d0ba62593c7de7c2"
+  },
+  "summary": "Eight simultaneous repeated generic instantiation tests passed against one empty native cache on Linux. The compiler replay does not establish the outcome of the original Forge runs.",
+  "version": "1",
+  "workaround": {}
+}

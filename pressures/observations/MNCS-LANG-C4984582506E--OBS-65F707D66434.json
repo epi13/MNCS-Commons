@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67205d58b5ef9ea6d8c5d80e0414386a80569bd2"
+  },
+  "contentDigest": "sha256:26eb8a8291cb8926fe1b32785cdd657e6389a5ecbd4860345acf8f57724dc236",
+  "evidence": [
+    {
+      "id": "gen10-c4984582506e",
+      "kind": "test",
+      "ref": "mncs-compiler@333dcec38b01f2b03c176fe6d0ba62593c7de7c2:bootstrap/gen10/check_verified_reuse.sh",
+      "status": "PASS",
+      "summary": "Four C11 adapter tests passed. Verified scalar SSA executes checked and wrapping arithmetic, retains the wide guard and rejects unsupported arithmetic and malformed facts. This replay covers the backend boundary, not the full Compiler application."
+    }
+  ],
+  "id": "MNCS-LANG-C4984582506E--OBS-65F707D66434",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "BACKEND_ONLY"
+  },
+  "observedAt": "2026-12-29T04:53:16Z",
+  "pressureId": "MNCS-LANG-C4984582506E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_verified_reuse.sh",
+    "repository": "mncs-compiler",
+    "revision": "333dcec38b01f2b03c176fe6d0ba62593c7de7c2"
+  },
+  "summary": "Four C11 adapter tests passed. Verified scalar SSA executes checked and wrapping arithmetic, retains the wide guard and rejects unsupported arithmetic and malformed facts. This replay covers the backend boundary, not the full Compiler application.",
+  "version": "1",
+  "workaround": {}
+}

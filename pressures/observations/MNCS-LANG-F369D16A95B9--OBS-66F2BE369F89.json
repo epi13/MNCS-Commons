@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67205d58b5ef9ea6d8c5d80e0414386a80569bd2"
+  },
+  "contentDigest": "sha256:cf5177dea7192c3412011afc3efd5f1ffdc04f22ebd2cd2ac8ec0587576eea90",
+  "evidence": [
+    {
+      "id": "gen10-f369d16a95b9",
+      "kind": "test",
+      "ref": "mncs-compiler@333dcec38b01f2b03c176fe6d0ba62593c7de7c2:bootstrap/gen10/check_verified_reuse.sh",
+      "status": "PASS",
+      "summary": "All 27 model verification fact tests passed, including changed callee interfaces, implementations, effects, capabilities, profile and declaration witnesses. Application-level invalidation and large-source parse reuse need separate evidence."
+    }
+  ],
+  "id": "MNCS-LANG-F369D16A95B9--OBS-66F2BE369F89",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T04:53:16Z",
+  "pressureId": "MNCS-LANG-F369D16A95B9",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_verified_reuse.sh",
+    "repository": "mncs-compiler",
+    "revision": "333dcec38b01f2b03c176fe6d0ba62593c7de7c2"
+  },
+  "summary": "All 27 model verification fact tests passed, including changed callee interfaces, implementations, effects, capabilities, profile and declaration witnesses. Application-level invalidation and large-source parse reuse need separate evidence.",
+  "version": "1",
+  "workaround": {}
+}

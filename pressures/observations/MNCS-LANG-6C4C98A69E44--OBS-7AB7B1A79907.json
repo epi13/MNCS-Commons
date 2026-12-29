@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67205d58b5ef9ea6d8c5d80e0414386a80569bd2"
+  },
+  "contentDigest": "sha256:b59b43c25fc8783bafb120eb293233aa22166435a39c6ed57d8a449e7a99e032",
+  "evidence": [
+    {
+      "id": "gen10-6c4c98a69e44",
+      "kind": "test",
+      "ref": "mncs-compiler@333dcec38b01f2b03c176fe6d0ba62593c7de7c2:bootstrap/gen10/check_finite_wire.py",
+      "status": "PASS",
+      "summary": "The compiler documents finite request and observation shapes separately. Three Doc statuses, two Language payloads and seven invalid requests passed on both Doc 92659d4 and 7d2b57a. Environment consumer verification remains open."
+    }
+  ],
+  "id": "MNCS-LANG-6C4C98A69E44--OBS-7AB7B1A79907",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T04:53:16Z",
+  "pressureId": "MNCS-LANG-6C4C98A69E44",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_finite_wire.py",
+    "repository": "mncs-compiler",
+    "revision": "333dcec38b01f2b03c176fe6d0ba62593c7de7c2"
+  },
+  "summary": "The compiler documents finite request and observation shapes separately. Three Doc statuses, two Language payloads and seven invalid requests passed on both Doc 92659d4 and 7d2b57a. Environment consumer verification remains open.",
+  "version": "1",
+  "workaround": {}
+}

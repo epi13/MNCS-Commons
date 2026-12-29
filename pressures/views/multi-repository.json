@@ -1728,13 +1728,17 @@
         "mncs-language"
       ],
       "capability": "finite-wire-roundtrip",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "language.environment",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-6C4C98A69E44",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-6C4C98A69E44--OBS-7AB7B1A79907",
+        "observedAt": "2026-12-29T04:53:16Z",
+        "repository": "mncs-compiler",
+        "summary": "The compiler documents finite request and observation shapes separately. Three Doc statuses, two Language payloads and seven invalid requests passed on both Doc 92659d4 and 7d2b57a. Environment consumer verification remains open."
       },
       "reporters": [
         "mncs-compiler",
@@ -2059,13 +2063,17 @@
         "mncs-language"
       ],
       "capability": "llvm-mask-only-export",
-      "classification": "UNRECONCILED",
+      "classification": "BACKEND_ONLY",
       "currentValidation": false,
       "domain": "backend",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-7D0187D21597",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "BACKEND_ONLY",
+        "observationId": "MNCS-LANG-7D0187D21597--OBS-4A8FBEA31E40",
+        "observedAt": "2026-12-29T04:53:16Z",
+        "repository": "mncs-compiler",
+        "summary": "Linux ABI tests passed for mask-only exports and mask-only modules without cells across admitted backends. This replay does not identify the historical CI cause or verify Forge."
       },
       "reporters": [
         "mncs-compiler",
@@ -3052,13 +3060,17 @@
         "mncs-language"
       ],
       "capability": "repeated-generic-entrypoints",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "type-system.generics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-E7C7CA8F9B65",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-E7C7CA8F9B65--OBS-40062F2381F5",
+        "observedAt": "2026-12-29T04:53:16Z",
+        "repository": "mncs-compiler",
+        "summary": "Eight simultaneous repeated generic instantiation tests passed against one empty native cache on Linux. The compiler replay does not establish the outcome of the original Forge runs."
       },
       "reporters": [
         "mncs-compiler",
@@ -4535,16 +4547,16 @@
   ],
   "reconciliation": {
     "classificationCounts": {
-      "BACKEND_ONLY": 4,
+      "BACKEND_ONLY": 5,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 7,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 25,
+      "PARTIALLY_RESOLVED": 27,
       "RESOLVED": 21,
       "STILL_REPRODUCES": 14,
-      "UNRECONCILED": 43
+      "UNRECONCILED": 40
     },
-    "unreconciled": 43
+    "unreconciled": 40
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"
