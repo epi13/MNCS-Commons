@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": {
+    "sha256": "b83129128d1b6003154c8118747b358238ff3bc813baeed7f6735cf7398c13d8"
+  },
+  "contentDigest": "sha256:880d37a8507fa0de40be8e3e766478ce0699238f79ce4b86c1b9dc5eebbea10d",
+  "evidence": [
+    {
+      "id": "float-input-c8770f3",
+      "kind": "test",
+      "ref": "mncs-compiler@c8770f3cf6c1f42158a0cd335d7d9c19de890c42:evidence/gen10-native/float-input.json",
+      "status": "FAIL",
+      "summary": "The native compiler rejects the first f32 parameter at phase one. The equivalent f64 addition emits one instruction. Platform still needs a capability-bound driver interface."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-4A7A1A7D3FC4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "958d3e78f222483f434687cab853220488f38090a4b1cc6a5f2132c2cb5b055b"
+  },
+  "observedAt": "2026-12-29T07:11:51Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "python3 tools/check_float_input.py /path/to/stage3.elf",
+    "status": "FAIL"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "c8770f3cf6c1f42158a0cd335d7d9c19de890c42",
+    "sha256": "958d3e78f222483f434687cab853220488f38090a4b1cc6a5f2132c2cb5b055b"
+  },
+  "summary": "The native compiler rejects the first f32 parameter at phase one. The equivalent f64 addition emits one instruction. Platform still needs a capability-bound driver interface.",
+  "version": "1",
+  "workaround": {}
+}

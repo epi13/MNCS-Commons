@@ -103,6 +103,7 @@
     "compiler.frontend": [
       "MNCS-COMPILER-74A11C7ADBCF",
       "MNCS-COMPILER-89053DBC555F",
+      "MNCS-COMPILER-9ABD619B76C0",
       "MNCS-COMPILER-EBDA960DD998"
     ],
     "compiler.imports": [

@@ -555,6 +555,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "binary32-input",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "compiler.frontend",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-9ABD619B76C0",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Native binary32 parameter admission and GPU driver boundary",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-compiler",
         "mncs-vm"
       ],
@@ -4645,9 +4676,9 @@
       "PARTIALLY_RESOLVED": 35,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 59
+      "UNRECONCILED": 60
     },
-    "unreconciled": 59
+    "unreconciled": 60
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"
