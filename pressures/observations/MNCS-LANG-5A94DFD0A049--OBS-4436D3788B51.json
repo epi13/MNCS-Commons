@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "8fa6c61cf90d58373ad5e4a929f4a64caa859d84"
+  },
+  "contentDigest": "sha256:87c76e6987050b9657cfe816984b45cd6bdba3e37256642c3e24418b00739ed9",
+  "evidence": [
+    {
+      "id": "access-success-8fa6c61",
+      "kind": "test",
+      "ref": "evidence/access-success-8fa6c61.json",
+      "status": "PASS",
+      "summary": "Five of 17 previously unresolved sequence bounds obligations now cite an earlier successful access to the same index on the same block visit. Twelve checks remain unresolved, including accesses to unrelated views and smaller arrays. The local Gen-10 bootstrap verified four results and eight traps. Web retained 15 index proofs and three ordered subtraction proofs across five modules. General source bounds remain open."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-4436D3788B51",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T03:44:58Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/access_success.mncs",
+    "repository": "mncs-compiler",
+    "revision": "8fa6c61cf90d58373ad5e4a929f4a64caa859d84"
+  },
+  "summary": "Five of 17 previously unresolved sequence bounds obligations now cite an earlier successful access to the same index on the same block visit. Twelve checks remain unresolved, including accesses to unrelated views and smaller arrays. The local Gen-10 bootstrap verified four results and eight traps. Web retained 15 index proofs and three ordered subtraction proofs across five modules. General source bounds remain open.",
+  "version": "1",
+  "workaround": {}
+}
