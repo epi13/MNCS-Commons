@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:53793f3b1f46227b946bcdb0128f22d4eb4d1da9893ee2d87f27b2b7448c77b1",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-8230261A9F13--OBS-002549371B4E",
+    "MNCS-LANG-8230261A9F13--OBS-6DC57F3065D4",
+    "MNCS-LANG-8230261A9F13--OBS-B66E90F5581D"
+  ],
+  "from": "accepted",
+  "id": "EVT-967FCBD918D93DF8",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T22:45:54Z",
+  "pressureId": "MNCS-LANG-8230261A9F13",
+  "previousEvent": "EVT-A1D590D0735E2521",
+  "reason": "Specialize exact generic span bounds and elements while rejecting view destinations.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

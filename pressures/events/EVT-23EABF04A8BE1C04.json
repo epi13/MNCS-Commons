@@ -1,0 +1,23 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:c7c4fda752b2559ec9222ced858b47a19e9f46b4356f8a9b81bdb2b5ab4675a2",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-8230261A9F13--OBS-002549371B4E",
+    "MNCS-LANG-8230261A9F13--OBS-6DC57F3065D4",
+    "MNCS-LANG-8230261A9F13--OBS-B66E90F5581D"
+  ],
+  "from": "implementing",
+  "id": "EVT-23EABF04A8BE1C04",
+  "implementation": {
+    "ref": "mncs-compiler@707a89fb44a908b7c40c14d7b8056d175bd99409:bootstrap/gen10/generic-span.patch"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T22:45:57Z",
+  "pressureId": "MNCS-LANG-8230261A9F13",
+  "previousEvent": "EVT-967FCBD918D93DF8",
+  "reason": "Gen-10 generic-span overlay landed with five-backend controls.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

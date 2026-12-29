@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "707a89fb44a908b7c40c14d7b8056d175bd99409"
+  },
+  "contentDigest": "sha256:91a94c47b38fad34c51ce31edc1e47562258b0b170c196b61943f7fcab7ed91e",
+  "evidence": [
+    {
+      "id": "span-mncs-numerics",
+      "kind": "test",
+      "ref": "mncs-numerics@1d1bf85232765463df8010eb590726e6cb1e5d2a:src/numerics/vec_float_build.mncs",
+      "status": "PASS",
+      "summary": "Original P-015 rotation passed on five Gen-10 backends. Two span copies replace the lane loop. All 2130 outcomes matched including 130 expected traps. Static obligations remain open."
+    }
+  ],
+  "id": "MNCS-LANG-8230261A9F13--OBS-E249FAAA5FFA",
+  "kind": "verification",
+  "languageProfile": "0.16",
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentValidation": true,
+    "sourceSha256": "70b523d772d9a18ef623e2baf1b35dbdb204258393621d5293838a6aab67bcf1"
+  },
+  "observedAt": "2026-12-29T22:46:01Z",
+  "pressureId": "MNCS-LANG-8230261A9F13",
+  "repository": "mncs-numerics",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-015",
+    "path": "src/numerics/vec_float_build.mncs",
+    "repository": "mncs-numerics",
+    "revision": "1d1bf85232765463df8010eb590726e6cb1e5d2a",
+    "sha256": "70b523d772d9a18ef623e2baf1b35dbdb204258393621d5293838a6aab67bcf1"
+  },
+  "summary": "Original P-015 rotation passed on five Gen-10 backends. Two span copies replace the lane loop. All 2130 outcomes matched including 130 expected traps. Static obligations remain open.",
+  "version": "1",
+  "workaround": {
+    "removed": true
+  }
+}

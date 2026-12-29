@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "707a89fb44a908b7c40c14d7b8056d175bd99409"
+  },
+  "contentDigest": "sha256:5e7bd654b14b23e49eb1b8417e2142b31ffa5a6a6717733387069ab7aa471c0d",
+  "evidence": [
+    {
+      "id": "span-mncs-language",
+      "kind": "test",
+      "ref": "mncs-language@3ddafb425daafc7ac5062588414425116f8e3b76:examples/source/pressure-span-copy.mncs",
+      "status": "PASS",
+      "summary": "Unchanged span corpus matched all 17 cases including four traps on each of five Gen-10 backends. Overlay only."
+    }
+  ],
+  "id": "MNCS-LANG-8230261A9F13--OBS-3C218B64168E",
+  "kind": "verification",
+  "languageProfile": "0.14",
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentValidation": true,
+    "sourceSha256": "ce5ccd30764de07df9dd66fb9e66468631abd7284554d15324b1fa9e167fb2fb"
+  },
+  "observedAt": "2026-12-29T22:46:01Z",
+  "pressureId": "MNCS-LANG-8230261A9F13",
+  "repository": "mncs-language",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-015",
+    "path": "examples/source/pressure-span-copy.mncs",
+    "repository": "mncs-language",
+    "revision": "3ddafb425daafc7ac5062588414425116f8e3b76",
+    "sha256": "ce5ccd30764de07df9dd66fb9e66468631abd7284554d15324b1fa9e167fb2fb"
+  },
+  "summary": "Unchanged span corpus matched all 17 cases including four traps on each of five Gen-10 backends. Overlay only.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

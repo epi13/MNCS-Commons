@@ -2221,17 +2221,17 @@
         "mncs-numerics"
       ],
       "capability": "legacy.p-015",
-      "classification": "STILL_REPRODUCES",
+      "classification": "RESOLVED",
       "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-8230261A9F13",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-8230261A9F13--OBS-6DC57F3065D4",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
+        "classification": "RESOLVED",
+        "observationId": "MNCS-LANG-8230261A9F13--OBS-E249FAAA5FFA",
+        "observedAt": "2026-12-29T22:46:01Z",
+        "repository": "mncs-numerics",
+        "summary": "Original P-015 rotation passed on five Gen-10 backends. Two span copies replace the lane loop. All 2130 outcomes matched including 130 expected traps. Static obligations remain open."
       },
       "reporters": [
         "mncs-language",
@@ -2239,16 +2239,16 @@
       ],
       "revalidationRequired": false,
       "severity": "major",
-      "status": "confirmed",
+      "status": "resolved",
       "target": "language",
       "title": "`copy_span` refuses symbolic-bound destinations",
-      "unresolved": true,
+      "unresolved": false,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "ready",
       "verificationSummary": {
         "affected": 2,
         "fail": 0,
-        "pass": 0,
+        "pass": 2,
         "unknown": 0
       }
     },
@@ -4698,8 +4698,8 @@
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
       "PARTIALLY_RESOLVED": 33,
-      "RESOLVED": 21,
-      "STILL_REPRODUCES": 17,
+      "RESOLVED": 22,
+      "STILL_REPRODUCES": 16,
       "UNRECONCILED": 33
     },
     "unreconciled": 33

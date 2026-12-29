@@ -2183,43 +2183,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-language",
-        "mncs-numerics"
-      ],
-      "capability": "legacy.p-015",
-      "classification": "STILL_REPRODUCES",
-      "currentValidation": true,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-8230261A9F13",
-      "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-8230261A9F13--OBS-6DC57F3065D4",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
-      },
-      "reporters": [
-        "mncs-language",
-        "mncs-numerics"
-      ],
-      "revalidationRequired": false,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "`copy_span` refuses symbolic-bound destinations",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 2,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-index"
       ],
       "capability": "legacy.press-016",
@@ -3902,7 +3865,7 @@
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 44,
       "RESOLVED": 2,
-      "STILL_REPRODUCES": 24
+      "STILL_REPRODUCES": 23
     },
     "unreconciled": 0
   },
