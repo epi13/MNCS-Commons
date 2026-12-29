@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:e729b12c5883071e20f7b09963fa3054b6d44cd5cfe9b9ee8532f6f162a99a5f",
+  "evidence": [
+    {
+      "id": "3B4301B2EFAF-e995bbc",
+      "kind": "test",
+      "ref": "mncs-compiler@e995bbc47d6e14e4088146dd902eed0a7a7d3782:bootstrap/gen10/check_grid.py",
+      "status": "PASS",
+      "summary": "Gen-10 research bytecode imported a bounded MNCS 16 by 16 grid with stable lane order. Engine fingerprint 992 and per-lane all-pairs comparisons passed through 1024 lanes, including all lanes coincident. Invalid IDs trapped. Production Engine adoption, larger domains and speedup remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-3B4301B2EFAF--OBS-43890EB47C7D",
+  "kind": "observation",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "d23fe7ab0c2fe2bc4bd8e7cd13ead0133d64030f8c14208269a3553e7525d2c5"
+  },
+  "observedAt": "2026-12-29T18:41:52Z",
+  "pressureId": "MNCS-LANG-3B4301B2EFAF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "Run python3 bootstrap/gen10/check_grid.py /path/to/mncs",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "engine.neighborhood-query-grid",
+    "path": "bootstrap/gen10/library/spatial/grid.mncs",
+    "repository": "mncs-compiler",
+    "revision": "e995bbc47d6e14e4088146dd902eed0a7a7d3782",
+    "sha256": "d23fe7ab0c2fe2bc4bd8e7cd13ead0133d64030f8c14208269a3553e7525d2c5"
+  },
+  "summary": "Gen-10 research bytecode imported a bounded MNCS 16 by 16 grid with stable lane order. Engine fingerprint 992 and per-lane all-pairs comparisons passed through 1024 lanes, including all lanes coincident. Invalid IDs trapped. Production Engine adoption, larger domains and speedup remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

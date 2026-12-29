@@ -1027,6 +1027,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-engine"
+      ],
+      "capability": "engine.neighborhood-query-grid",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "language-semantics",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-3B4301B2EFAF",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-3B4301B2EFAF--OBS-43890EB47C7D",
+        "observedAt": "2026-12-29T18:41:52Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 research bytecode imported a bounded MNCS 16 by 16 grid with stable lane order. Engine fingerprint 992 and per-lane all-pairs comparisons passed through 1024 lanes, including all lanes coincident. Invalid IDs trapped. Production Engine adoption, larger domains and speedup remain unverified."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-engine"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "No maps or spatial-index structures (deterministic associative queries)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-atlas",
         "mncs-language"
       ],
@@ -2981,15 +3018,20 @@
         "mncs-rights-provenance"
       ],
       "capability": "module-level-const-declarations",
-      "classification": "UNRECONCILED",
+      "classification": "STILL_REPRODUCES",
       "currentValidation": false,
       "domain": "syntax.module-constants",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-CB28F5A4290B",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "STILL_REPRODUCES",
+        "observationId": "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+        "observedAt": "2026-12-29T18:41:52Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 Profile 0.19 rejects the typed module constant in Rights LF-3 with MNP006 and MNP007 at the const token. The inlined literal control canonicalizes successfully."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-rights-provenance"
       ],
       "revalidationRequired": true,
@@ -4655,12 +4697,12 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 8,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 32,
+      "PARTIALLY_RESOLVED": 33,
       "RESOLVED": 21,
-      "STILL_REPRODUCES": 16,
-      "UNRECONCILED": 34
+      "STILL_REPRODUCES": 17,
+      "UNRECONCILED": 33
     },
-    "unreconciled": 34
+    "unreconciled": 33
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

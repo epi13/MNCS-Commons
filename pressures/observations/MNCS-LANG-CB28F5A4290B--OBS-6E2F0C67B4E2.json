@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:130004dfd3eb0ff98a79073880d605fd01f67422152486d80afdfa61802336aa",
+  "evidence": [
+    {
+      "id": "CB28F5A4290B-e995bbc",
+      "kind": "test",
+      "ref": "mncs-compiler@e995bbc47d6e14e4088146dd902eed0a7a7d3782:bootstrap/gen10/README.md",
+      "status": "PASS",
+      "summary": "Gen-10 Profile 0.19 rejects the typed module constant in Rights LF-3 with MNP006 and MNP007 at the const token. The inlined literal control canonicalizes successfully."
+    }
+  ],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+  "kind": "observation",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "STILL_REPRODUCES",
+    "sourceSha256": "8c6627c8f3fd8e9ec25909aed6fb67dee2da8b1378f4bbf75064e05a5b944b5b"
+  },
+  "observedAt": "2026-12-29T18:41:52Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "Build the pinned Gen-10 CLI following bootstrap/gen10/README.md. Run mncs canonicalize on this source, then remove the declaration and replace ALLOW with 7 in the return expression.\nmncs 0.19;\nmodule pressure.constants;\nconst ALLOW: u64 = 7;\nfn probe() -> (result: u64) { return ALLOW; }\n",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "module-level-const-declarations",
+    "path": "bootstrap/gen10/apply-unix.sh",
+    "repository": "mncs-compiler",
+    "revision": "e995bbc47d6e14e4088146dd902eed0a7a7d3782",
+    "sha256": "8c6627c8f3fd8e9ec25909aed6fb67dee2da8b1378f4bbf75064e05a5b944b5b"
+  },
+  "summary": "Gen-10 Profile 0.19 rejects the typed module constant in Rights LF-3 with MNP006 and MNP007 at the const token. The inlined literal control canonicalizes successfully.",
+  "version": "1",
+  "workaround": {}
+}
