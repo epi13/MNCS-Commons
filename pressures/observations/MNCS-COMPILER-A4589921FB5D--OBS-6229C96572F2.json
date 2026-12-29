@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c87ab752bb6a175b531589f381af7829ce024e4a36f63da51dac2d67e841b24b",
+  "evidence": [
+    {
+      "id": "literal-gap-c0017eb",
+      "kind": "test",
+      "ref": "mncs-compiler@c0017eb2dd2371cae06bedafc312a9593eb8f8ac:evidence/gen10-native/constructor-literals.json",
+      "status": "PASS",
+      "summary": "The AMD64 constructor reused a 16-word interior gap for a byte literal while keeping two live snapshots. Both image formats rejected a full frame. The parent compiler and host toolchain are still required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-6229C96572F2",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "8d4d46f4f58001bcd5974d72bbe4b0a4794768c96e28c3a9475e9585bc72d8e2"
+  },
+  "observedAt": "2026-12-29T05:28:09Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "c0017eb2dd2371cae06bedafc312a9593eb8f8ac",
+    "sha256": "8d4d46f4f58001bcd5974d72bbe4b0a4794768c96e28c3a9475e9585bc72d8e2"
+  },
+  "summary": "The AMD64 constructor reused a 16-word interior gap for a byte literal while keeping two live snapshots. Both image formats rejected a full frame. The parent compiler and host toolchain are still required.",
+  "version": "1",
+  "workaround": {}
+}
