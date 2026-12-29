@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:dc02773c838406b9943cbac1e9411675deaadc1321a3978b3f2eee645edffa6b",
+  "evidence": [
+    {
+      "id": "native-05d9cf3",
+      "kind": "test",
+      "ref": "mncs-compiler@05d9cf3d06f5e9c6a92887b6478fde8cd2784dc3:evidence/gen10-native/provider-stack-memory.json",
+      "status": "PASS",
+      "summary": "Gen 10 now reconstructs compiler sources and performs cold construction without Git. A pinned byte-index provider stack reduced peak RSS by 17.5% on compiler sources and 16.9% on the 31-module constructor in single trials with identical output. Three builds converged. Gen 9 and helper archives, Python, VM admission and GCC remain required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-74DADC53EFF4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "f5bcab262d0abe837884628c157267b080a6752b16ab4d32d7d50a5e14477899"
+  },
+  "observedAt": "2026-12-29T11:17:42Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "05d9cf3d06f5e9c6a92887b6478fde8cd2784dc3",
+    "sha256": "f5bcab262d0abe837884628c157267b080a6752b16ab4d32d7d50a5e14477899"
+  },
+  "summary": "Gen 10 now reconstructs compiler sources and performs cold construction without Git. A pinned byte-index provider stack reduced peak RSS by 17.5% on compiler sources and 16.9% on the 31-module constructor in single trials with identical output. Three builds converged. Gen 9 and helper archives, Python, VM admission and GCC remain required.",
+  "version": "1",
+  "workaround": {}
+}
