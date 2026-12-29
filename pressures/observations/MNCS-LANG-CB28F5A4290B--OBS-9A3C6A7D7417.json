@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8826538ceacc3ff212d1a7ec585596b5d016f84e03c35842af39e20328e42ef8",
+  "evidence": [
+    {
+      "id": "CB28F5A4290B-3882dca",
+      "kind": "test",
+      "ref": "mncs-compiler@3882dca02ac136a1732d5c3d3ab211afa3b52fdf:bootstrap/gen10/check_rights_constants.py",
+      "status": "PASS",
+      "summary": "Gen-10 profile 0.19 folds typed module-local scalar constants, preserves static bounds and rejects invalid unused initializers. Nine named gate codes matched the inline Rights policy canonical form and 200 golden outcomes on five backends. The translation is temporary. Rights adoption and separate Language integration remain open."
+    }
+  ],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417",
+  "kind": "observation",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "c5bc918be6f3ec65b91251811b434d96d2731a3f0fc0adc5563208d1a144456f"
+  },
+  "observedAt": "2026-12-29T23:32:00Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "Run check_module_constants.py with the Gen-10 executable and check_rights_constants.py with that executable and mncs-rights-provenance@1aaad6651c055f8378eecd2d48ef3795b91fe522 from bootstrap/gen10.",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "module-level-const-declarations",
+    "path": "bootstrap/gen10/module-constants.patch",
+    "repository": "mncs-compiler",
+    "revision": "3882dca02ac136a1732d5c3d3ab211afa3b52fdf",
+    "sha256": "c5bc918be6f3ec65b91251811b434d96d2731a3f0fc0adc5563208d1a144456f"
+  },
+  "summary": "Gen-10 profile 0.19 folds typed module-local scalar constants, preserves static bounds and rejects invalid unused initializers. Nine named gate codes matched the inline Rights policy canonical form and 200 golden outcomes on five backends. The translation is temporary. Rights adoption and separate Language integration remain open.",
+  "version": "1",
+  "workaround": {}
+}

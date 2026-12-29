@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:ca0acd52ec9738b77dd9a89a1091a68af6b4f3cceecc5db1a6a7794ff9b113fb",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+    "MNCS-LANG-CB28F5A4290B--OBS-8EF4BE534CB1",
+    "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417"
+  ],
+  "from": "accepted",
+  "id": "EVT-D5605C5466CADFE6",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:32:08Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "previousEvent": "EVT-BBC4E1A4DB7D1A4E",
+  "reason": "Parse typed module items and fold checked scalar expressions before lowering.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

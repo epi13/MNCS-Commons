@@ -40,6 +40,44 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-language",
+        "mncs-rights-provenance"
+      ],
+      "capability": "module-level-const-declarations",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "syntax.module-constants",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-CB28F5A4290B",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417",
+        "observedAt": "2026-12-29T23:32:00Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 profile 0.19 folds typed module-local scalar constants, preserves static bounds and rejects invalid unused initializers. Nine named gate codes matched the inline Rights policy canonical form and 200 golden outcomes on five backends. The translation is temporary. Rights adoption and separate Language integration remain open."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-rights-provenance"
+      ],
+      "revalidationRequired": true,
+      "severity": "moderate",
+      "status": "available",
+      "target": "language",
+      "title": "No module-level const declarations in MNCS source profile",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 3,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language",
@@ -257,6 +295,7 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "CONSUMER_DEBT": 1,
+      "PARTIALLY_RESOLVED": 1,
       "UNRECONCILED": 5
     },
     "unreconciled": 5

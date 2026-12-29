@@ -3018,17 +3018,17 @@
         "mncs-rights-provenance"
       ],
       "capability": "module-level-const-declarations",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "syntax.module-constants",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-CB28F5A4290B",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
-        "observedAt": "2026-12-29T18:41:52Z",
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417",
+        "observedAt": "2026-12-29T23:32:00Z",
         "repository": "mncs-compiler",
-        "summary": "Gen-10 Profile 0.19 rejects the typed module constant in Rights LF-3 with MNP006 and MNP007 at the const token. The inlined literal control canonicalizes successfully."
+        "summary": "Gen-10 profile 0.19 folds typed module-local scalar constants, preserves static bounds and rejects invalid unused initializers. Nine named gate codes matched the inline Rights policy canonical form and 200 golden outcomes on five backends. The translation is temporary. Rights adoption and separate Language integration remain open."
       },
       "reporters": [
         "mncs-compiler",
@@ -3036,7 +3036,7 @@
       ],
       "revalidationRequired": true,
       "severity": "moderate",
-      "status": "discovered",
+      "status": "available",
       "target": "language",
       "title": "No module-level const declarations in MNCS source profile",
       "unresolved": true,
@@ -4697,9 +4697,9 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 8,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 33,
+      "PARTIALLY_RESOLVED": 34,
       "RESOLVED": 22,
-      "STILL_REPRODUCES": 16,
+      "STILL_REPRODUCES": 15,
       "UNRECONCILED": 33
     },
     "unreconciled": 33

@@ -1,0 +1,23 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:e97871eaf56b796e5d42f64355520ae81fde17d6bd52f5a3e35d0f12e6548e2a",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+    "MNCS-LANG-CB28F5A4290B--OBS-8EF4BE534CB1",
+    "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417"
+  ],
+  "from": "implementing",
+  "id": "EVT-B2944BACA84B451C",
+  "implementation": {
+    "ref": "mncs-compiler@adaea408f468a3472ff66ef98e01c0f7b40322f9:bootstrap/gen10/module-constants.patch"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:32:11Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "previousEvent": "EVT-D5605C5466CADFE6",
+  "reason": "Gen-10 overlay adaea40 passed the LF-3 probe and both Rights golden corpora. Consumer adoption remains open.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:8f504924b44e928c6c8cb64d2fe38f4cce26001a9448a3dd4e082e2195c12168",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+    "MNCS-LANG-CB28F5A4290B--OBS-8EF4BE534CB1",
+    "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417"
+  ],
+  "from": "confirmed",
+  "id": "EVT-BBC4E1A4DB7D1A4E",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:32:05Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "previousEvent": "EVT-A657F5DDD218CC92",
+  "reason": "Rights policy needs typed scalar codes without extra runtime operations.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:5e71002c3469002bbd312454a440c9158be227861a42711373ee172219780250",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-CB28F5A4290B--OBS-6E2F0C67B4E2",
+    "MNCS-LANG-CB28F5A4290B--OBS-8EF4BE534CB1",
+    "MNCS-LANG-CB28F5A4290B--OBS-9A3C6A7D7417"
+  ],
+  "from": "discovered",
+  "id": "EVT-A657F5DDD218CC92",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:32:02Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "previousEvent": null,
+  "reason": "Previous Gen-10 rejected const with MNP006 and MNP007.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "confirmed",
+  "version": "1"
+}
