@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:6ecfa348416c3e29cb41dbd931626a2b91235debd5ea74d04de95f644344a5e0",
+  "evidence": [
+    {
+      "id": "native-2bbcb0b",
+      "kind": "test",
+      "ref": "mncs-compiler@2bbcb0b1735f489d142fd0a1b8c2e2173c54faf5:evidence/gen10-native/block-fields.json",
+      "status": "PASS",
+      "summary": "Gen-10 now shares immutable field reads and integer constants within basic blocks after earlier image layouts fail. Dynamic requests send different stdin bytes to two successive children while three writers remain live. All 14 prior stream cases matched, three new guests passed, and the isolated build reproduced the adapter. The bounded pool and general C11 HostCalls remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-E09D532297B6--OBS-4560FC6F513B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0019",
+    "sourceSha256": "c48af2bbed9b44bc1c5d22d907f08fc17f9be32129efab07eb4a896735470427"
+  },
+  "observedAt": "2026-12-29T15:27:53Z",
+  "pressureId": "MNCS-COMPILER-E09D532297B6",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0019",
+    "path": "pressure/0019-host-intrinsic-callee-model.md",
+    "repository": "mncs-compiler",
+    "revision": "2bbcb0b1735f489d142fd0a1b8c2e2173c54faf5",
+    "sha256": "c48af2bbed9b44bc1c5d22d907f08fc17f9be32129efab07eb4a896735470427"
+  },
+  "summary": "Gen-10 now shares immutable field reads and integer constants within basic blocks after earlier image layouts fail. Dynamic requests send different stdin bytes to two successive children while three writers remain live. All 14 prior stream cases matched, three new guests passed, and the isolated build reproduced the adapter. The bounded pool and general C11 HostCalls remain open.",
+  "version": "1",
+  "workaround": {}
+}
