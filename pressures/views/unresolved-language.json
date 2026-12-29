@@ -228,18 +228,22 @@
         "mncs-compiler"
       ],
       "capability": "linked-record-call-validation",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
+      "classification": "RESOLVED",
+      "currentValidation": true,
       "domain": "runtime.linking",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-1075DD15C002",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "RESOLVED",
+        "observationId": "MNCS-LANG-1075DD15C002--OBS-5AEC813C1E9E",
+        "observedAt": "2026-12-29T06:35:17Z",
+        "repository": "mncs-compiler",
+        "summary": "The 91-byte branch fixture returned four valid CFG blocks through the generic linked flow and declaration modules on the Gen-10 CLI."
       },
       "reporters": [
         "mncs-compiler"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "discovered",
       "target": "language",
@@ -3855,11 +3859,11 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 14,
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 39,
-      "RESOLVED": 1,
+      "RESOLVED": 2,
       "STILL_REPRODUCES": 21,
-      "UNRECONCILED": 9
+      "UNRECONCILED": 8
     },
-    "unreconciled": 9
+    "unreconciled": 8
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "unresolved-language"

@@ -1000,37 +1000,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-compiler"
-      ],
-      "capability": "linked-record-call-validation",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "runtime.linking",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-1075DD15C002",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "language",
-      "title": "Validate linked record calls against their defining module",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-011",
@@ -4676,9 +4645,9 @@
       "PARTIALLY_RESOLVED": 35,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 60
+      "UNRECONCILED": 59
     },
-    "unreconciled": 60
+    "unreconciled": 59
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"
