@@ -1833,37 +1833,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-compiler"
-      ],
-      "capability": "large-source-trivia-parse-reuse",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "frontend.reuse",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-586207A5F80E",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "language",
-      "title": "Reuse parse facts across trivia edits on large sources",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-store"
       ],
       "capability": "legacy.p1-013.host-cannot-invoke-generic-functions-no-type-arguments-at-the-process-boundary",
@@ -4707,9 +4676,9 @@
       "PARTIALLY_RESOLVED": 35,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 61
+      "UNRECONCILED": 60
     },
-    "unreconciled": 61
+    "unreconciled": 60
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"
