@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "2b1a50b9db0b1250fd8bb5bd34dff42fa04179c6"
+  },
+  "contentDigest": "sha256:6039ce0b58de397c1c5444522c40ef1d4e05a3496a50d14209d30e01338ace00",
+  "evidence": [
+    {
+      "id": "constructor-residues-2b1a50b",
+      "kind": "native-constructor",
+      "ref": "evidence/constructor-residues-2b1a50b.json",
+      "status": "PASS",
+      "summary": "Unix AMD64 Gen-10 with --prove-ranges now bounds unsigned remainders over up to 16 possible quotients. The standalone source constructor matched the raw emitter on wide inputs. The suite covered 23,298 executions across image profiles with 4,358 expected traps and 5,036 additional comparisons. For dividends 17–18 and divisors 7–8, subtracting one from the remainder safely indexes four bytes. Three bytes still require a bounds check and subtracting two retains the underflow trap. General index safety remains open."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-EFBE9139BC3B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T03:38:50Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/constructor-residues.json",
+    "repository": "mncs-compiler",
+    "revision": "2b1a50b9db0b1250fd8bb5bd34dff42fa04179c6"
+  },
+  "summary": "Unix AMD64 Gen-10 with --prove-ranges now bounds unsigned remainders over up to 16 possible quotients. The standalone source constructor matched the raw emitter on wide inputs. The suite covered 23,298 executions across image profiles with 4,358 expected traps and 5,036 additional comparisons. For dividends 17–18 and divisors 7–8, subtracting one from the remainder safely indexes four bytes. Three bytes still require a bounds check and subtracting two retains the underflow trap. General index safety remains open.",
+  "version": "1",
+  "workaround": {}
+}
