@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ae59ec66f58f8202a664fa2417d6baf39600c97435a394b1f1d50749cc654037",
+  "evidence": [],
+  "id": "MNCS-COMPILER-5CE94B893DEB--OBS-B05BBDE39E30",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0038",
+    "sourceSha256": "2786300348432ac9bea2572c18e2d8357b6afea890984125344f8d69e8aed4c3"
+  },
+  "observedAt": "2026-12-29T04:01:05Z",
+  "pressureId": "MNCS-COMPILER-5CE94B893DEB",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0038",
+    "path": "pressure/0038-store-publication.md",
+    "repository": "mncs-compiler",
+    "revision": "08b3ede90aa2223fcdc897cfbd67d0a627511c45",
+    "sha256": "2786300348432ac9bea2572c18e2d8357b6afea890984125344f8d69e8aed4c3"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

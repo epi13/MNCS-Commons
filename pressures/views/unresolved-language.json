@@ -223,6 +223,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "linked-record-call-validation",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "runtime.linking",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-1075DD15C002",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Validate linked record calls against their defining module",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-web"
       ],
@@ -1423,6 +1454,37 @@
       "status": "confirmed",
       "target": "language",
       "title": "Per-call process invocation cost (P2, performance/tooling)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "large-source-trivia-parse-reuse",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "frontend.reuse",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-586207A5F80E",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Reuse parse facts across trivia edits on large sources",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -2978,6 +3040,37 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "verified-native-ssa-arithmetic",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.c11",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-C4984582506E",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Admit verified integer arithmetic to native SSA C11 emission",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-009",
@@ -3657,9 +3750,9 @@
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 34,
       "STILL_REPRODUCES": 21,
-      "UNRECONCILED": 13
+      "UNRECONCILED": 16
     },
-    "unreconciled": 13
+    "unreconciled": 16
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "unresolved-language"

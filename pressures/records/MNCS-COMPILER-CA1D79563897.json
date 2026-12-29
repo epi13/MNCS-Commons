@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "declaration-logical-source-fuel",
+  "contentDigest": "sha256:c2dacdb5ef0ac7da435a381cbc5d158c2494c2ddcd53ddb989bee324df27a641",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "frontend.traversal",
+  "id": "MNCS-COMPILER-CA1D79563897",
+  "identity": {
+    "capability": "declaration-logical-source-fuel",
+    "domain": "frontend.traversal",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0021",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0021"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0021-declaration-logical-source-fuel.md",
+    "signature": "legacy:mncs-compiler:CP-0021"
+  },
+  "requiredBehavior": "Process full logical sources beyond one bounded view",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0021",
+    "path": "pressure/0021-declaration-logical-source-fuel.md",
+    "repository": "mncs-compiler",
+    "revision": "0750a41fb28ceb5cab269f82f8c745dd1d6c1422",
+    "sha256": "066b55c530896ae70e33703d7aebf654c886c1704c9396ac816ce3d77df5b1ee"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Process full logical sources beyond one bounded view",
+  "version": "1"
+}

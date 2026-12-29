@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "artifact-decoder-expansion-envelope",
+  "contentDigest": "sha256:ae45c02d7ea6d64da266734efa382e5e694ba1e6c8d3b478ce66b5fbfb41c464",
+  "discoveredAt": "2026-12-29T04:01:05Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "artifact.admission",
+  "id": "MNCS-COMPILER-927FF9F3CFC8",
+  "identity": {
+    "capability": "artifact-decoder-expansion-envelope",
+    "domain": "artifact.admission",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0032",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0032"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0032-artifact-decoder-expansion-envelope.md",
+    "signature": "legacy:mncs-compiler:CP-0032"
+  },
+  "requiredBehavior": "Admit the Gen8 graph while retaining finite expansion checks",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0032",
+    "path": "pressure/0032-artifact-decoder-expansion-envelope.md",
+    "repository": "mncs-compiler",
+    "revision": "dad1f40e2be6e952dc9bf206205a44a7b09d48cc",
+    "sha256": "4a6ef0460165f50bb936e939f553c380e56944ee2a8e1aa5a2a645b58da36161"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Admit the Gen8 graph while retaining finite expansion checks",
+  "version": "1"
+}

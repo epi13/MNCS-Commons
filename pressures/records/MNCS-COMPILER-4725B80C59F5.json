@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "semantic-poison-recovery",
+  "contentDigest": "sha256:b3daeff8dfece075ae3980b6264d6a5de6e05e561e2e4428f72cde43f38ed2a0",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "diagnostics.recovery",
+  "id": "MNCS-COMPILER-4725B80C59F5",
+  "identity": {
+    "capability": "semantic-poison-recovery",
+    "domain": "diagnostics.recovery",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0017",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0017"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0017-semantic-poison-recovery.md",
+    "signature": "legacy:mncs-compiler:CP-0017"
+  },
+  "requiredBehavior": "Preserve diagnostic recovery for poisoned binary results",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0017",
+    "path": "pressure/0017-semantic-poison-recovery.md",
+    "repository": "mncs-compiler",
+    "revision": "68286ea5f221742aac317ab3ce8d7a816e692856",
+    "sha256": "93888210daa9e741363f5052ac30b6263a0d1f77d46e6c1f4bd8780f6004b87d"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Preserve diagnostic recovery for poisoned binary results",
+  "version": "1"
+}

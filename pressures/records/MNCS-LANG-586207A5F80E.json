@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "large-source-trivia-parse-reuse",
+  "contentDigest": "sha256:156ca777985962fbc783f50b31702aa7e18c0628ad6c751847fb55530bc2da67",
+  "discoveredAt": "2026-12-29T04:01:05Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "frontend.reuse",
+  "id": "MNCS-LANG-586207A5F80E",
+  "identity": {
+    "capability": "large-source-trivia-parse-reuse",
+    "domain": "frontend.reuse",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0028",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0028"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0028-large-source-trivia-parse-reuse.md",
+    "signature": "legacy:mncs-compiler:CP-0028"
+  },
+  "requiredBehavior": "Reuse parse facts across trivia edits on large sources",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0028",
+    "path": "pressure/0028-large-source-trivia-parse-reuse.md",
+    "repository": "mncs-compiler",
+    "revision": "1bbd5a5f20d2ab09f8a2b950b92493b2d939a7f1",
+    "sha256": "1115810d350934e496bf25a659d41edc5f71d99718299308ea10a93042259149"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "language",
+  "title": "Reuse parse facts across trivia edits on large sources",
+  "version": "1"
+}

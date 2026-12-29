@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:39dd6011e6f564695d9896673959ae475d6d0fdb09b312dbe023b8e05ade96a2",
+  "evidence": [],
+  "id": "MNCS-COMPILER-CA1D79563897--OBS-0A10C86B8988",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0021",
+    "sourceSha256": "066b55c530896ae70e33703d7aebf654c886c1704c9396ac816ce3d77df5b1ee"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-CA1D79563897",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0021",
+    "path": "pressure/0021-declaration-logical-source-fuel.md",
+    "repository": "mncs-compiler",
+    "revision": "0750a41fb28ceb5cab269f82f8c745dd1d6c1422",
+    "sha256": "066b55c530896ae70e33703d7aebf654c886c1704c9396ac816ce3d77df5b1ee"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

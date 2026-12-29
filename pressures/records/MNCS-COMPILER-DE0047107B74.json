@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "c11-byte-sequence-comparison",
+  "contentDigest": "sha256:597350f96424482cc80355d2d2d8b5bb039d2c33267014a536bac919b06ea777",
+  "discoveredAt": "2026-12-29T04:01:05Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.c11",
+  "id": "MNCS-COMPILER-DE0047107B74",
+  "identity": {
+    "capability": "c11-byte-sequence-comparison",
+    "domain": "backend.c11",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0034",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0034"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0034-c11-byte-sequence-comparison.md",
+    "signature": "legacy:mncs-compiler:CP-0034"
+  },
+  "requiredBehavior": "Emit byte sequence comparisons for live views in C11",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0034",
+    "path": "pressure/0034-c11-byte-sequence-comparison.md",
+    "repository": "mncs-compiler",
+    "revision": "1ef66ad463a376e28b3636dfc6a6b4b71da1cbca",
+    "sha256": "f9f6e3fd1c3afbd583f9f457e023292ec8c75ba857d3acdf4db62b25f3809b07"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Emit byte sequence comparisons for live views in C11",
+  "version": "1"
+}

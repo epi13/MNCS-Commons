@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ac19319336df8f862eb693c90fe887d16c58862a3fc4c2a522b15c8e6db464fa",
+  "evidence": [],
+  "id": "MNCS-COMPILER-74A11C7ADBCF--OBS-A6F9ABB1C46B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0026",
+    "sourceSha256": "f618d9f15e94ece177d76006ce6720cd8a8807a9edf88d5ecb7074de7dad1bf7"
+  },
+  "observedAt": "2026-12-29T04:01:05Z",
+  "pressureId": "MNCS-COMPILER-74A11C7ADBCF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0026",
+    "path": "pressure/0026-real-flow-hir-prelude-reconstruction.md",
+    "repository": "mncs-compiler",
+    "revision": "7454704f5b25a166bb0fa6737dcd4cc0028f6302",
+    "sha256": "f618d9f15e94ece177d76006ce6720cd8a8807a9edf88d5ecb7074de7dad1bf7"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

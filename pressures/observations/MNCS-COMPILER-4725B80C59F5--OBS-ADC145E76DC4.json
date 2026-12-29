@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:98fc9c9e3fb3d9fab476f2f421251059916b8db728f9e8e09d22d5044fa3f850",
+  "evidence": [],
+  "id": "MNCS-COMPILER-4725B80C59F5--OBS-ADC145E76DC4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0017",
+    "sourceSha256": "93888210daa9e741363f5052ac30b6263a0d1f77d46e6c1f4bd8780f6004b87d"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-4725B80C59F5",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0017",
+    "path": "pressure/0017-semantic-poison-recovery.md",
+    "repository": "mncs-compiler",
+    "revision": "68286ea5f221742aac317ab3ce8d7a816e692856",
+    "sha256": "93888210daa9e741363f5052ac30b6263a0d1f77d46e6c1f4bd8780f6004b87d"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

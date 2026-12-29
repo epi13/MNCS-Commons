@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:66d39d6311b2bdd22d3ba391da97c56e1a73523edff2996ff1360014a45a79a0",
+  "evidence": [],
+  "id": "MNCS-COMPILER-C1D26F36C7BF--OBS-74C2776F9E45",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0024",
+    "sourceSha256": "4ea8c3da213910aeeb4548c34aa3d09ce949923b5e21ac4f7e69e295947f8844"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-C1D26F36C7BF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0024",
+    "path": "pressure/0024-single-session-jit-finalize-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "2d14e76d0ce3794bf919b0e6dbdd799e793ea596",
+    "sha256": "4ea8c3da213910aeeb4548c34aa3d09ce949923b5e21ac4f7e69e295947f8844"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

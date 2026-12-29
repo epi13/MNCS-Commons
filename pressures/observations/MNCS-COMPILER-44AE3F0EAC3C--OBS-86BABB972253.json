@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c42ba773ac0c725e33dedb3dcab8123fbdc5dc0f464a85d61df7def6fbdad031",
+  "evidence": [],
+  "id": "MNCS-COMPILER-44AE3F0EAC3C--OBS-86BABB972253",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0029",
+    "sourceSha256": "ea990be8d5d680c414da08e6bd73debc51a2e6a2dede221a26750fc3e58921a2"
+  },
+  "observedAt": "2026-12-29T04:01:05Z",
+  "pressureId": "MNCS-COMPILER-44AE3F0EAC3C",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0029",
+    "path": "pressure/0029-value-ssa-instruction-envelope.md",
+    "repository": "mncs-compiler",
+    "revision": "dad1f40e2be6e952dc9bf206205a44a7b09d48cc",
+    "sha256": "ea990be8d5d680c414da08e6bd73debc51a2e6a2dede221a26750fc3e58921a2"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

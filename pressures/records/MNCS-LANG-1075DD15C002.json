@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "linked-record-call-validation",
+  "contentDigest": "sha256:ac14fd942a49faaaa1b8bb5f4c085ef8c8681aaa40f2f4e33ae190f8ced72ef9",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "runtime.linking",
+  "id": "MNCS-LANG-1075DD15C002",
+  "identity": {
+    "capability": "linked-record-call-validation",
+    "domain": "runtime.linking",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0016",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0016"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0016-linked-record-call-validation.md",
+    "signature": "legacy:mncs-compiler:CP-0016"
+  },
+  "requiredBehavior": "Validate linked record calls against their defining module",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0016",
+    "path": "pressure/0016-linked-record-call-validation.md",
+    "repository": "mncs-compiler",
+    "revision": "a5fc828e04f71694590563a867f80b468a4b59fd",
+    "sha256": "678593744cc14c2cb83d9c6d30524a59609092b7db90b70f2c5917a1e6bfa4d7"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "language",
+  "title": "Validate linked record calls against their defining module",
+  "version": "1"
+}

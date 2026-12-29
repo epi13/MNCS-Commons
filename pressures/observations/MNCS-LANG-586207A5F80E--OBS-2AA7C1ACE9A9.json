@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:57ac1700ba9a08b5ab7f55202f3c1f44fb15b323d4a1d0e5b31013aec852d875",
+  "evidence": [],
+  "id": "MNCS-LANG-586207A5F80E--OBS-2AA7C1ACE9A9",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0028",
+    "sourceSha256": "1115810d350934e496bf25a659d41edc5f71d99718299308ea10a93042259149"
+  },
+  "observedAt": "2026-12-29T04:01:05Z",
+  "pressureId": "MNCS-LANG-586207A5F80E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0028",
+    "path": "pressure/0028-large-source-trivia-parse-reuse.md",
+    "repository": "mncs-compiler",
+    "revision": "1bbd5a5f20d2ab09f8a2b950b92493b2d939a7f1",
+    "sha256": "1115810d350934e496bf25a659d41edc5f71d99718299308ea10a93042259149"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

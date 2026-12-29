@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "native-lexical-not-kind",
+  "contentDigest": "sha256:cbc4062435b8a98933f4bb5825f4caae3b56f4dbc33ae0b7aaf2b3c6808b2f7c",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "frontend.lexer",
+  "id": "MNCS-COMPILER-4F7EFA76B0B3",
+  "identity": {
+    "capability": "native-lexical-not-kind",
+    "domain": "frontend.lexer",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0022",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0022"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0022-native-lexical-not-kind.md",
+    "signature": "legacy:mncs-compiler:CP-0022"
+  },
+  "requiredBehavior": "Keep prefix negation consistent with the version-neutral scanner contract",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0022",
+    "path": "pressure/0022-native-lexical-not-kind.md",
+    "repository": "mncs-compiler",
+    "revision": "0750a41fb28ceb5cab269f82f8c745dd1d6c1422",
+    "sha256": "07a0f8f8053c34cb6376d5c71da5186579655c0ce41feb12516b3fbf111cac7d"
+  },
+  "summary": "The source records a scanner contract decision. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Keep prefix negation consistent with the version-neutral scanner contract",
+  "version": "1"
+}

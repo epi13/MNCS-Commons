@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:bf7c992ef3c667af83ebd0cd3af8b83b21f1a2c2c555f26a34cee06960c6c9ce",
+  "evidence": [],
+  "id": "MNCS-COMPILER-927FF9F3CFC8--OBS-CBA1AF357EF6",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0032",
+    "sourceSha256": "4a6ef0460165f50bb936e939f553c380e56944ee2a8e1aa5a2a645b58da36161"
+  },
+  "observedAt": "2026-12-29T04:01:05Z",
+  "pressureId": "MNCS-COMPILER-927FF9F3CFC8",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0032",
+    "path": "pressure/0032-artifact-decoder-expansion-envelope.md",
+    "repository": "mncs-compiler",
+    "revision": "dad1f40e2be6e952dc9bf206205a44a7b09d48cc",
+    "sha256": "4a6ef0460165f50bb936e939f553c380e56944ee2a8e1aa5a2a645b58da36161"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

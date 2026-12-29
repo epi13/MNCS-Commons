@@ -101,6 +101,99 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "value-ssa-instruction-envelope",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "lowering.ssa",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-44AE3F0EAC3C",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Traverse value SSA instruction lists beyond 1024 entries",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "semantic-poison-recovery",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "diagnostics.recovery",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-4725B80C59F5",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Preserve diagnostic recovery for poisoned binary results",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "native-lexical-not-kind",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "frontend.lexer",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-4F7EFA76B0B3",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Keep prefix negation consistent with the version-neutral scanner contract",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-compiler",
         "mncs-environment",
         "mncs-test"
@@ -299,6 +392,37 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
+      "capability": "heterogeneous-match-env-order",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "lowering.match",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-8D032161C3BA",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Preserve heterogeneous match environments on join edges",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
       "capability": "c11-loop-sequence-storage",
       "classification": "UNRECONCILED",
       "currentValidation": false,
@@ -316,6 +440,37 @@
       "status": "discovered",
       "target": "compiler",
       "title": "C11 storage lifetime for loop-carried sequences",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "artifact-decoder-expansion-envelope",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "artifact.admission",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-927FF9F3CFC8",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Admit the Gen8 graph while retaining finite expansion checks",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -392,6 +547,37 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
+      "capability": "declaration-logical-source-fuel",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "frontend.traversal",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-CA1D79563897",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Process full logical sources beyond one bounded view",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
       "capability": "wasm-execution-stack-overflow",
       "classification": "UNRECONCILED",
       "currentValidation": false,
@@ -409,6 +595,68 @@
       "status": "discovered",
       "target": "compiler",
       "title": "Portable WASM execution stack on compiler workloads",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "c11-byte-sequence-comparison",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.c11",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-DE0047107B74",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Emit byte sequence comparisons for live views in C11",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "host-intrinsic-callee-model",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "semantic.intrinsics",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-E09D532297B6",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "compiler",
+      "title": "Check host intrinsic authority and operands before lowering",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -630,6 +878,37 @@
       "status": "discovered",
       "target": "language",
       "title": "No memory-mapped / zero-copy view primitive (RFC 0009 design pressure)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "linked-record-call-validation",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "runtime.linking",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-1075DD15C002",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Validate linked record calls against their defining module",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -1396,6 +1675,37 @@
       "status": "confirmed",
       "target": "language",
       "title": "Per-call process invocation cost (P2, performance/tooling)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "large-source-trivia-parse-reuse",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "frontend.reuse",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-586207A5F80E",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Reuse parse facts across trivia edits on large sources",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -2381,6 +2691,37 @@
       "verificationState": "incomplete",
       "verificationSummary": {
         "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
+      "capability": "verified-native-ssa-arithmetic",
+      "classification": "UNRECONCILED",
+      "currentValidation": false,
+      "domain": "backend.c11",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-C4984582506E",
+      "reconciliation": {
+        "classification": "UNRECONCILED"
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Admit verified integer arithmetic to native SSA C11 emission",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 1,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -4049,9 +4390,9 @@
       "PARTIALLY_RESOLVED": 25,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 56
+      "UNRECONCILED": 67
     },
-    "unreconciled": 56
+    "unreconciled": 67
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

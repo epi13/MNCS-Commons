@@ -9,6 +9,9 @@
     "architecture.autonomous-development": [
       "MNCS-ECO-C1893173AD98"
     ],
+    "artifact.admission": [
+      "MNCS-COMPILER-927FF9F3CFC8"
+    ],
     "backend": [
       "MNCS-LANG-21A2AA307869",
       "MNCS-LANG-4719D1B72215",
@@ -20,7 +23,9 @@
       "MNCS-TOOLING-F20E1933C004"
     ],
     "backend.c11": [
-      "MNCS-COMPILER-90347CD7D11A"
+      "MNCS-COMPILER-90347CD7D11A",
+      "MNCS-COMPILER-DE0047107B74",
+      "MNCS-LANG-C4984582506E"
     ],
     "backend.jit": [
       "MNCS-COMPILER-C1D26F36C7BF"
@@ -144,6 +149,9 @@
     "debugging.values": [
       "MNCS-RUNTIME-F42CEFCE989D"
     ],
+    "diagnostics.recovery": [
+      "MNCS-COMPILER-4725B80C59F5"
+    ],
     "document.text": [
       "MNCS-LANG-BC105FDA1446"
     ],
@@ -171,6 +179,15 @@
     ],
     "forge.provider": [
       "MNCS-TOOLING-A6AB47BE3357"
+    ],
+    "frontend.lexer": [
+      "MNCS-COMPILER-4F7EFA76B0B3"
+    ],
+    "frontend.reuse": [
+      "MNCS-LANG-586207A5F80E"
+    ],
+    "frontend.traversal": [
+      "MNCS-COMPILER-CA1D79563897"
     ],
     "identity": [
       "MNCS-LANG-9DE65A412CF7",
@@ -312,6 +329,12 @@
       "MNCS-LANG-97315F309017",
       "MNCS-LANG-C21FD7E5DE8A"
     ],
+    "lowering.match": [
+      "MNCS-COMPILER-8D032161C3BA"
+    ],
+    "lowering.ssa": [
+      "MNCS-COMPILER-44AE3F0EAC3C"
+    ],
     "profile.sequence-and-iterate-bounds": [
       "MNCS-LANG-510A137D824C"
     ],
@@ -320,6 +343,12 @@
     ],
     "provider.admission": [
       "MNCS-RUNTIME-356BE27FB865"
+    ],
+    "runtime.linking": [
+      "MNCS-LANG-1075DD15C002"
+    ],
+    "semantic.intrinsics": [
+      "MNCS-COMPILER-E09D532297B6"
     ],
     "syntax.module-constants": [
       "MNCS-LANG-CB28F5A4290B"

@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:77fb7d8845acd645f412385be89bc26dc5fa1421fcf94d58ba9825018121bc77",
+  "evidence": [],
+  "id": "MNCS-LANG-1075DD15C002--OBS-EC9CEC64C4F4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0016",
+    "sourceSha256": "678593744cc14c2cb83d9c6d30524a59609092b7db90b70f2c5917a1e6bfa4d7"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-LANG-1075DD15C002",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0016",
+    "path": "pressure/0016-linked-record-call-validation.md",
+    "repository": "mncs-compiler",
+    "revision": "a5fc828e04f71694590563a867f80b468a4b59fd",
+    "sha256": "678593744cc14c2cb83d9c6d30524a59609092b7db90b70f2c5917a1e6bfa4d7"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

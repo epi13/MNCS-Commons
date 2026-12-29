@@ -11,6 +11,7 @@ on:
       - 'pressures/records/**'
       - 'pressures/views/by-repository.json'
       - 'evidence/environment-pressure-heads.json'
+      - 'evidence/compiler-pressure-heads.json'
       - 'pressures/observations/**'
       - 'evidence/environment-pressure-sources.json'
       - '.github/workflows/environment-pressure-coverage.yml'
@@ -175,6 +176,86 @@ jobs:
           if any(codes) or any(r['state'] != 'mapped' for r in coverage['reports'].values()):
               raise SystemExit('Environment pressure sources require Commons review')
           PY
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-compiler
+          ref: main
+          path: compiler-ledger
+          sparse-checkout: pressure
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare numbered compiler reports with reviewed Commons heads
+        if: always() && !cancelled() && steps.runtime.outcome == 'success'
+        run: |
+          set -eo pipefail
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess
+          from pathlib import Path
+
+          def read(path):
+              return json.loads(Path(path).read_bytes())
+
+          def git(*args):
+              return subprocess.check_output(['git', '-C', 'compiler-ledger', *args])
+
+          root = Path('pressures')
+          repo = 'mncs-compiler'
+          heads = read('evidence/compiler-pressure-heads.json')
+          links = {}
+          for path in (root / 'records').glob('*.json'):
+              for alias in read(path)['legacyIds']:
+                  if alias.startswith(repo + ':CP-'):
+                      key = alias.split(':')[1]
+                      if key in links or read(path)['id'] != path.stem:
+                          raise ValueError('ambiguous compiler pressure ' + key)
+                      links[key] = path.stem
+          sources, accepted = {}, []
+          for path in git('ls-tree', '-r', '--name-only', 'HEAD', 'pressure').decode().splitlines():
+              match = re.fullmatch(r'pressure/(\d+)-.+\.md', path)
+              if not match or match[1] == '0000':
+                  continue
+              key = 'CP-' + match[1]
+              if key in sources:
+                  raise ValueError('duplicate report ' + key)
+              revision = git('log', '-1', '--format=%H', 'HEAD', '--', path).decode().strip()
+              digest = hashlib.sha256(git('show', 'HEAD:' + path)).hexdigest()
+              sources[key] = dict(repository=repo, identity=key, path=path, revision=revision, sha256=digest)
+          for key, head in heads.items():
+              if not re.fullmatch(r'MNCS-[A-Z]+-[A-F0-9]{12}--OBS-[A-F0-9]{12}', head):
+                  raise ValueError('invalid observation ID')
+              obs = read(root / 'observations' / (head + '.json'))
+              ref = obs['sourceRef']
+              if (obs['id'] != head or obs['pressureId'] != links[key] or obs['repository'] != repo
+                      or obs['metadata']['compilerPressureId'] != key or ref['identity'] != key
+                      or obs['metadata']['sourceSha256'] != ref['sha256'] or ref['repository'] != repo):
+                  raise ValueError('invalid source head ' + key)
+              accepted.append(dict(source=ref, pressure=links[key], accepted=True))
+          visible = read(root / 'views/by-repository.json')['repositories'][repo]
+          revision = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+          Path('compiler-inventory.json').write_text(json.dumps(dict(
+              schema_version='mncs.pressures/1', sources=list(sources.values()))))
+          Path('compiler-commons.json').write_text(json.dumps(dict(
+              schema_version='mncs.commons/1', revision=revision, observations=accepted, visible=visible)))
+          if not sources or heads.keys() - sources.keys() or links.keys() != heads.keys():
+              raise ValueError('empty inventory, removed report or unreviewed compiler alias')
+          PY
+          result=0
+          bootstrap/target/debug/mncs run-app replay/environment/native-applications/pressure-sync.json \
+            --grant-structured snapshot --step-budget 20000000 -- \
+            compiler-inventory.json compiler-commons.json compiler-plan.json || result=$?
+          [[ "$result" == 0 || "$result" == 5 ]] || exit "$result"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          plan, inv, authority = [json.loads(Path('compiler-'+name+'.json').read_bytes())
+                                  for name in ('plan','inventory','commons')]
+          sources = inv['sources']
+          if (plan['schema_version'] != 'mncs.plan/1' or plan['sources'] != sources
+                  or plan['commons_revision'] != authority['revision']
+                  or plan['current'] != len(sources) or plan['decisions'][:len(sources)] != [0]*len(sources)):
+              raise SystemExit('Compiler pressure sources require Commons review')
+          PY
+          exit "$result"
       - name: Replay Commons pressure obligations and LLVM selection evidence
         if: always() && !cancelled() && steps.runtime.outcome == 'success'
         run: |
@@ -243,6 +324,9 @@ jobs:
             inventory.json
             commons.json
             pressure-plan.json
+            compiler-inventory.json
+            compiler-commons.json
+            compiler-plan.json
             pressure-obligations.json
             pressure-llvm.json
             pressure-costs.json

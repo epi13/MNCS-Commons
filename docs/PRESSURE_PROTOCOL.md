@@ -309,3 +309,25 @@ pressure status.
 The runner sees the committed registry only. Machine-local `mncs-env pressures`
 reports require a separate authorized reconciliation. Keep local paths,
 session material and raw logs out of shared evidence.
+
+### Numbered compiler reports
+
+The Environment pressure coverage workflow also compares the numbered
+Markdown reports in the compiler's top-level `pressure/` directory on
+main. It excludes the 0000 template. The inventory uses the last Git
+revision touching each path and SHA-256 of the exact committed bytes.
+Unrelated compiler commits therefore do not require new observations.
+
+For each report, review its repository-scoped legacy alias and append
+an observation with the five source fields used by Environment
+(`repository`, `path`, `identity`, `revision`, `sha256`). Record the local
+ID and digest as `metadata.compilerPressureId` and `metadata.sourceSha256`.
+Set the corresponding entry in `evidence/compiler-pressure-heads.json`
+to that observation ID after review. Validate and regenerate the registry
+and check the native plan against the published snapshot. Review removals
+and duplicate identities explicitly. Never delete the original evidence.
+
+A current plan establishes source coverage only. Historical reports of
+resolution and design decisions remain unverified until checked against
+the relevant workload. The scheduled job has read-only access and retains
+the inventory, authority projection and plan for review.

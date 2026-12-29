@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "value-ssa-instruction-envelope",
+  "contentDigest": "sha256:aee56f9f4e817296889dc7e1f0e4e6426c9245c7a6b835d268ff5a4c75ab24f3",
+  "discoveredAt": "2026-12-29T04:01:05Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "lowering.ssa",
+  "id": "MNCS-COMPILER-44AE3F0EAC3C",
+  "identity": {
+    "capability": "value-ssa-instruction-envelope",
+    "domain": "lowering.ssa",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0029",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0029"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0029-value-ssa-instruction-envelope.md",
+    "signature": "legacy:mncs-compiler:CP-0029"
+  },
+  "requiredBehavior": "Traverse value SSA instruction lists beyond 1024 entries",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0029",
+    "path": "pressure/0029-value-ssa-instruction-envelope.md",
+    "repository": "mncs-compiler",
+    "revision": "dad1f40e2be6e952dc9bf206205a44a7b09d48cc",
+    "sha256": "ea990be8d5d680c414da08e6bd73debc51a2e6a2dede221a26750fc3e58921a2"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Traverse value SSA instruction lists beyond 1024 entries",
+  "version": "1"
+}

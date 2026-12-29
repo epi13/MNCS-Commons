@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "host-intrinsic-callee-model",
+  "contentDigest": "sha256:5a88bc093903e979d888ea012973237f5dc607b2812a11bac50ae06b3cbbcb70",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "semantic.intrinsics",
+  "id": "MNCS-COMPILER-E09D532297B6",
+  "identity": {
+    "capability": "host-intrinsic-callee-model",
+    "domain": "semantic.intrinsics",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0019",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0019"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0019-host-intrinsic-callee-model.md",
+    "signature": "legacy:mncs-compiler:CP-0019"
+  },
+  "requiredBehavior": "Check host intrinsic authority and operands before lowering",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0019",
+    "path": "pressure/0019-host-intrinsic-callee-model.md",
+    "repository": "mncs-compiler",
+    "revision": "60601388a0b82a03ea8575f5c657364064bed67b",
+    "sha256": "9cfce9655baff825ea5d8290c77cf0314947a9aaa1dd84a41907eb23d20818ab"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Check host intrinsic authority and operands before lowering",
+  "version": "1"
+}

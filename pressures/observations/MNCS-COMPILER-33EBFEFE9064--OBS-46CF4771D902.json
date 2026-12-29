@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:709d39e00c6510d993bc0cb11bad995bad39fa78a33ba39f2f5a0eae18a1a4cf",
+  "evidence": [],
+  "id": "MNCS-COMPILER-33EBFEFE9064--OBS-46CF4771D902",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0011",
+    "sourceSha256": "a4dca423a132b79d4e5f988130d061f292534a087bc6a1d8a4c1d807c787b9fc"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-33EBFEFE9064",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0011",
+    "path": "pressure/0011-acyclic-calls-machines.md",
+    "repository": "mncs-compiler",
+    "revision": "6cb97da1f78ec1730ab0e78415c7441b5ab336cc",
+    "sha256": "a4dca423a132b79d4e5f988130d061f292534a087bc6a1d8a4c1d807c787b9fc"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "verified-native-ssa-arithmetic",
+  "contentDigest": "sha256:343441ccfdb87db1bf614b0f6eabe73089dcad925260569f673682f6c41a3f5c",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "backend.c11",
+  "id": "MNCS-LANG-C4984582506E",
+  "identity": {
+    "capability": "verified-native-ssa-arithmetic",
+    "domain": "backend.c11",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0018",
+    "target": "language"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0018"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0018-verified-native-ssa-arithmetic.md",
+    "signature": "legacy:mncs-compiler:CP-0018"
+  },
+  "requiredBehavior": "Admit verified integer arithmetic to native SSA C11 emission",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0018",
+    "path": "pressure/0018-verified-native-ssa-arithmetic.md",
+    "repository": "mncs-compiler",
+    "revision": "2b27860d3496eb08ee4fcae3e93a5cb91c162f8f",
+    "sha256": "b5dd48f40c62d070a9e4878d376f2109f015940b405ba1d974b8d93c67260668"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "language",
+  "title": "Admit verified integer arithmetic to native SSA C11 emission",
+  "version": "1"
+}

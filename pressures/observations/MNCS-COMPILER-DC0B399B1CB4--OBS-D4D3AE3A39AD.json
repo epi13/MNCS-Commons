@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:a1592ba18ec01185c6399290302e2926f6274e855492799f80d83c3debc2094a",
+  "evidence": [],
+  "id": "MNCS-COMPILER-DC0B399B1CB4--OBS-D4D3AE3A39AD",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0025",
+    "sourceSha256": "ee779704abf63c51356cd848c2b289f0c48db48bb74e2fbb8b23bc6aa8a8e8a8"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-DC0B399B1CB4",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0025",
+    "path": "pressure/0025-wasm-execution-stack-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "b4f9c9e04a952c77f6268389a9f05233ea7ccffa",
+    "sha256": "ee779704abf63c51356cd848c2b289f0c48db48bb74e2fbb8b23bc6aa8a8e8a8"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

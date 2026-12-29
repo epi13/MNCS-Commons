@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:7892478761f269e2b9b0597aa3fa31bbce9d60132b3afa8c06559d0896cdc609",
+  "evidence": [],
+  "id": "MNCS-COMPILER-66242624C329--OBS-08F5612AB050",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0037",
+    "sourceSha256": "6ca83431147db4ca51b7bd03e44ecce2bbca0444d277f31dfb66e4dff525f023"
+  },
+  "observedAt": "2026-12-29T04:01:05Z",
+  "pressureId": "MNCS-COMPILER-66242624C329",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0037",
+    "path": "pressure/0037-ssa-slot-equality.md",
+    "repository": "mncs-compiler",
+    "revision": "41cdaceb31904ab7456ed2221adfa7e6b41772cc",
+    "sha256": "6ca83431147db4ca51b7bd03e44ecce2bbca0444d277f31dfb66e4dff525f023"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,42 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler"
+  ],
+  "capability": "heterogeneous-match-env-order",
+  "contentDigest": "sha256:5cb9ffd557bf0c10825df1e6f1ac7031dd4a39e4e6ebc8661ea0f7dbbda55ac9",
+  "discoveredAt": "2026-12-29T04:01:04Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "lowering.match",
+  "id": "MNCS-COMPILER-8D032161C3BA",
+  "identity": {
+    "capability": "heterogeneous-match-env-order",
+    "domain": "lowering.match",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0020",
+    "target": "compiler"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0020"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0020-heterogeneous-match-env-order.md",
+    "signature": "legacy:mncs-compiler:CP-0020"
+  },
+  "requiredBehavior": "Preserve heterogeneous match environments on join edges",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0020",
+    "path": "pressure/0020-heterogeneous-match-env-order.md",
+    "repository": "mncs-compiler",
+    "revision": "efa97bc2743e9dfa97f48c1b000bbc62a1c1cef9",
+    "sha256": "3de2bb3300b5799ae06a31df392dbdd3a5a7678bad75823d3133be773f81bf57"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "target": "compiler",
+  "title": "Preserve heterogeneous match environments on join edges",
+  "version": "1"
+}

@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:5cccfa4c16fe24a99742af7ef4e68332131cf1256cae54d4551c318057aa672a",
+  "evidence": [],
+  "id": "MNCS-COMPILER-1A1BC5D903BF--OBS-49DFACF01996",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0023",
+    "sourceSha256": "6833f941e8c929705cd63ef88c9f8949b4bd3ec5bd565fd9d7fca8bf8095be7c"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-1A1BC5D903BF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0023",
+    "path": "pressure/0023-backend-value-arena-ceiling.md",
+    "repository": "mncs-compiler",
+    "revision": "233393a9ccb37e40bf692affc4695b6efb6cb1e4",
+    "sha256": "6833f941e8c929705cd63ef88c9f8949b4bd3ec5bd565fd9d7fca8bf8095be7c"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

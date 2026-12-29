@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:4a3826df5d446e8a180c8ffa688ca2b218d8a6aa6bae94861c94e021812ba4ee",
+  "evidence": [],
+  "id": "MNCS-COMPILER-4EEFAEBA916A--OBS-F1380537CF5E",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0009",
+    "sourceSha256": "331401f282cfbc99f654251f548cbebabc2a62d7b1168ffa4a2abd7d8bef8f77"
+  },
+  "observedAt": "2026-12-29T04:01:03Z",
+  "pressureId": "MNCS-COMPILER-4EEFAEBA916A",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0009",
+    "path": "pressure/0009-iteration-fuel-chaining.md",
+    "repository": "mncs-compiler",
+    "revision": "68286ea5f221742aac317ab3ce8d7a816e692856",
+    "sha256": "331401f282cfbc99f654251f548cbebabc2a62d7b1168ffa4a2abd7d8bef8f77"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:30c6d8c4763c5b6f02ee7b763a82a8c68961d9de0a99d56b4f989fc82abe6cd3",
+  "evidence": [],
+  "id": "MNCS-LANG-C4984582506E--OBS-DB33B8ECF6DA",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0018",
+    "sourceSha256": "b5dd48f40c62d070a9e4878d376f2109f015940b405ba1d974b8d93c67260668"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-LANG-C4984582506E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0018",
+    "path": "pressure/0018-verified-native-ssa-arithmetic.md",
+    "repository": "mncs-compiler",
+    "revision": "2b27860d3496eb08ee4fcae3e93a5cb91c162f8f",
+    "sha256": "b5dd48f40c62d070a9e4878d376f2109f015940b405ba1d974b8d93c67260668"
+  },
+  "summary": "The source reports historical resolution for the documented workload. Current verification remains unknown.",
+  "version": "1",
+  "workaround": {}
+}

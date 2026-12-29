@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:f92a877318c3a04172f5ae78b159199a508f604d3da734c83621e96ffc374a21",
+  "evidence": [],
+  "id": "MNCS-COMPILER-E75581FDA823--OBS-4B18E7E21A91",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "compilerPressureId": "CP-0012",
+    "sourceSha256": "3058f749b793c7906764f868368d1ab4ddfe23cb82c4f56f137d5c38e31a3d7f"
+  },
+  "observedAt": "2026-12-29T04:01:04Z",
+  "pressureId": "MNCS-COMPILER-E75581FDA823",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0012",
+    "path": "pressure/0012-payload-sequence-ban.md",
+    "repository": "mncs-compiler",
+    "revision": "68286ea5f221742aac317ab3ce8d7a816e692856",
+    "sha256": "3058f749b793c7906764f868368d1ab4ddfe23cb82c4f56f137d5c38e31a3d7f"
+  },
+  "summary": "Pinned compiler pressure report for source tracking. No fresh reproduction or lifecycle transition.",
+  "version": "1",
+  "workaround": {}
+}
