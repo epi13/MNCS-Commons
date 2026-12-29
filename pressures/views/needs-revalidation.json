@@ -566,43 +566,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-forge",
-        "mncs-index"
-      ],
-      "capability": "legacy.press-001",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-0973D3173B88",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-0973D3173B88--OBS-A0B26CA3A971",
-        "observedAt": "2026-09-24T04:36:05Z",
-        "repository": "mncs-forge",
-        "summary": "Profile 0.18 TaskScope provides bounded joined host-thread concurrency, while the process runtime admits at most 16 active executions and retains at most 128 terminal handles; the Forge continuous path uses event-driven supersession. These do not provide source-level general scheduling or async/thread primitives, so the imported concurrency pressure remains partially open."
-      },
-      "reporters": [
-        "mncs-forge",
-        "mncs-index"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No concurrency primitives (P0, concurrency, runtime)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 2,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-ingest"
       ],
       "capability": "legacy.ingest-p-003",
@@ -840,41 +803,6 @@
       "status": "confirmed",
       "target": "language",
       "title": "Strict `select` forces defensive clamping (partially relieved)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-index"
-      ],
-      "capability": "legacy.press-003",
-      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-      "currentValidation": false,
-      "domain": "io.filesystem",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-270D33E72EA5",
-      "reconciliation": {
-        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-270D33E72EA5--OBS-E7C09EA7C20A",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-index",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: No filesystem effects (P0, filesystem, language/runtime)."
-      },
-      "reporters": [
-        "mncs-index"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No filesystem effects (P0, filesystem, language/runtime)",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -1231,41 +1159,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-index"
-      ],
-      "capability": "legacy.press-018",
-      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-      "currentValidation": false,
-      "domain": "effects",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-4093EC3401AC",
-      "reconciliation": {
-        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-4093EC3401AC--OBS-2627A7F38854",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-index",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: No storage-compaction / generation-GC effects (P2, persistence)."
-      },
-      "reporters": [
-        "mncs-index"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No storage-compaction / generation-GC effects (P2, persistence)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-service"
       ],
       "capability": "legacy.svc-p-002",
@@ -1571,41 +1464,6 @@
       "status": "discovered",
       "target": "language",
       "title": "Host cannot invoke generic functions (no type arguments at the process boundary)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-index"
-      ],
-      "capability": "legacy.press-013",
-      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-      "currentValidation": false,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-5C6229CA836E",
-      "reconciliation": {
-        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-5C6229CA836E--OBS-7A23079B29B4",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-index",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: No durable compare-and-swap for publication (P1, synchronization/persistence, runtime)."
-      },
-      "reporters": [
-        "mncs-index"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No durable compare-and-swap for publication (P1, synchronization/persistence, runtime)",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
@@ -2772,76 +2630,6 @@
         "affected": 1,
         "fail": 0,
         "pass": 1,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-index"
-      ],
-      "capability": "legacy.press-002",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-D60929B65373",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-D60929B65373--OBS-7F83C3368578",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-index",
-        "summary": "Current Profile 0.18 supplies part of this boundary, but the narrower remaining gap is still real: No synchronization primitives (P0, synchronization, runtime)."
-      },
-      "reporters": [
-        "mncs-index"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No synchronization primitives (P0, synchronization, runtime)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-index"
-      ],
-      "capability": "legacy.press-017",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-D8D0F1F3CF2F",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-D8D0F1F3CF2F--OBS-8F9A473E0DA9",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-index",
-        "summary": "Current Profile 0.18 supplies part of this boundary, but the narrower remaining gap is still real: No snapshot-handle / lease / epoch primitives (P1, synchronization/persistence)."
-      },
-      "reporters": [
-        "mncs-index"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "confirmed",
-      "target": "language",
-      "title": "No snapshot-handle / lease / epoch primitives (P1, synchronization/persistence)",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
         "unknown": 0
       }
     },
@@ -4289,9 +4077,9 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 1,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 12,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 9,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 28,
+      "PARTIALLY_RESOLVED": 25,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
       "UNRECONCILED": 57

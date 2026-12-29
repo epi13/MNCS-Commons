@@ -1,0 +1,41 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:33e51432ac931a488519f28db03d5dec395f66be6f1b5c98f6b56d4ba4582234",
+  "evidence": [
+    {
+      "id": "leased-index-18",
+      "kind": "verification",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "The native application preserved a pinned generation on reclaim and removed it on compact after unpin. This verifies the private generation layout only. General storage accounting and deletion under a language-level reader contract remain open."
+    }
+  ],
+  "id": "MNCS-LANG-4093EC3401AC--OBS-BC8321659280",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerRevision": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+    "currentRefs": {
+      "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T01:00:31Z",
+  "pressureId": "MNCS-LANG-4093EC3401AC",
+  "repository": "mncs-index",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "scripts/check-native-tree.sh",
+    "repository": "mncs-index",
+    "revision": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+  },
+  "summary": "The native application preserved a pinned generation on reclaim and removed it on compact after unpin. This verifies the private generation layout only. General storage accounting and deletion under a language-level reader contract remain open.",
+  "version": "1",
+  "workaround": {}
+}

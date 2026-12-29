@@ -440,22 +440,22 @@
       ],
       "capability": "legacy.press-001",
       "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-0973D3173B88",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-0973D3173B88--OBS-A0B26CA3A971",
-        "observedAt": "2026-09-24T04:36:05Z",
-        "repository": "mncs-forge",
-        "summary": "Profile 0.18 TaskScope provides bounded joined host-thread concurrency, while the process runtime admits at most 16 active executions and retains at most 128 terminal handles; the Forge continuous path uses event-driven supersession. These do not provide source-level general scheduling or async/thread primitives, so the imported concurrency pressure remains partially open."
+        "observationId": "MNCS-LANG-0973D3173B88--OBS-13297B8A3B71",
+        "observedAt": "2026-12-29T01:00:31Z",
+        "repository": "mncs-index",
+        "summary": "Eight live page workers crossed the same arrival barrier. Serial and parallel persistent generations were byte-identical. This uses bounded processes and leaves general in-language thread scheduling open."
       },
       "reporters": [
         "mncs-forge",
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",

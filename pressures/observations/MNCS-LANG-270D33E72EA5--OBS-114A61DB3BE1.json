@@ -1,0 +1,41 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d9e6b7ecb153863359feb4820128cec839def93abf80e6274bb61d5428eb56e6",
+  "evidence": [
+    {
+      "id": "leased-index-3",
+      "kind": "verification",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "Recursive inputs with duplicate basenames produced distinct queryable paths. The guest reads a flat private projection. Recursive traversal still depends on the compiler launcher."
+    }
+  ],
+  "id": "MNCS-LANG-270D33E72EA5--OBS-114A61DB3BE1",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerRevision": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+    "currentRefs": {
+      "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T01:00:31Z",
+  "pressureId": "MNCS-LANG-270D33E72EA5",
+  "repository": "mncs-index",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "scripts/check-native-tree.sh",
+    "repository": "mncs-index",
+    "revision": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+  },
+  "summary": "Recursive inputs with duplicate basenames produced distinct queryable paths. The guest reads a flat private projection. Recursive traversal still depends on the compiler launcher.",
+  "version": "1",
+  "workaround": {}
+}

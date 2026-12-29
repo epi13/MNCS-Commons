@@ -1,0 +1,41 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:91fbdaf501bc5c4ac469960a4b0fe01dd628ea57d32599aff77aca5ac36fecb9",
+  "evidence": [
+    {
+      "id": "leased-index-13",
+      "kind": "verification",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "The leased application rejected a stale expected generation with exit 3 and preserved HEAD. Contention returned 75 before projection. Cooperative directory locking remains required outside the language transaction boundary."
+    }
+  ],
+  "id": "MNCS-LANG-5C6229CA836E--OBS-7538DE121BD7",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerRevision": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+    "currentRefs": {
+      "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T01:00:31Z",
+  "pressureId": "MNCS-LANG-5C6229CA836E",
+  "repository": "mncs-index",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "scripts/check-native-tree.sh",
+    "repository": "mncs-index",
+    "revision": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+  },
+  "summary": "The leased application rejected a stale expected generation with exit 3 and preserved HEAD. Contention returned 75 before projection. Cooperative directory locking remains required outside the language transaction boundary.",
+  "version": "1",
+  "workaround": {}
+}

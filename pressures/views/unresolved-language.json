@@ -82,22 +82,22 @@
       ],
       "capability": "legacy.press-001",
       "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-0973D3173B88",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-0973D3173B88--OBS-A0B26CA3A971",
-        "observedAt": "2026-09-24T04:36:05Z",
-        "repository": "mncs-forge",
-        "summary": "Profile 0.18 TaskScope provides bounded joined host-thread concurrency, while the process runtime admits at most 16 active executions and retains at most 128 terminal handles; the Forge continuous path uses event-driven supersession. These do not provide source-level general scheduling or async/thread primitives, so the imported concurrency pressure remains partially open."
+        "observationId": "MNCS-LANG-0973D3173B88--OBS-13297B8A3B71",
+        "observedAt": "2026-12-29T01:00:31Z",
+        "repository": "mncs-index",
+        "summary": "Eight live page workers crossed the same arrival barrier. Serial and parallel persistent generations were byte-identical. This uses bounded processes and leaves general in-language thread scheduling open."
       },
       "reporters": [
         "mncs-forge",
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",
@@ -514,22 +514,22 @@
         "mncs-index"
       ],
       "capability": "legacy.press-003",
-      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-      "currentValidation": false,
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": true,
       "domain": "io.filesystem",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-270D33E72EA5",
       "reconciliation": {
-        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-270D33E72EA5--OBS-E7C09EA7C20A",
-        "observedAt": "2026-09-20T23:00:00Z",
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-270D33E72EA5--OBS-114A61DB3BE1",
+        "observedAt": "2026-12-29T01:00:31Z",
         "repository": "mncs-index",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: No filesystem effects (P0, filesystem, language/runtime)."
+        "summary": "Recursive inputs with duplicate basenames produced distinct queryable paths. The guest reads a flat private projection. Recursive traversal still depends on the compiler launcher."
       },
       "reporters": [
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",
@@ -930,22 +930,22 @@
         "mncs-index"
       ],
       "capability": "legacy.press-018",
-      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-      "currentValidation": false,
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": true,
       "domain": "effects",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-4093EC3401AC",
       "reconciliation": {
-        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-4093EC3401AC--OBS-2627A7F38854",
-        "observedAt": "2026-09-20T23:00:00Z",
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-4093EC3401AC--OBS-BC8321659280",
+        "observedAt": "2026-12-29T01:00:31Z",
         "repository": "mncs-index",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: No storage-compaction / generation-GC effects (P2, persistence)."
+        "summary": "The native application preserved a pinned generation on reclaim and removed it on compact after unpin. This verifies the private generation layout only. General storage accounting and deletion under a language-level reader contract remain open."
       },
       "reporters": [
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",
@@ -1549,22 +1549,22 @@
         "mncs-index"
       ],
       "capability": "legacy.press-013",
-      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-      "currentValidation": false,
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-5C6229CA836E",
       "reconciliation": {
-        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-5C6229CA836E--OBS-7A23079B29B4",
-        "observedAt": "2026-09-20T23:00:00Z",
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-5C6229CA836E--OBS-7538DE121BD7",
+        "observedAt": "2026-12-29T01:00:31Z",
         "repository": "mncs-index",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: No durable compare-and-swap for publication (P1, synchronization/persistence, runtime)."
+        "summary": "The leased application rejected a stale expected generation with exit 3 and preserved HEAD. Contention returned 75 before projection. Cooperative directory locking remains required outside the language transaction boundary."
       },
       "reporters": [
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",
@@ -3196,21 +3196,21 @@
       ],
       "capability": "legacy.press-002",
       "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-D60929B65373",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-D60929B65373--OBS-7F83C3368578",
-        "observedAt": "2026-09-20T23:00:00Z",
+        "observationId": "MNCS-LANG-D60929B65373--OBS-0067E7282543",
+        "observedAt": "2026-12-29T01:00:31Z",
         "repository": "mncs-index",
-        "summary": "Current Profile 0.18 supplies part of this boundary, but the narrower remaining gap is still real: No synchronization primitives (P0, synchronization, runtime)."
+        "summary": "The native supervisor bounded each page batch and handled an odd tail and empty file. Request batches do not provide general channel close, backpressure or shutdown broadcast."
       },
       "reporters": [
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",
@@ -3231,21 +3231,21 @@
       ],
       "capability": "legacy.press-017",
       "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-D8D0F1F3CF2F",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-D8D0F1F3CF2F--OBS-8F9A473E0DA9",
-        "observedAt": "2026-09-20T23:00:00Z",
+        "observationId": "MNCS-LANG-D8D0F1F3CF2F--OBS-5A9703F0F085",
+        "observedAt": "2026-12-29T01:00:31Z",
         "repository": "mncs-index",
-        "summary": "Current Profile 0.18 supplies part of this boundary, but the narrower remaining gap is still real: No snapshot-handle / lease / epoch primitives (P1, synchronization/persistence)."
+        "summary": "A shared reader admitted queries and blocked exclusive mutation. The persistent pin survived reclaim until unpin. Scoped language snapshot handles and orphan-pin reclamation remain unverified."
       },
       "reporters": [
         "mncs-index"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "confirmed",
       "target": "language",
@@ -3653,9 +3653,9 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 5,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 16,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 13,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 31,
+      "PARTIALLY_RESOLVED": 34,
       "STILL_REPRODUCES": 21,
       "UNRECONCILED": 13
     },

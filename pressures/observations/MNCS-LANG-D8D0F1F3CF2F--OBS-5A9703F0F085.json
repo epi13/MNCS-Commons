@@ -1,0 +1,41 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:2206ebc5aaddc86210dad1fec540489f509100eb511a8f606c7779cc8b981863",
+  "evidence": [
+    {
+      "id": "leased-index-17",
+      "kind": "verification",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "A shared reader admitted queries and blocked exclusive mutation. The persistent pin survived reclaim until unpin. Scoped language snapshot handles and orphan-pin reclamation remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-D8D0F1F3CF2F--OBS-5A9703F0F085",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerRevision": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+    "currentRefs": {
+      "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T01:00:31Z",
+  "pressureId": "MNCS-LANG-D8D0F1F3CF2F",
+  "repository": "mncs-index",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "scripts/check-native-tree.sh",
+    "repository": "mncs-index",
+    "revision": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+  },
+  "summary": "A shared reader admitted queries and blocked exclusive mutation. The persistent pin survived reclaim until unpin. Scoped language snapshot handles and orphan-pin reclamation remain unverified.",
+  "version": "1",
+  "workaround": {}
+}
