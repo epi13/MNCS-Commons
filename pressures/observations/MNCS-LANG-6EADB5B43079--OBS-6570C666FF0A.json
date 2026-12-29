@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c85deb6715ca93fb4f6692d972cb98d0c059f19446e77e7a377778a5d6d76db0",
+  "evidence": [
+    {
+      "id": "session-ced57ff",
+      "kind": "test",
+      "ref": "mncs-compiler@ced57ff71de04b7092d40124e6e5efe15ff27dee:evidence/gen10-native/session-projection.json",
+      "status": "FAIL",
+      "summary": "Profile 0.18 read, write and digest emitted bytecode. Wasm, C11, LLVM IR and Cranelift each refused all three host calls without a backend artifact. A zero compile exit alone conceals these unresolved obligations."
+    }
+  ],
+  "id": "MNCS-LANG-6EADB5B43079--OBS-6570C666FF0A",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "STILL_REPRODUCES",
+    "cliSha256": "af944f3679f580e42c43a2df08c2c8834d140a6cad1a1da4538585ac88c2702d"
+  },
+  "observedAt": "2026-12-29T17:18:16Z",
+  "pressureId": "MNCS-LANG-6EADB5B43079",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/structured_effects.mncs",
+    "repository": "mncs-compiler",
+    "revision": "ced57ff71de04b7092d40124e6e5efe15ff27dee",
+    "sha256": "46ba0723ada21bbd153949a668453867d245d5a3bd4a3ec3cfc5f0a467afb6da"
+  },
+  "summary": "Profile 0.18 read, write and digest emitted bytecode. Wasm, C11, LLVM IR and Cranelift each refused all three host calls without a backend artifact. A zero compile exit alone conceals these unresolved obligations.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1879,15 +1879,20 @@
         "mncs-rights-provenance"
       ],
       "capability": "compiled-backend-structured-artifact-effects",
-      "classification": "UNRECONCILED",
+      "classification": "STILL_REPRODUCES",
       "currentValidation": false,
       "domain": "backend.structured-artifact-effects",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-6EADB5B43079",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "STILL_REPRODUCES",
+        "observationId": "MNCS-LANG-6EADB5B43079--OBS-6570C666FF0A",
+        "observedAt": "2026-12-29T17:18:16Z",
+        "repository": "mncs-compiler",
+        "summary": "Profile 0.18 read, write and digest emitted bytecode. Wasm, C11, LLVM IR and Cranelift each refused all three host calls without a backend artifact. A zero compile exit alone conceals these unresolved obligations."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-rights-provenance"
       ],
       "revalidationRequired": true,
@@ -2499,15 +2504,20 @@
         "mncs-language"
       ],
       "capability": "environment-projection-schema",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "language.environment",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-97315F309017",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-97315F309017--OBS-816E1FDF05E9",
+        "observedAt": "2026-12-29T17:18:16Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 bytecode published a 563-byte checkpoint using Environment e12a20e session and scratch records. A fresh process resumed generation 3. Missing authority and a changed record were rejected. The compiler fixture does not migrate installed session storage."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -3111,19 +3121,25 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-environment",
         "mncs-language"
       ],
       "capability": "admitted-sha256-source",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "application.library",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-C27861BDFD05",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-C27861BDFD05--OBS-842B21A9FB0B",
+        "observedAt": "2026-12-29T17:13:30Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 ran the Environment pressure-sync descriptor with the original Language build path absent. Reversing selected libraries and changing the selected source invalidated both cache entries. Restoring the bytes reused both. Missing all hash sources stopped admission before publication. Verification covers the Gen-10 distribution and leaves upstream Language adoption open."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -3135,7 +3151,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3863,12 +3879,12 @@
       "BACKEND_ONLY": 7,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 14,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 40,
+      "PARTIALLY_RESOLVED": 42,
       "RESOLVED": 2,
-      "STILL_REPRODUCES": 21,
-      "UNRECONCILED": 7
+      "STILL_REPRODUCES": 22,
+      "UNRECONCILED": 4
     },
-    "unreconciled": 7
+    "unreconciled": 4
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "unresolved-language"

@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:9c0030d2a159c8cd55bb2fbe2ffc85ac1cdfa2813718feef060532a234260693",
+  "evidence": [
+    {
+      "id": "session-ced57ff",
+      "kind": "test",
+      "ref": "mncs-compiler@ced57ff71de04b7092d40124e6e5efe15ff27dee:evidence/gen10-native/session-projection.json",
+      "status": "PASS",
+      "summary": "Gen-10 bytecode published a 563-byte checkpoint using Environment e12a20e session and scratch records. A fresh process resumed generation 3. Missing authority and a changed record were rejected. The compiler fixture does not migrate installed session storage."
+    }
+  ],
+  "id": "MNCS-LANG-97315F309017--OBS-816E1FDF05E9",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "cliSha256": "af944f3679f580e42c43a2df08c2c8834d140a6cad1a1da4538585ac88c2702d"
+  },
+  "observedAt": "2026-12-29T17:18:16Z",
+  "pressureId": "MNCS-LANG-97315F309017",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/session_projection.mncs",
+    "repository": "mncs-compiler",
+    "revision": "ced57ff71de04b7092d40124e6e5efe15ff27dee",
+    "sha256": "b76f5d86fd58e11b3aa3d5a74db969c8cdd4f5f1c8186ef2328c70ab61a8e829"
+  },
+  "summary": "Gen-10 bytecode published a 563-byte checkpoint using Environment e12a20e session and scratch records. A fresh process resumed generation 3. Missing authority and a changed record were rejected. The compiler fixture does not migrate installed session storage.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:af623f0dd85731f062393094549dc67bc5bbf39236f1125195d0af3281bf7dfc",
+  "evidence": [
+    {
+      "id": "priority-00a20aa",
+      "kind": "test",
+      "ref": "mncs-compiler@00a20aa3a273dc08a6abe4896efced4869224113:evidence/gen10-native/library-priority.json",
+      "status": "PASS",
+      "summary": "Gen-10 ran the Environment pressure-sync descriptor with the original Language build path absent. Reversing selected libraries and changing the selected source invalidated both cache entries. Restoring the bytes reused both. Missing all hash sources stopped admission before publication. Verification covers the Gen-10 distribution and leaves upstream Language adoption open."
+    }
+  ],
+  "id": "MNCS-LANG-C27861BDFD05--OBS-842B21A9FB0B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "cliSha256": "af944f3679f580e42c43a2df08c2c8834d140a6cad1a1da4538585ac88c2702d"
+  },
+  "observedAt": "2026-12-29T17:13:30Z",
+  "pressureId": "MNCS-LANG-C27861BDFD05",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/ordered-libraries.patch",
+    "repository": "mncs-compiler",
+    "revision": "00a20aa3a273dc08a6abe4896efced4869224113",
+    "sha256": "92627109c56e82c3f3a309d59fc77531488e4e850ea3860abeceb9edc81cc16f"
+  },
+  "summary": "Gen-10 ran the Environment pressure-sync descriptor with the original Language build path absent. Reversing selected libraries and changing the selected source invalidated both cache entries. Restoring the bytes reused both. Missing all hash sources stopped admission before publication. Verification covers the Gen-10 distribution and leaves upstream Language adoption open.",
+  "version": "1",
+  "workaround": {}
+}
