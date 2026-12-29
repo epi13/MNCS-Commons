@@ -2323,20 +2323,26 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-environment",
         "mncs-forge",
         "mncs-language"
       ],
       "capability": "declared-process-input-capacity",
-      "classification": "UNRECONCILED",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
       "currentValidation": false,
       "domain": "io.process-runtime",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-9342C3B5FB80",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-LANG-9342C3B5FB80--OBS-B49CC43BED46",
+        "observedAt": "2026-12-29T05:02:27Z",
+        "repository": "mncs-compiler",
+        "summary": "Linux Profile 0.19 carried a synthetic 1158-byte request intact through an explicitly granted child. Ordered continuation captures matched 2319 and 8195 bytes. Forge verifier integration and the original environment remain unverified."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-environment"
       ],
       "revalidationRequired": true,
@@ -2348,7 +2354,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 3,
+        "affected": 4,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -4548,15 +4554,15 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 5,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 7,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 8,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
       "PARTIALLY_RESOLVED": 27,
       "RESOLVED": 21,
       "STILL_REPRODUCES": 14,
-      "UNRECONCILED": 40
+      "UNRECONCILED": 39
     },
-    "unreconciled": 40
+    "unreconciled": 39
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

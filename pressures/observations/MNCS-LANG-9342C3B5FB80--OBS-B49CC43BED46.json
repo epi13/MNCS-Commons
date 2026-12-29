@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "67205d58b5ef9ea6d8c5d80e0414386a80569bd2"
+  },
+  "contentDigest": "sha256:888d92b00e5f3f8992989b71c66712b9b3a5cf065841e82260d53ca9f62c2042",
+  "evidence": [
+    {
+      "id": "bounded-input-0cb8363",
+      "kind": "test",
+      "ref": "mncs-compiler@0cb8363d3af9c0e2315e179fcd82206a6aea6221:bootstrap/gen10/README.md#bounded-child-stdin-and-paged-output",
+      "status": "PASS",
+      "summary": "Binary run-app probes passed with a 10-second process deadline and a sole /usr/bin/cat grant. Missing authority and oversized application input were refused. The retained-session digest matched at 1052672 bytes. Excess capacity, count mismatch and empty chunks were rejected."
+    }
+  ],
+  "id": "MNCS-LANG-9342C3B5FB80--OBS-B49CC43BED46",
+  "kind": "observation",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "stdlibRevision": "f04c01fb8b7729b1fd00b4419b462c411f2c4413"
+  },
+  "observedAt": "2026-12-29T05:02:27Z",
+  "pressureId": "MNCS-LANG-9342C3B5FB80",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/check_process_input.py",
+    "repository": "mncs-compiler",
+    "revision": "0cb8363d3af9c0e2315e179fcd82206a6aea6221"
+  },
+  "summary": "Linux Profile 0.19 carried a synthetic 1158-byte request intact through an explicitly granted child. Ordered continuation captures matched 2319 and 8195 bytes. Forge verifier integration and the original environment remain unverified.",
+  "version": "1",
+  "workaround": {}
+}
