@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:1dea7d058f5229bc1c61b8604558af91ec34d9d7aed45ae6491cc987c8894fa1",
+  "evidence": [
+    {
+      "id": "native-3bfbeae",
+      "kind": "test",
+      "ref": "mncs-compiler@3bfbeae48e5446bf3b2736e0c6f4287ffffae58a:evidence/gen10-native/provider-transport.json",
+      "status": "PASS",
+      "summary": "The Gen-10 application build inherits 17 helpers instead of 30 and rebuilds all 40 from MNCS source. Two renewals agreed byte for byte. The constructor, emitters, FILES and qualification log matched the earlier build. Initial compiler archives and host tools remain required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-2B425DC24CC3",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "11f439f20a1b32a467c56762d9ada568056de398cd19a76896a5a9b8c4972e2b"
+  },
+  "observedAt": "2026-12-29T14:52:30Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "3bfbeae48e5446bf3b2736e0c6f4287ffffae58a",
+    "sha256": "11f439f20a1b32a467c56762d9ada568056de398cd19a76896a5a9b8c4972e2b"
+  },
+  "summary": "The Gen-10 application build inherits 17 helpers instead of 30 and rebuilds all 40 from MNCS source. Two renewals agreed byte for byte. The constructor, emitters, FILES and qualification log matched the earlier build. Initial compiler archives and host tools remain required.",
+  "version": "1",
+  "workaround": {}
+}
