@@ -558,13 +558,17 @@
         "mncs-compiler"
       ],
       "capability": "binary32-input",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "compiler.frontend",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-9ABD619B76C0",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-A15F280EA919",
+        "observedAt": "2026-12-29T07:36:16Z",
+        "repository": "mncs-compiler",
+        "summary": "The compiler now has an encoded IEEE program interface with an MNCS reference and compute shader emission. Compiler evidence records 384 arithmetic pairs and five validated SPIR-V modules. Native f32 annotations and general SSA lowering remain open. No hardware execution is inferred."
       },
       "reporters": [
         "mncs-compiler"
@@ -4673,12 +4677,12 @@
       "BACKEND_ONLY": 3,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 35,
+      "PARTIALLY_RESOLVED": 36,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 60
+      "UNRECONCILED": 59
     },
-    "unreconciled": 60
+    "unreconciled": 59
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

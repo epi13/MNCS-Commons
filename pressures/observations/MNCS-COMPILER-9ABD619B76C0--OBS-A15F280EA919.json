@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:372c5637742e69cf4cf076bd3a7638912c552e9df4d020460a5eb82fcb7e5379",
+  "evidence": [
+    {
+      "id": "gpu-ieee-ca93f89",
+      "kind": "test",
+      "ref": "mncs-compiler@ca93f89926cf6721c7afd632af50308fcd5d5033:evidence/gpu-ieee-20261228.md",
+      "status": "PASS",
+      "summary": "The compiler now has an encoded IEEE program interface with an MNCS reference and compute shader emission. Compiler evidence records 384 arithmetic pairs and five validated SPIR-V modules. Native f32 annotations and general SSA lowering remain open. No hardware execution is inferred."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-A15F280EA919",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "57af867416e4ac76d350b5a296ca504f9b76cbc606e4a9e262a8b7988a5a8410"
+  },
+  "observedAt": "2026-12-29T07:36:16Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "ca93f89926cf6721c7afd632af50308fcd5d5033",
+    "sha256": "57af867416e4ac76d350b5a296ca504f9b76cbc606e4a9e262a8b7988a5a8410"
+  },
+  "summary": "The compiler now has an encoded IEEE program interface with an MNCS reference and compute shader emission. Compiler evidence records 384 arithmetic pairs and five validated SPIR-V modules. Native f32 annotations and general SSA lowering remain open. No hardware execution is inferred.",
+  "version": "1",
+  "workaround": {}
+}
