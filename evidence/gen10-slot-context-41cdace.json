@@ -1,0 +1,58 @@
+{
+  "revision": "41cdaceb31904ab7456ed2221adfa7e6b41772cc",
+  "source": "pressure/repro/ssa-slot-equality.mncs",
+  "runs": [
+    {
+      "producer": "2d5cafde157349630f77c4b1b6e13f4ffc6b091ce4c897bb43668b6bb4e37c6c",
+      "default": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[138,144)",
+      "context": {
+        "line": 5,
+        "byte_column": 12,
+        "preceding": "\nfn same(a: [u64; up_to 512], b: [u64; up_to 512]) -> (result: bool) {\n    return ",
+        "span": "a == b",
+        "truncated": false,
+        "comparison": {
+          "operator": "==",
+          "operands": [
+            {
+              "name": "a",
+              "declared_type": "[u64; up_to 512]"
+            },
+            {
+              "name": "b",
+              "declared_type": "[u64; up_to 512]"
+            }
+          ]
+        }
+      },
+      "exit": 1,
+      "published": false
+    },
+    {
+      "producer": "c4c797ec0d32fdd62114f13703a100c4503f4b2d47be540ab8f8a0aa4a603d7d",
+      "default": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[138,144)",
+      "context": {
+        "line": 5,
+        "byte_column": 12,
+        "preceding": "\nfn same(a: [u64; up_to 512], b: [u64; up_to 512]) -> (result: bool) {\n    return ",
+        "span": "a == b",
+        "truncated": false,
+        "comparison": {
+          "operator": "==",
+          "operands": [
+            {
+              "name": "a",
+              "declared_type": "[u64; up_to 512]"
+            },
+            {
+              "name": "b",
+              "declared_type": "[u64; up_to 512]"
+            }
+          ]
+        }
+      },
+      "exit": 1,
+      "published": false
+    }
+  ]
+}

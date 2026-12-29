@@ -200,41 +200,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-compiler"
-      ],
-      "capability": "ssa-slot-equality-diagnostic",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "compiler.diagnostics",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-66242624C329",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-66242624C329--OBS-04CB8A95A2A3",
-        "observedAt": "2026-12-28T20:35:26Z",
-        "repository": "mncs-compiler",
-        "summary": "Pinned Gen 10 stage3 rejects the CP-0037 list comparison without publication. Single-source --source-context shows a == b at line 5, byte column 12 and both parameter declarations. Default diagnostics remain source-free. Typed emitter details and multi-file attribution remain open."
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "SSA slot equality refusal lacks the source operator and operand types",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 1,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-compiler",
         "mncs-environment",
         "mncs-forge"
@@ -4358,7 +4323,7 @@
       "BACKEND_ONLY": 1,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 12,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 29,
+      "PARTIALLY_RESOLVED": 28,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
       "UNRECONCILED": 58
