@@ -629,13 +629,17 @@
         "mncs-compiler"
       ],
       "capability": "single-session-jit-finalize-overflow",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "backend.jit",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-C1D26F36C7BF",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-C1D26F36C7BF--OBS-AAE527685994",
+        "observedAt": "2026-12-29T18:01:03Z",
+        "repository": "mncs-compiler",
+        "summary": "The Linux x86_64 Stage-0 probe retained Project and SSA for four alternating calls each on cold and warm runs. Five implicit sessions stayed resident. Both backend names refused a missing module before dispatch. The worker fallback test uses a simulated map. General relocation limits remain unverified."
       },
       "reporters": [
         "mncs-compiler"
@@ -2827,13 +2831,17 @@
         "mncs-language"
       ],
       "capability": "cranelift-retained-session-relocations",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "language.environment",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-C21FD7E5DE8A",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-C21FD7E5DE8A--OBS-3F137F04EAEC",
+        "observedAt": "2026-12-29T18:01:03Z",
+        "repository": "mncs-compiler",
+        "summary": "The Linux x86_64 Stage-0 probe retained Project and SSA for four alternating calls each on cold and warm runs. Five implicit sessions stayed resident. Both backend names refused a missing module before dispatch. The worker fallback test uses a simulated map. General relocation limits remain unverified."
       },
       "reporters": [
         "mncs-compiler",
@@ -4702,12 +4710,12 @@
       "BACKEND_ONLY": 3,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 40,
+      "PARTIALLY_RESOLVED": 42,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 11,
-      "UNRECONCILED": 54
+      "UNRECONCILED": 52
     },
-    "unreconciled": 54
+    "unreconciled": 52
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

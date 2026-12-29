@@ -2868,13 +2868,17 @@
         "mncs-language"
       ],
       "capability": "cranelift-retained-session-relocations",
-      "classification": "UNRECONCILED",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "language.environment",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-C21FD7E5DE8A",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-C21FD7E5DE8A--OBS-3F137F04EAEC",
+        "observedAt": "2026-12-29T18:01:03Z",
+        "repository": "mncs-compiler",
+        "summary": "The Linux x86_64 Stage-0 probe retained Project and SSA for four alternating calls each on cold and warm runs. Five implicit sessions stayed resident. Both backend names refused a missing module before dispatch. The worker fallback test uses a simulated map. General relocation limits remain unverified."
       },
       "reporters": [
         "mncs-compiler",
@@ -4614,12 +4618,12 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 8,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 31,
+      "PARTIALLY_RESOLVED": 32,
       "RESOLVED": 21,
       "STILL_REPRODUCES": 15,
-      "UNRECONCILED": 35
+      "UNRECONCILED": 34
     },
-    "unreconciled": 35
+    "unreconciled": 34
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"

@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:203953632ee41978e32faea9178ca85114dfa7fac5def2de3c28114361072790",
+  "evidence": [
+    {
+      "id": "jit-5e2fe8c",
+      "kind": "test",
+      "ref": "mncs-compiler@5e2fe8cb3b7a95159d8c3eb4072ae964e1e9b1fa:evidence/gen10-native/cranelift-retention.json",
+      "status": "PASS",
+      "summary": "The Linux x86_64 Stage-0 probe retained Project and SSA for four alternating calls each on cold and warm runs. Five implicit sessions stayed resident. Both backend names refused a missing module before dispatch. The worker fallback test uses a simulated map. General relocation limits remain unverified."
+    }
+  ],
+  "id": "MNCS-COMPILER-C1D26F36C7BF--OBS-AAE527685994",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0024",
+    "sourceSha256": "06aafc6a3628ab5df266f20b4ed03291832bb6de6e9f17923cc8926859cd6f28"
+  },
+  "observedAt": "2026-12-29T18:01:03Z",
+  "pressureId": "MNCS-COMPILER-C1D26F36C7BF",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0024",
+    "path": "pressure/0024-single-session-jit-finalize-overflow.md",
+    "repository": "mncs-compiler",
+    "revision": "5e2fe8cb3b7a95159d8c3eb4072ae964e1e9b1fa",
+    "sha256": "06aafc6a3628ab5df266f20b4ed03291832bb6de6e9f17923cc8926859cd6f28"
+  },
+  "summary": "The Linux x86_64 Stage-0 probe retained Project and SSA for four alternating calls each on cold and warm runs. Five implicit sessions stayed resident. Both backend names refused a missing module before dispatch. The worker fallback test uses a simulated map. General relocation limits remain unverified.",
+  "version": "1",
+  "workaround": {}
+}
