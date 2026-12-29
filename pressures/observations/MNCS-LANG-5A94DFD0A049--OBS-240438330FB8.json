@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "66030cfda464501573b317aebcd42140c584d998"
+  },
+  "contentDigest": "sha256:de4b5a4201b768bb31a015f8b8ca4c3127dbdc97e8bfee3b3efba37560d9982c",
+  "evidence": [
+    {
+      "id": "access-paths-66030cf",
+      "kind": "test",
+      "ref": "evidence/access-paths-66030cf.json",
+      "status": "PASS",
+      "summary": "Gen-10 proved four of 17 previously unresolved cross-block bounds obligations. The join depends on both branch accesses. A bypass, unrelated view, different field and zero-trip loop retain their checks. The two access fixtures verified nine results and 15 traps. Web retained 15 index proofs and three ordered subtractions. General source bounds remain open."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-240438330FB8",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T03:50:16Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/access_paths.mncs",
+    "repository": "mncs-compiler",
+    "revision": "66030cfda464501573b317aebcd42140c584d998"
+  },
+  "summary": "Gen-10 proved four of 17 previously unresolved cross-block bounds obligations. The join depends on both branch accesses. A bypass, unrelated view, different field and zero-trip loop retain their checks. The two access fixtures verified nine results and 15 traps. Web retained 15 index proofs and three ordered subtractions. General source bounds remain open.",
+  "version": "1",
+  "workaround": {}
+}

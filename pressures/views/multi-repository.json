@@ -1357,10 +1357,10 @@
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-4436D3788B51",
-        "observedAt": "2026-12-29T03:44:58Z",
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-240438330FB8",
+        "observedAt": "2026-12-29T03:50:16Z",
         "repository": "mncs-compiler",
-        "summary": "Five of 17 previously unresolved sequence bounds obligations now cite an earlier successful access to the same index on the same block visit. Twelve checks remain unresolved, including accesses to unrelated views and smaller arrays. The local Gen-10 bootstrap verified four results and eight traps. Web retained 15 index proofs and three ordered subtraction proofs across five modules. General source bounds remain open."
+        "summary": "Gen-10 proved four of 17 previously unresolved cross-block bounds obligations. The join depends on both branch accesses. A bypass, unrelated view, different field and zero-trip loop retain their checks. The two access fixtures verified nine results and 15 traps. Web retained 15 index proofs and three ordered subtractions. General source bounds remain open."
       },
       "reporters": [
         "mncs-compiler",

@@ -1,0 +1,48 @@
+{
+  "baseline": "8fa6c61cf90d58373ad5e4a929f4a64caa859d84",
+  "checks": [
+    "python3 bootstrap/gen10/check_access_success.py CLI",
+    "python3 bootstrap/gen10/check_web_bounds.py CLI WEB"
+  ],
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "proofDependencies": {
+    "mncs:0.2:operation:proofs.access_paths::diamond::b3::%24mncs%24elem%242": [
+      "mncs:0.2:operation:proofs.access_paths::diamond::b1::%24mncs%24elem%240",
+      "mncs:0.2:operation:proofs.access_paths::diamond::b2::%24mncs%24elem%241"
+    ],
+    "mncs:0.2:operation:proofs.access_paths::exact::b3::%24mncs%24elem%241": [
+      "mncs:0.2:operation:proofs.access_paths::exact::entry::%24mncs%24elem%240"
+    ],
+    "mncs:0.2:operation:proofs.access_paths::fixed::b2::%24mncs%24elem%248": [
+      "mncs:0.2:operation:proofs.access_paths::fixed::entry::%24mncs%24elem%240"
+    ],
+    "mncs:0.2:operation:proofs.access_paths::repeated::b3::%24mncs%24elem%245": [
+      "mncs:0.2:operation:proofs.access_paths::repeated::entry::%24mncs%24elem%242"
+    ]
+  },
+  "results": [
+    "Verified 34 bounds obligations, nine results and fifteen retained traps",
+    "Verified 15 Web index obligations and three ordered subtractions across five modules"
+  ],
+  "retained": [
+    "mncs:0.2:operation:proofs.access_paths::bypass::b1::%24mncs%24elem%240",
+    "mncs:0.2:operation:proofs.access_paths::bypass::b3::%24mncs%24elem%241",
+    "mncs:0.2:operation:proofs.access_paths::diamond::b1::%24mncs%24elem%240",
+    "mncs:0.2:operation:proofs.access_paths::diamond::b2::%24mncs%24elem%241",
+    "mncs:0.2:operation:proofs.access_paths::different::b3::%24mncs%24elem%245",
+    "mncs:0.2:operation:proofs.access_paths::different::entry::%24mncs%24elem%242",
+    "mncs:0.2:operation:proofs.access_paths::exact::entry::%24mncs%24elem%240",
+    "mncs:0.2:operation:proofs.access_paths::fixed::entry::%24mncs%24elem%240",
+    "mncs:0.2:operation:proofs.access_paths::foreign::b3::%24mncs%24elem%241",
+    "mncs:0.2:operation:proofs.access_paths::foreign::entry::%24mncs%24elem%240",
+    "mncs:0.2:operation:proofs.access_paths::repeated::entry::%24mncs%24elem%242",
+    "mncs:0.2:operation:proofs.access_paths::skipped::b2::%24mncs%24elem%248",
+    "mncs:0.2:operation:proofs.access_paths::skipped::b3::%24mncs%24elem%2412"
+  ],
+  "source": {
+    "path": "bootstrap/gen10/access_paths.mncs",
+    "repository": "mncs-compiler",
+    "revision": "66030cfda464501573b317aebcd42140c584d998"
+  },
+  "web": "7133c79a097eb03006e66ec10c66292b4d10f6f7"
+}
