@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d841fc416db6b263bfd0df93adf358f0fc67d9e22b6a7a062e0e7d1809c022a5",
+  "evidence": [
+    {
+      "id": "native-5702f60",
+      "kind": "test",
+      "ref": "mncs-compiler@5702f6091c3717273740f4a4b5320c6cfadda4be:evidence/gen10-native/binary32.json",
+      "status": "PASS",
+      "summary": "The opt-in Gen-10 compiler preserved distinct f32 and f64 operands and results through three builds. Linux AMD64 source filters passed 5,512 executions. The default producer remains unchanged."
+    },
+    {
+      "id": "vm-5702f60",
+      "kind": "test",
+      "ref": "mncs-compiler@5702f6091c3717273740f4a4b5320c6cfadda4be:evidence/gen10-native/binary32.json",
+      "status": "FAIL",
+      "summary": "The pinned VM admitted f32 addition but returned 0x8b000000 for 16777216 + 1 instead of 0x4b800000. The f64 control passed. GPU execution and general lowering remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-4D942728EE71",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "b9fabc68a888709795c6faa078a973f5c6d99c8ce68f33030635b25b073d23e3"
+  },
+  "observedAt": "2026-12-29T09:40:21Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "5702f6091c3717273740f4a4b5320c6cfadda4be",
+    "sha256": "b9fabc68a888709795c6faa078a973f5c6d99c8ce68f33030635b25b073d23e3"
+  },
+  "summary": "The opt-in Gen-10 compiler preserved distinct f32 and f64 operands and results through three builds. Linux AMD64 source filters passed 5,512 executions. The default producer remains unchanged. The pinned VM admitted f32 addition but returned 0x8b000000 for 16777216 + 1 instead of 0x4b800000. The f64 control passed. GPU execution and general lowering remain open.",
+  "version": "1",
+  "workaround": {}
+}

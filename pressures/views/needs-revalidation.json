@@ -565,10 +565,10 @@
       "id": "MNCS-COMPILER-9ABD619B76C0",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-A15F280EA919",
-        "observedAt": "2026-12-29T07:36:16Z",
+        "observationId": "MNCS-COMPILER-9ABD619B76C0--OBS-4D942728EE71",
+        "observedAt": "2026-12-29T09:40:21Z",
         "repository": "mncs-compiler",
-        "summary": "The compiler now has an encoded IEEE program interface with an MNCS reference and compute shader emission. Compiler evidence records 384 arithmetic pairs and five validated SPIR-V modules. Native f32 annotations and general SSA lowering remain open. No hardware execution is inferred."
+        "summary": "The opt-in Gen-10 compiler preserved distinct f32 and f64 operands and results through three builds. Linux AMD64 source filters passed 5,512 executions. The default producer remains unchanged. The pinned VM admitted f32 addition but returned 0x8b000000 for 16777216 + 1 instead of 0x4b800000. The f64 control passed. GPU execution and general lowering remain open."
       },
       "reporters": [
         "mncs-compiler"
