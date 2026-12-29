@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:5236fb4363f31f4ddb4dd51186084dc381076498b72b66846cf4abc942fb8c3c",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-2DBD11050D41",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-FDF43126C8E3"
+  ],
+  "from": "verifying",
+  "id": "EVT-F5C4E2BB50380059",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:59:01Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "previousEvent": "EVT-63AEC2A419FB1794",
+  "reason": "The Linux scoped lease and bounded worker requirements pass on both repositories. General guest traversal and thread primitives are outside this finding.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

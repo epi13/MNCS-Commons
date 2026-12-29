@@ -423,38 +423,6 @@
     },
     {
       "affectedRepositories": [
-        "mncs-compiler",
-        "mncs-index"
-      ],
-      "capability": "index-application-lease",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
-      "domain": "compiler.runtime",
-      "fallbackLanguages": [],
-      "id": "MNCS-COMPILER-D61AE6C2F0E0",
-      "reconciliation": {
-        "classification": "UNRECONCILED"
-      },
-      "reporters": [
-        "mncs-compiler"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "discovered",
-      "target": "compiler",
-      "title": "Recursive Index reads and application-wide directory leases",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 2,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
         "mncs-compiler"
       ],
       "capability": "wasm-execution-stack-overflow",
@@ -4326,9 +4294,9 @@
       "PARTIALLY_RESOLVED": 28,
       "RESOLVED": 1,
       "STILL_REPRODUCES": 10,
-      "UNRECONCILED": 58
+      "UNRECONCILED": 57
     },
-    "unreconciled": 58
+    "unreconciled": 57
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "needs-revalidation"

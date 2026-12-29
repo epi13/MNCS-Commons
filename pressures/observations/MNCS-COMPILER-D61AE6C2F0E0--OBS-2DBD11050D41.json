@@ -1,0 +1,44 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:bc62dc14a882ef778936306587c7a36807239ce5b868f48fa30a4d512f376ca1",
+  "evidence": [
+    {
+      "id": "lease-mncs-compiler",
+      "kind": "verification",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "The fixed launcher held shared and exclusive directory leases through exec. Contention returned 75 before projection. A worker retained two inherited lock aliases before the fix. Both copies now close before worker exec and exclusion ends on final parent close."
+    }
+  ],
+  "id": "MNCS-COMPILER-D61AE6C2F0E0--OBS-2DBD11050D41",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+      "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T00:58:43Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/fs_runtime/check_lease.py",
+    "repository": "mncs-compiler",
+    "revision": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1"
+  },
+  "summary": "The fixed launcher held shared and exclusive directory leases through exec. Contention returned 75 before projection. A worker retained two inherited lock aliases before the fix. Both copies now close before worker exec and exclusion ends on final parent close.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

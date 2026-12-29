@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:ba62d3623cdf97bfba3d700a0d2fdd4cbf167ff9297d75cc9b5ea9f17ea94e6d",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-2DBD11050D41",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-FDF43126C8E3"
+  ],
+  "from": "accepted",
+  "id": "EVT-DE4D464E2CCF0CAB",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:58:58Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "previousEvent": "EVT-948D4273BCD15A64",
+  "reason": "Bind the directory through exec and isolate worker descriptors.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

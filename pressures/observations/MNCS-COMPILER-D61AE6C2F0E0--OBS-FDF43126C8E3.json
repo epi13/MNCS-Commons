@@ -1,0 +1,34 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:7a242aa70c6b4ff31eef226d76ca899880dcd06673dd30a1bded067e4acfff76",
+  "evidence": [
+    {
+      "id": "lease-before",
+      "kind": "reproduction",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "Recompiled worker.c from 41cdace and passed two locked directory descriptors to the waiting worker. An independent exclusive open after both parent closes still failed with EWOULDBLOCK."
+    }
+  ],
+  "id": "MNCS-COMPILER-D61AE6C2F0E0--OBS-FDF43126C8E3",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-29T00:58:55Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/process_runtime/worker.c",
+    "repository": "mncs-compiler",
+    "revision": "41cdaceb31904ab7456ed2221adfa7e6b41772cc"
+  },
+  "summary": "Recompiled worker.c from 41cdace and passed two locked directory descriptors to the waiting worker. An independent exclusive open after both parent closes still failed with EWOULDBLOCK.",
+  "version": "1",
+  "workaround": {}
+}

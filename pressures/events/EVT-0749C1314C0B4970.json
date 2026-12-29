@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:39000c866f1b9aff6e4877d6a5dd5f7ee8b7a57981338fa8f35fe149ff01d6dc",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-2DBD11050D41",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-FDF43126C8E3"
+  ],
+  "from": "discovered",
+  "id": "EVT-0749C1314C0B4970",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:58:56Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "previousEvent": null,
+  "reason": "The previous fixed worker can retain a directory lock beyond application exit.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "confirmed",
+  "version": "1"
+}

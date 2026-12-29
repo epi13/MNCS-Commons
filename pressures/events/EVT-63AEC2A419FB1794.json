@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:6f2e172753560e374caf9c695f1ecaf28318b9e5d40ff6a53749422af8ea4f78",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-2DBD11050D41",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-FDF43126C8E3"
+  ],
+  "from": "available",
+  "id": "EVT-63AEC2A419FB1794",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:59:00Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "previousEvent": "EVT-1C116108D2888F53",
+  "reason": "Exercise independent opens, forced termination and eight simultaneous Index workers.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "verifying",
+  "version": "1"
+}

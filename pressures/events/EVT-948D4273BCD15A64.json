@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:7a793fca510d7a8c57c742bb8e7397ba81161c33a68f2c6a8e737b1f79178bc5",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-2DBD11050D41",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+    "MNCS-COMPILER-D61AE6C2F0E0--OBS-FDF43126C8E3"
+  ],
+  "from": "confirmed",
+  "id": "EVT-948D4273BCD15A64",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:58:57Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "previousEvent": "EVT-0749C1314C0B4970",
+  "reason": "Require application lifetime leases and bounded supervision during persistent Index updates.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

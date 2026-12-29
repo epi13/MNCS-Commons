@@ -1,0 +1,102 @@
+{
+  "host": "Linux x86-64",
+  "revisions": {
+    "mncs-compiler": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+    "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9",
+    "mncs-vm": "ca2666682315892c5f38ec2b9f04093af2e60111",
+    "mncs-stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+    "mncs-platform": "88eb5e0a4eff993bc3155d1f0c5c8b3521c85a91"
+  },
+  "cliSha256": "bc370c85ddddad5acaedd0c0339652c8089abe5273657ad1fc9c91d1e48413dd",
+  "compilerCI": 52421153468,
+  "commands": [
+    "bash tools/fs_runtime/check_tree.sh",
+    "python3 -B tools/fs_runtime/check_lease.py",
+    "bash scripts/check-native-tree.sh \"$COMPILER\" \"$STDLIB/library\" \"$PLATFORM/src/platform\" \"$VM\""
+  ],
+  "previousWorker": {
+    "revision": "41cdaceb31904ab7456ed2221adfa7e6b41772cc",
+    "result": "AssertionError: lease outlived its owner"
+  },
+  "checks": [
+    {
+      "name": "tree",
+      "exit": 0,
+      "sha256": "01aa56cd523631a88cd472e72db3a171cf8f233f5c667e06a4c6af7dee839484",
+      "output": [
+        "files=2 workers=2",
+        "files=1 workers=1",
+        "unsafe entries, overflow, unchanged prior view and refresh passed",
+        "files=64 workers=8",
+        "64 documents plus metadata admitted, publication space preserved"
+      ]
+    },
+    {
+      "name": "lease",
+      "exit": 0,
+      "sha256": "22f3d7fb893982281f7efb421355164ad243558c55ba54c3e2d081af546c2a95",
+      "output": [
+        "files=1 workers=1",
+        "application lease lifetime, contention and worker isolation passed"
+      ]
+    },
+    {
+      "name": "live",
+      "exit": 0,
+      "sha256": "7f4b518a415e134ca8ccab252d9f8c98a2d15d7a27db53df842680b625f15b29",
+      "output": [
+        "files=3 workers=3",
+        "true",
+        "files=3 workers=1",
+        "files=3 workers=3",
+        "Wtrue",
+        "true",
+        "true",
+        "true",
+        "files=3 workers=3",
+        "true",
+        "files=3 workers=3",
+        "Sfiles=3 workers=3",
+        "true",
+        "true",
+        "files=3 workers=3",
+        "Atrue",
+        "true",
+        "true",
+        "true",
+        "files=3 workers=1",
+        "true",
+        "{\"ok\":true,\"generation\":1,\"files\":3,\"symbols\":4,\"reused\":1,\"added\":1,\"modified\":1,\"removed\":1,\"changed\":true,\"sync_barriers\":4,\"fingerprint\":\"242087fc8e8eb2fd\",\"index_hash\":\"bd5f7eb34d6f97a4ffeff671ca9b74d26a319304f138df9c37d93177e7dcf14f\"}",
+        "{\"ok\":true,\"generation\":1,\"files\":3,\"symbols\":4,\"reused\":0,\"added\":3,\"modified\":0,\"removed\":0,\"changed\":true,\"sync_barriers\":4,\"fingerprint\":\"242087fc8e8eb2fd\",\"index_hash\":\"bd5f7eb34d6f97a4ffeff671ca9b74d26a319304f138df9c37d93177e7dcf14f\"}",
+        "true",
+        "true",
+        "files=3 workers=1",
+        "{\"ok\":false,\"error\":\"invalid_command_or_state\"}",
+        "files=10 workers=1",
+        "files=10 workers=8",
+        "true",
+        "eight live workers, odd tail and empty document parity PASS",
+        "PASS 0 0 0",
+        "PASS 1 1 0",
+        "PASS 1015 235 78",
+        "PASS 1024 237 79",
+        "PASS 1025 237 79",
+        "PASS 2030 469 156",
+        "PASS 4060 937 312",
+        "PASS 4096 946 315",
+        "malformed and oversized refusal PASS",
+        "declaration prefix, sequence, digest and bounds PASS",
+        "files=3 workers=1",
+        "files=3 workers=3",
+        "true",
+        "files=3 workers=3",
+        "Wparallel declaration merge and invalid symbol refusal PASS",
+        "files=2 workers=1",
+        "files=2 workers=2",
+        "files=2 workers=2",
+        "Wpaged serial parity and continuation failure PASS"
+      ]
+    }
+  ],
+  "scope": "Fixed Linux launcher, private stable projection and cooperative participants. No general guest thread, traversal or channel claim. Worker descriptor inheritance is injected in the compiler regression."
+}

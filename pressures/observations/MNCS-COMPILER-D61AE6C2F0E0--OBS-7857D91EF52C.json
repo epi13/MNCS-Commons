@@ -1,0 +1,44 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:f337e60f0b967f30972136ed58a35eed1fddfb3513e1dddaf75e2f8e86c6b162",
+  "evidence": [
+    {
+      "id": "lease-mncs-index",
+      "kind": "verification",
+      "ref": "evidence/gen10-index-lease-3b14d7e.json",
+      "status": "PASS",
+      "summary": "The compiler launcher replaced external flock helpers in the VM-enabled Index replay. Eight concurrent workers and serial execution produced identical persistent generations. Worker, symbol and continuation failures preserved HEAD. Checks included incremental rebuild, pin, reclaim, compaction and corruption refusal."
+    }
+  ],
+  "id": "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "3b14d7e7c5c18e02e6c2582635a9707c4dd268f1",
+      "mncs-index": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T00:58:43Z",
+  "pressureId": "MNCS-COMPILER-D61AE6C2F0E0",
+  "repository": "mncs-index",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "scripts/check-native-tree.sh",
+    "repository": "mncs-index",
+    "revision": "0dbf731ed3e17a57c462a18870b4ed252ac776c9"
+  },
+  "summary": "The compiler launcher replaced external flock helpers in the VM-enabled Index replay. Eight concurrent workers and serial execution produced identical persistent generations. Worker, symbol and continuation failures preserved HEAD. Checks included incremental rebuild, pin, reclaim, compaction and corruption refusal.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

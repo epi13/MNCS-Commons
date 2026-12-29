@@ -351,6 +351,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-index"
+      ],
+      "capability": "index-application-lease",
+      "classification": "RESOLVED",
+      "currentValidation": true,
+      "domain": "compiler.runtime",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-D61AE6C2F0E0",
+      "reconciliation": {
+        "classification": "RESOLVED",
+        "observationId": "MNCS-COMPILER-D61AE6C2F0E0--OBS-7857D91EF52C",
+        "observedAt": "2026-12-29T00:58:43Z",
+        "repository": "mncs-index",
+        "summary": "The compiler launcher replaced external flock helpers in the VM-enabled Index replay. Eight concurrent workers and serial execution produced identical persistent generations. Worker, symbol and continuation failures preserved HEAD. Checks included incremental rebuild, pin, reclaim, compaction and corruption refusal."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-index"
+      ],
+      "revalidationRequired": false,
+      "severity": "major",
+      "status": "resolved",
+      "target": "compiler",
+      "title": "Recursive Index reads and application-wide directory leases",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language",
@@ -1526,7 +1563,7 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "PARTIALLY_RESOLVED": 1,
-      "RESOLVED": 28,
+      "RESOLVED": 29,
       "STILL_REPRODUCES": 1,
       "UNRECONCILED": 11
     },
