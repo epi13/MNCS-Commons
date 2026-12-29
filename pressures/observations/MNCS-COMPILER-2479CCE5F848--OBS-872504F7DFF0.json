@@ -1,0 +1,48 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:36ce19f697f12d78501983040166487cbdd4fcfb5cdc1d6343db77f40167c0c8",
+  "evidence": [
+    {
+      "id": "store-dispatch-749c988",
+      "kind": "verification",
+      "ref": "evidence/gen10-dispatch-749c988.json",
+      "status": "PASS",
+      "summary": "Three current requests, seven retained reference calls, native CLI controls and three Store files verified."
+    },
+    {
+      "id": "pure-vm-749c988",
+      "kind": "verification",
+      "ref": "evidence/gen10-dispatch-749c988.json",
+      "status": "UNKNOWN",
+      "summary": "This execution does not run the current pure MNCS VM."
+    }
+  ],
+  "id": "MNCS-COMPILER-2479CCE5F848--OBS-872504F7DFF0",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "749c9883f122849c4c8ba9d2c1197fbbb2e1df89",
+      "mncs-environment": "f20c5337dcfd226a127d73a3c65266e19b638266"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T01:24:12Z",
+  "pressureId": "MNCS-COMPILER-2479CCE5F848",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/checkout-digest-store.json",
+    "repository": "mncs-compiler",
+    "revision": "749c9883f122849c4c8ba9d2c1197fbbb2e1df89"
+  },
+  "summary": "Test coherence v2 excludes external integrations. Both the isolated session and the original campaign passed through the declared verification-executor capability via mncs-env invoke. The original campaign returned the report and both VM chunks from Store byte-for-byte. This supersedes the earlier dispatch diagnosis. Current Test imports and CLI outputs passed. The VM differential still builds archived Cargo sources. Execution by the current pure MNCS VM remains unverified.",
+  "version": "1",
+  "workaround": {}
+}

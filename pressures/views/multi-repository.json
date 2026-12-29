@@ -14,10 +14,10 @@
       "id": "MNCS-COMPILER-2479CCE5F848",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-COMPILER-2479CCE5F848--OBS-E713EF310272",
-        "observedAt": "2026-12-29T01:12:11Z",
+        "observationId": "MNCS-COMPILER-2479CCE5F848--OBS-872504F7DFF0",
+        "observedAt": "2026-12-29T01:24:12Z",
         "repository": "mncs-compiler",
-        "summary": "Current Test 303f4ac passed the declared executor with all five modules, three exact outputs and seven retained reference VM calls. The installed CLI matched the three structured outputs and refused missing authority, an occupied directory and invalid input. The reference VM still uses archived Cargo sources. Environment verify --only stopped before dispatch with coherence-unavailable on two attempts."
+        "summary": "Test coherence v2 excludes external integrations. Both the isolated session and the original campaign passed through the declared verification-executor capability via mncs-env invoke. The original campaign returned the report and both VM chunks from Store byte-for-byte. This supersedes the earlier dispatch diagnosis. Current Test imports and CLI outputs passed. The VM differential still builds archived Cargo sources. Execution by the current pure MNCS VM remains unverified."
       },
       "reporters": [
         "mncs-compiler",
