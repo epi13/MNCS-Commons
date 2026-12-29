@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:cc7d17a597a9b96210e25f3e7cacb4ff467f702b80b720f5575b02151018901e",
+  "evidence": [
+    {
+      "id": "nested-gap-56aee7d",
+      "kind": "test",
+      "ref": "mncs-compiler@56aee7ddef3024aa8581eba265db060981019d8a:evidence/gen10-native/constructor-captures.json",
+      "status": "PASS",
+      "summary": "The AMD64 constructor reused an expired 16-word span for a nested record and a row matrix between live snapshots. Both image formats rejected a full frame. The parent compiler and host toolchain are still required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-3984D4979552",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "270855efa253fb349eefa567a9120ab00d3aa6ca1306cb5f2bcd99db6835c211"
+  },
+  "observedAt": "2026-12-29T06:31:32Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "56aee7ddef3024aa8581eba265db060981019d8a",
+    "sha256": "270855efa253fb349eefa567a9120ab00d3aa6ca1306cb5f2bcd99db6835c211"
+  },
+  "summary": "The AMD64 constructor reused an expired 16-word span for a nested record and a row matrix between live snapshots. Both image formats rejected a full frame. The parent compiler and host toolchain are still required.",
+  "version": "1",
+  "workaround": {}
+}
