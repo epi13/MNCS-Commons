@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:a09cd509d27521238778ca896f839609ceee1fe42319a74ab585b1d498ee2bfd",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+    "MNCS-LANG-7EE649AA6711--OBS-3C224E878B94",
+    "MNCS-LANG-7EE649AA6711--OBS-9D6EAF311A03"
+  ],
+  "from": "available",
+  "id": "EVT-348FA86AEFD00A47",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:44:59Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "previousEvent": "EVT-CAD76E66E9DBCD16",
+  "reason": "Verify the production Service migration against the explicit-arm baseline.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "verifying",
+  "version": "1"
+}

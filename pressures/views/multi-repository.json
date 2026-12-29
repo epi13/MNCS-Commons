@@ -2184,34 +2184,34 @@
         "mncs-service"
       ],
       "capability": "legacy.svc-p-007",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
+      "classification": "RESOLVED",
+      "currentValidation": true,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-7EE649AA6711",
       "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
-        "observedAt": "2026-12-29T23:37:51Z",
-        "repository": "mncs-compiler",
-        "summary": "Gen-10 0.19 supports a final finite default, preserving variants named underscore. Earlier CLI rejected four valid catch-alls with MNE138 and MNE140. Five backends matched 305 outcomes including nine Service phases across fourteen decisions, three original lifecycle cases, both Rights corpora and lazy trap controls. Temporary translations only. Service and Rights retain explicit arms."
+        "classification": "RESOLVED",
+        "observationId": "MNCS-LANG-7EE649AA6711--OBS-A1F8242C4A85",
+        "observedAt": "2026-12-29T23:45:00Z",
+        "repository": "mncs-service",
+        "summary": "SVC-P-007 explicit-arm workaround removed in lifecycle, errors and observation. Both baseline and migrated suites passed 52 reports with 84 identical returned cases. All nine phases and fourteen decisions matched on five backends. Future phase and class probes denied all sixteen permissions. Five resident tests passed."
       },
       "reporters": [
         "mncs-compiler",
         "mncs-service"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
-      "status": "available",
+      "status": "resolved",
       "target": "language",
       "title": "Finite match has no wildcard",
-      "unresolved": true,
+      "unresolved": false,
       "valid": true,
-      "verificationState": "incomplete",
+      "verificationState": "ready",
       "verificationSummary": {
         "affected": 2,
         "fail": 0,
-        "pass": 0,
+        "pass": 2,
         "unknown": 0
       }
     },
@@ -4734,8 +4734,8 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 8,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 35,
-      "RESOLVED": 22,
+      "PARTIALLY_RESOLVED": 34,
+      "RESOLVED": 23,
       "STILL_REPRODUCES": 15,
       "UNRECONCILED": 33
     },

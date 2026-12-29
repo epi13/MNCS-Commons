@@ -1054,6 +1054,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-service"
+      ],
+      "capability": "legacy.svc-p-007",
+      "classification": "RESOLVED",
+      "currentValidation": true,
+      "domain": "language-semantics",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-7EE649AA6711",
+      "reconciliation": {
+        "classification": "RESOLVED",
+        "observationId": "MNCS-LANG-7EE649AA6711--OBS-A1F8242C4A85",
+        "observedAt": "2026-12-29T23:45:00Z",
+        "repository": "mncs-service",
+        "summary": "SVC-P-007 explicit-arm workaround removed in lifecycle, errors and observation. Both baseline and migrated suites passed 52 reports with 84 identical returned cases. All nine phases and fourteen decisions matched on five backends. Future phase and class probes denied all sixteen permissions. Five resident tests passed."
+      },
+      "reporters": [
+        "mncs-compiler",
+        "mncs-service"
+      ],
+      "revalidationRequired": false,
+      "severity": "major",
+      "status": "resolved",
+      "target": "language",
+      "title": "Finite match has no wildcard",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-numerics"
       ],
@@ -1602,7 +1639,7 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "PARTIALLY_RESOLVED": 1,
-      "RESOLVED": 30,
+      "RESOLVED": 31,
       "STILL_REPRODUCES": 1,
       "UNRECONCILED": 11
     },

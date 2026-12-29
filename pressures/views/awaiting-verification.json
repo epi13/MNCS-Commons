@@ -4,43 +4,6 @@
     {
       "affectedRepositories": [
         "mncs-compiler",
-        "mncs-service"
-      ],
-      "capability": "legacy.svc-p-007",
-      "classification": "PARTIALLY_RESOLVED",
-      "currentValidation": false,
-      "domain": "language-semantics",
-      "fallbackLanguages": [],
-      "id": "MNCS-LANG-7EE649AA6711",
-      "reconciliation": {
-        "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
-        "observedAt": "2026-12-29T23:37:51Z",
-        "repository": "mncs-compiler",
-        "summary": "Gen-10 0.19 supports a final finite default, preserving variants named underscore. Earlier CLI rejected four valid catch-alls with MNE138 and MNE140. Five backends matched 305 outcomes including nine Service phases across fourteen decisions, three original lifecycle cases, both Rights corpora and lazy trap controls. Temporary translations only. Service and Rights retain explicit arms."
-      },
-      "reporters": [
-        "mncs-compiler",
-        "mncs-service"
-      ],
-      "revalidationRequired": true,
-      "severity": "major",
-      "status": "available",
-      "target": "language",
-      "title": "Finite match has no wildcard",
-      "unresolved": true,
-      "valid": true,
-      "verificationState": "incomplete",
-      "verificationSummary": {
-        "affected": 2,
-        "fail": 0,
-        "pass": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "affectedRepositories": [
-        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p2-004.append-only-host-write-cannot-express-store-file-semantics",
@@ -332,7 +295,7 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "CONSUMER_DEBT": 1,
-      "PARTIALLY_RESOLVED": 2,
+      "PARTIALLY_RESOLVED": 1,
       "UNRECONCILED": 5
     },
     "unreconciled": 5

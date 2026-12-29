@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "d3a650d37b3f3d7cbcafec896878ccdfe1c628d5"
+  },
+  "contentDigest": "sha256:58943261302d8bfc5be85b50e86f029e478aa445c9d5c8642b12496c2f7c2715",
+  "evidence": [
+    {
+      "id": "finite-default-mncs-service",
+      "kind": "test",
+      "ref": "mncs-service@ca3360e468b91865a4a87a9817b7daa8f2653806:src/svc/lifecycle.mncs",
+      "status": "PASS",
+      "summary": "SVC-P-007 explicit-arm workaround removed in lifecycle, errors and observation. Both baseline and migrated suites passed 52 reports with 84 identical returned cases. All nine phases and fourteen decisions matched on five backends. Future phase and class probes denied all sixteen permissions. Five resident tests passed."
+    }
+  ],
+  "id": "MNCS-LANG-7EE649AA6711--OBS-A1F8242C4A85",
+  "kind": "verification",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentValidation": true,
+    "sourceSha256": "7112d49b8bab71cbf863a2a7bf3ac8ef41e8c3c55361f840f9c617efc3791cc6"
+  },
+  "observedAt": "2026-12-29T23:45:00Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "repository": "mncs-service",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "SVC-P-007",
+    "path": "src/svc/lifecycle.mncs",
+    "repository": "mncs-service",
+    "revision": "ca3360e468b91865a4a87a9817b7daa8f2653806",
+    "sha256": "7112d49b8bab71cbf863a2a7bf3ac8ef41e8c3c55361f840f9c617efc3791cc6"
+  },
+  "summary": "SVC-P-007 explicit-arm workaround removed in lifecycle, errors and observation. Both baseline and migrated suites passed 52 reports with 84 identical returned cases. All nine phases and fourteen decisions matched on five backends. Future phase and class probes denied all sixteen permissions. Five resident tests passed.",
+  "version": "1",
+  "workaround": {
+    "removed": true
+  }
+}

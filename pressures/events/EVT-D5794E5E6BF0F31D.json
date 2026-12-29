@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:d658260e43e0e43184d002897774d0f60464de34becd005cd0362786f9a04c5c",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-7EE649AA6711--OBS-6A1E79B65B25",
+    "MNCS-LANG-7EE649AA6711--OBS-A1F8242C4A85"
+  ],
+  "from": "verifying",
+  "id": "EVT-D5794E5E6BF0F31D",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:45:02Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "previousEvent": "EVT-348FA86AEFD00A47",
+  "reason": "Gen-10 and Service verified. Closed the Service lifecycle pressure. Rights production adoption remains separate.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

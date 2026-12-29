@@ -1,0 +1,45 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "d3a650d37b3f3d7cbcafec896878ccdfe1c628d5"
+  },
+  "contentDigest": "sha256:ae7549d9a7c0090ba4975741e22a714542f29fc6626d655198c6d7f9be52cfbc",
+  "evidence": [
+    {
+      "id": "finite-default-mncs-compiler",
+      "kind": "test",
+      "ref": "mncs-compiler@d3a650d37b3f3d7cbcafec896878ccdfe1c628d5:bootstrap/gen10/finite_default.mncs",
+      "status": "PASS",
+      "summary": "Gen-10 0.19 checked lazy defaults, literal underscore variants and payloads on five backends. Thirteen invalid or older-profile matches rejected. All 89 syntax, compiler and scalar match tests passed."
+    }
+  ],
+  "id": "MNCS-LANG-7EE649AA6711--OBS-6A1E79B65B25",
+  "kind": "verification",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentValidation": true,
+    "sourceSha256": "5729d1d0cbbd9ac404112f665d4a99d0f41ad5e9962283aef5f97f321145133b"
+  },
+  "observedAt": "2026-12-29T23:45:00Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "SVC-P-007",
+    "path": "bootstrap/gen10/finite_default.mncs",
+    "repository": "mncs-compiler",
+    "revision": "d3a650d37b3f3d7cbcafec896878ccdfe1c628d5",
+    "sha256": "5729d1d0cbbd9ac404112f665d4a99d0f41ad5e9962283aef5f97f321145133b"
+  },
+  "summary": "Gen-10 0.19 checked lazy defaults, literal underscore variants and payloads on five backends. Thirteen invalid or older-profile matches rejected. All 89 syntax, compiler and scalar match tests passed.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}
