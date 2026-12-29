@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:cbea185fbb132f4b1da4b46b615218ebac1358a298db9f8cb3a2e30357bc22c7",
+  "evidence": [
+    {
+      "id": "native-38094e6",
+      "kind": "test",
+      "ref": "mncs-compiler@38094e601746d470e2be1bef1d23ff1f3ddbcca1:evidence/gen10-native/binary32-products.json",
+      "status": "PASS",
+      "summary": "The Linux AMD64 constructor propagates signs and lower bounds through rounded binary32 products. The 25-program replay matched 17,000 results including 4,798 traps and reduced static guards from 109 to 96."
+    },
+    {
+      "id": "vm-38094e6",
+      "kind": "test",
+      "ref": "mncs-compiler@38094e601746d470e2be1bef1d23ff1f3ddbcca1:evidence/gen10-native/binary32-ranges.json",
+      "status": "FAIL",
+      "summary": "The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified."
+    }
+  ],
+  "id": "MNCS-COMPILER-9ABD619B76C0--OBS-49F4C37DDEF5",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0043",
+    "sourceSha256": "f33565507630ea3b437033562d8c8d04499521452343550dd5a688a7750d34bb"
+  },
+  "observedAt": "2026-12-29T13:51:16Z",
+  "pressureId": "MNCS-COMPILER-9ABD619B76C0",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0043",
+    "path": "pressure/0043-gpu-float-boundary.md",
+    "repository": "mncs-compiler",
+    "revision": "38094e601746d470e2be1bef1d23ff1f3ddbcca1",
+    "sha256": "f33565507630ea3b437033562d8c8d04499521452343550dd5a688a7750d34bb"
+  },
+  "summary": "The Linux AMD64 constructor propagates signs and lower bounds through rounded binary32 products. The 25-program replay matched 17,000 results including 4,798 traps and reduced static guards from 109 to 96. The pinned VM still disagrees on all ten binary32 vectors. All ten binary64 controls pass. The native VM launcher and GPU execution remain unqualified.",
+  "version": "1",
+  "workaround": {}
+}
