@@ -1,0 +1,48 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ad5fdbd1222265bd3f83dd80c4ba00cc77de26e1e959f15122b7ede467fc0b3e",
+  "evidence": [
+    {
+      "id": "direct-digest-c13d93c",
+      "kind": "verification",
+      "ref": "evidence/gen10-digest-c13d93c.json",
+      "status": "PASS",
+      "summary": "Direct executor and CLI replay passed."
+    },
+    {
+      "id": "environment-digest-c13d93c",
+      "kind": "verification",
+      "ref": "evidence/gen10-digest-c13d93c.json",
+      "status": "UNKNOWN",
+      "summary": "No Environment dispatch. Neither Test coherence version was bound in the compiler session."
+    }
+  ],
+  "id": "MNCS-COMPILER-2479CCE5F848--OBS-E713EF310272",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "c13d93ca8da1e30024b85c3c65149e163125d3c2",
+      "mncs-environment": "e12a20e406ba958f8bfda68c9a35722b6eea95fc"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T01:12:11Z",
+  "pressureId": "MNCS-COMPILER-2479CCE5F848",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/checkout-test-digest.json",
+    "repository": "mncs-compiler",
+    "revision": "c13d93ca8da1e30024b85c3c65149e163125d3c2"
+  },
+  "summary": "Current Test 303f4ac passed the declared executor with all five modules, three exact outputs and seven retained reference VM calls. The installed CLI matched the three structured outputs and refused missing authority, an occupied directory and invalid input. The reference VM still uses archived Cargo sources. Environment verify --only stopped before dispatch with coherence-unavailable on two attempts.",
+  "version": "1",
+  "workaround": {}
+}

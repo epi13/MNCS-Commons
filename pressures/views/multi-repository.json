@@ -7,19 +7,23 @@
         "mncs-environment"
       ],
       "capability": "digest-canonical-vm-verification",
-      "classification": "UNRECONCILED",
-      "currentValidation": false,
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": true,
       "domain": "compiler.assurance",
       "fallbackLanguages": [],
       "id": "MNCS-COMPILER-2479CCE5F848",
       "reconciliation": {
-        "classification": "UNRECONCILED"
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-COMPILER-2479CCE5F848--OBS-E713EF310272",
+        "observedAt": "2026-12-29T01:12:11Z",
+        "repository": "mncs-compiler",
+        "summary": "Current Test 303f4ac passed the declared executor with all five modules, three exact outputs and seven retained reference VM calls. The installed CLI matched the three structured outputs and refused missing authority, an occupied directory and invalid input. The reference VM still uses archived Cargo sources. Environment verify --only stopped before dispatch with coherence-unavailable on two attempts."
       },
       "reporters": [
         "mncs-compiler",
         "mncs-environment"
       ],
-      "revalidationRequired": true,
+      "revalidationRequired": false,
       "severity": "major",
       "status": "discovered",
       "target": "compiler",
@@ -4208,12 +4212,12 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 6,
       "CONSUMER_DEBT": 2,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 19,
+      "PARTIALLY_RESOLVED": 20,
       "RESOLVED": 20,
       "STILL_REPRODUCES": 13,
-      "UNRECONCILED": 44
+      "UNRECONCILED": 43
     },
-    "unreconciled": 44
+    "unreconciled": 43
   },
   "schema": "commons.mncs.dev/family-pressure-view/v1",
   "view": "multi-repository"
