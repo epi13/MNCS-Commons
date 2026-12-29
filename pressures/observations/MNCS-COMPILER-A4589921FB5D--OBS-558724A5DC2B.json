@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:13a294a7d5ce313b8cfed9e83cb73952f91c9e45ddf4fd21030d7ac92c962807",
+  "evidence": [
+    {
+      "id": "native-c85b556",
+      "kind": "test",
+      "ref": "mncs-compiler@c85b55649657983b3c2e7fc28c2e80bf8450d2e4:evidence/gen10-native/cold-construction.json",
+      "status": "PASS",
+      "summary": "Gen 9 archives now reconstruct the pinned Gen 10 binary64 compiler via divmod without installed compiler binaries, a helper cache, repository history or sibling libraries. The compiler rebuilt itself with identical C and ELF and passed 28 binary64 literal checks. Cold construction still requires the compiler and helper archives, Python, Git, VM admission and GCC."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-558724A5DC2B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "ac8a022977ff25647c3aee4425e76211b56599776427d24c6e865c0261f6f535"
+  },
+  "observedAt": "2026-12-29T10:50:27Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "c85b55649657983b3c2e7fc28c2e80bf8450d2e4",
+    "sha256": "ac8a022977ff25647c3aee4425e76211b56599776427d24c6e865c0261f6f535"
+  },
+  "summary": "Gen 9 archives now reconstruct the pinned Gen 10 binary64 compiler via divmod without installed compiler binaries, a helper cache, repository history or sibling libraries. The compiler rebuilt itself with identical C and ELF and passed 28 binary64 literal checks. Cold construction still requires the compiler and helper archives, Python, Git, VM admission and GCC.",
+  "version": "1",
+  "workaround": {}
+}
