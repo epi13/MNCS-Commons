@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:12413ca7c0206e66919e5c58e1d8b6af07e48bb42f01d2917ea767690a8acc97",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-063FD4958AA9--OBS-81669F69B391",
+    "MNCS-COMPILER-063FD4958AA9--OBS-E689772A1720"
+  ],
+  "from": "confirmed",
+  "id": "EVT-1BC203BB841AA429",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:38:49Z",
+  "pressureId": "MNCS-COMPILER-063FD4958AA9",
+  "previousEvent": "EVT-C5381C4E6A0D0270",
+  "reason": "Require precise refusal, preserved operand order and zero-divisor behavior.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}

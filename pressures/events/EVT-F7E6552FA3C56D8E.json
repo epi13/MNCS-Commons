@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:ae0eaee0a2c24ccffcf5c437a387c223301d2b7662c53711485e2d396bf54b14",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-063FD4958AA9--OBS-81669F69B391",
+    "MNCS-COMPILER-063FD4958AA9--OBS-E689772A1720"
+  ],
+  "from": "verifying",
+  "id": "EVT-F7E6552FA3C56D8E",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:38:54Z",
+  "pressureId": "MNCS-COMPILER-063FD4958AA9",
+  "previousEvent": "EVT-D8C2E7FDF82B4931",
+  "reason": "CP-0036 replay on the checkout successor produced 75 expected Boolean returns, 12 expected zero-divisor failures and eight pre-publication refusals including the out-of-range u32 dividend at its source span.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

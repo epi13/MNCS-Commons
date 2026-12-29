@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:33f1033b39b6d64119ae5b642f5b804ce5c27bb8043de8d658b8ba28656f58c5",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-063FD4958AA9--OBS-81669F69B391",
+    "MNCS-COMPILER-063FD4958AA9--OBS-E689772A1720"
+  ],
+  "from": "accepted",
+  "id": "EVT-6BD22BA05ABFA370",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:38:51Z",
+  "pressureId": "MNCS-COMPILER-063FD4958AA9",
+  "previousEvent": "EVT-1BC203BB841AA429",
+  "reason": "Track the existing literal inference and checked range implementation.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

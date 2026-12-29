@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:937a662033dc0a3aade2e86872316a2573c0f96acc6c94127e18c32abe1ea42f",
+  "evidence": [
+    {
+      "id": "divmod-a553744",
+      "kind": "verification",
+      "ref": "evidence/gen10-divmod-a553744.json",
+      "status": "PASS",
+      "summary": "CP-0036 replay on the checkout successor produced 75 expected Boolean returns, 12 expected zero-divisor failures and eight pre-publication refusals including the out-of-range u32 dividend at its source span."
+    }
+  ],
+  "id": "MNCS-COMPILER-063FD4958AA9--OBS-81669F69B391",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "a5537446d5be5fbcacb60cc64a26eb08b8af7036"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T00:38:47Z",
+  "pressureId": "MNCS-COMPILER-063FD4958AA9",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "tools/check_divmod.py",
+    "repository": "mncs-compiler",
+    "revision": "a5537446d5be5fbcacb60cc64a26eb08b8af7036"
+  },
+  "summary": "CP-0036 replay on the checkout successor produced 75 expected Boolean returns, 12 expected zero-divisor failures and eight pre-publication refusals including the out-of-range u32 dividend at its source span.",
+  "version": "1",
+  "workaround": {}
+}

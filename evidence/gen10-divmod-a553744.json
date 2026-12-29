@@ -1,0 +1,537 @@
+{
+  "revision": "a5537446d5be5fbcacb60cc64a26eb08b8af7036",
+  "producer": "c4c797ec0d32fdd62114f13703a100c4503f4b2d47be540ab8f8a0aa4a603d7d",
+  "vm": "94dddf6d10d20c743722994479959485e0bfeea64bf5c6d3988ba5802f102233",
+  "host": "Linux x86-64",
+  "driver": "tools/check_divmod.py",
+  "driverSha256": "c321a0c75a4d46826f15de6032170175c048c6c4a72124b6f6e78a2b18da88ad",
+  "results": [
+    {
+      "type": "u64",
+      "expression": "4294967296 % span == 0",
+      "artifact": "sha256:bfbcbe169fe6bc84fbe4330f0030ab02e6966ca01a0c79824eedb7445651fe13",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          7,
+          false
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          256,
+          true
+        ],
+        [
+          4294967296,
+          true
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "4294967296 / span == 16777216",
+      "artifact": "sha256:a744f02fb51aaadab2acb5910764b0a649ebc630c0d0e1d846db1434aa099f00",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          false
+        ],
+        [
+          8,
+          false
+        ],
+        [
+          256,
+          true
+        ],
+        [
+          4294967296,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "100 / span == 14",
+      "artifact": "sha256:548e512d07607d9f6c85eabce7a766afb48038684a27ded8f958446204112a9e",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967296,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "100 % span == 2",
+      "artifact": "sha256:82436a982ba5c3bdc2fdb8f3079bef6837a018a8612a2237390a058729a96999",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967296,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "100 % (span + 1) == 4",
+      "artifact": "sha256:c85b855f709706e38613b0dfcf7e161fbdd2a587df1196b7845a24b8f91fc486",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967296,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "(100 as u64) % span == 2",
+      "artifact": "sha256:73c73d0075665720116f298ba5597b7f3c4bb40917541d0711efad14ad20db1a",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967296,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "span % 7 == 0",
+      "artifact": "sha256:1e708b7fd7a0a37cec881ecc7991f7fb149f5e3611f82827f9a914f1c6440b6e",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967296,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "1 == span",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[130,134)"
+    },
+    {
+      "type": "u64",
+      "expression": "true % span == 0",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[132,136)"
+    },
+    {
+      "type": "u64",
+      "expression": "(100 as u32) / span == 14",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[140,144)"
+    },
+    {
+      "type": "u64",
+      "expression": "4294967296 % (span as u32) == 0",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[125,135)"
+    },
+    {
+      "type": "u64",
+      "expression": "span / 0 == 0",
+      "artifact": "sha256:13b330ce15171acb9c187054d347f4d8b8c5c7a440912722887df44d32127331",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          {
+            "detail": "integer div overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          2,
+          {
+            "detail": "integer div overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          7,
+          {
+            "detail": "integer div overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          8,
+          {
+            "detail": "integer div overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          256,
+          {
+            "detail": "integer div overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          4294967296,
+          {
+            "detail": "integer div overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "u64",
+      "expression": "span % 0 == 0",
+      "artifact": "sha256:69b55a83a201e08bfc72041f3b400c9b00e14c3c6f7260b45d38f3fd926d7551",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          {
+            "detail": "integer mod overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          2,
+          {
+            "detail": "integer mod overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          7,
+          {
+            "detail": "integer mod overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          8,
+          {
+            "detail": "integer mod overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          256,
+          {
+            "detail": "integer mod overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ],
+        [
+          4294967296,
+          {
+            "detail": "integer mod overflow or no value",
+            "kind": "program_failure",
+            "mode": "runtime-failure"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "u32",
+      "expression": "4294967295 / span == 1",
+      "artifact": "sha256:2be1cf0b463e5591e4d4b8848915167aeac98bea2782ba88233a806890abdb69",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967295,
+          true
+        ]
+      ]
+    },
+    {
+      "type": "u32",
+      "expression": "4294967296 / span == 1",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[125,135)"
+    },
+    {
+      "type": "i32",
+      "expression": "2147483647 / span == 1",
+      "artifact": "sha256:0bbdb4c5cef411c2263a26428399a7e35664122df6ccebbe9b4adb6d36b0a044",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          2147483647,
+          true
+        ]
+      ]
+    },
+    {
+      "type": "i32",
+      "expression": "2147483648 / span == 1",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[125,135)"
+    },
+    {
+      "type": "u32",
+      "expression": "4294967295 % span == 1",
+      "artifact": "sha256:41b7717bc47a259ffa69841316d8136dd3a0e1826c1f96075eada5594c819ec5",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          7,
+          false
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          4294967295,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "u32",
+      "expression": "4294967296 % span == 1",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[125,135)"
+    },
+    {
+      "type": "i32",
+      "expression": "2147483647 % span == 1",
+      "artifact": "sha256:a592055eb626ec85aa56d9c5c07d68c50608674c587f14d0149611a7fa699f61",
+      "checks": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          256,
+          false
+        ],
+        [
+          2147483647,
+          false
+        ]
+      ]
+    },
+    {
+      "type": "i32",
+      "expression": "2147483648 % span == 1",
+      "rejected": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[125,135)"
+    }
+  ]
+}

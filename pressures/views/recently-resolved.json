@@ -5,6 +5,41 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
+      "capability": "literal-divmod",
+      "classification": "RESOLVED",
+      "currentValidation": true,
+      "domain": "compiler.inference",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-063FD4958AA9",
+      "reconciliation": {
+        "classification": "RESOLVED",
+        "observationId": "MNCS-COMPILER-063FD4958AA9--OBS-81669F69B391",
+        "observedAt": "2026-12-29T00:38:47Z",
+        "repository": "mncs-compiler",
+        "summary": "CP-0036 replay on the checkout successor produced 75 expected Boolean returns, 12 expected zero-divisor failures and eight pre-publication refusals including the out-of-range u32 dividend at its source span."
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": false,
+      "severity": "major",
+      "status": "resolved",
+      "target": "compiler",
+      "title": "Literal dividends at narrow integer boundaries",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
       "capability": "legacy.stage0-locked-revision-refresh",
       "classification": "RESOLVED",
       "currentValidation": true,
@@ -1456,7 +1491,7 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "PARTIALLY_RESOLVED": 1,
-      "RESOLVED": 26,
+      "RESOLVED": 27,
       "STILL_REPRODUCES": 1,
       "UNRECONCILED": 11
     },
