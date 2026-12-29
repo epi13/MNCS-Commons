@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:803acec0b79aba919f9d09a2c43cd686f1a6a758d206ff4acfc17326b2538725",
+  "evidence": [
+    {
+      "id": "row-index-4ead74d",
+      "kind": "test",
+      "ref": "mncs-compiler@4ead74db09521d5101d4e2c2643f5bdebd225f90:evidence/gen10-native/row-index-rebuild.json",
+      "status": "PASS",
+      "summary": "Three native compiler builds emitted identical C and ELF files, and the last two VM receipts matched. The 31-module project replay emitted 95596 instructions with identical wire bytes at 13 percent lower peak RSS. Initial seed and host tools remain required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-C9483EFCA22D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "627c9ec9224982c780326def56d60c5190dc23e5fd2a6f2fa12e831be91750ec"
+  },
+  "observedAt": "2026-12-29T07:24:43Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "4ead74db09521d5101d4e2c2643f5bdebd225f90",
+    "sha256": "627c9ec9224982c780326def56d60c5190dc23e5fd2a6f2fa12e831be91750ec"
+  },
+  "summary": "Three native compiler builds emitted identical C and ELF files, and the last two VM receipts matched. The 31-module project replay emitted 95596 instructions with identical wire bytes at 13 percent lower peak RSS. Initial seed and host tools remain required.",
+  "version": "1",
+  "workaround": {}
+}
