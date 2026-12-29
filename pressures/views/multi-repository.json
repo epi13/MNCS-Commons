@@ -3436,6 +3436,42 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-fabric"
+      ],
+      "capability": "private-console-supervision",
+      "classification": "PARTIALLY_RESOLVED",
+      "currentValidation": false,
+      "domain": "process.console",
+      "fallbackLanguages": [],
+      "id": "MNCS-RUNTIME-4FBDA5CC92C5",
+      "reconciliation": {
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-RUNTIME-4FBDA5CC92C5--OBS-DB89764504FE",
+        "observedAt": "2026-12-29T05:15:01Z",
+        "repository": "mncs-compiler",
+        "summary": "The foreground grant passed Windows CLI console tests. The installed worker CLI rejected that grant, and independent MNCS-only supervision of the editor remains unverified."
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "runtime",
+      "title": "MNCS-only worker needs a scoped private console for live terminal applications",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language"
@@ -4557,7 +4593,7 @@
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 8,
       "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
-      "PARTIALLY_RESOLVED": 27,
+      "PARTIALLY_RESOLVED": 28,
       "RESOLVED": 21,
       "STILL_REPRODUCES": 14,
       "UNRECONCILED": 39

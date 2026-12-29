@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-fabric"
+  ],
+  "capability": "private-console-supervision",
+  "contentDigest": "sha256:e29ef0d8c383f03f09258cf2e917c07b85b7885e6c5a11056069b9ee4e65e520",
+  "discoveredAt": "2026-12-29T05:15:01Z",
+  "discoveredBy": "mncs-compiler",
+  "domain": "process.console",
+  "id": "MNCS-RUNTIME-4FBDA5CC92C5",
+  "identity": {
+    "capability": "private-console-supervision",
+    "domain": "process.console",
+    "reproducerSignature": "legacy:mncs-compiler:CP-0042",
+    "target": "runtime"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-compiler:CP-0042"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "pressure/0042-private-console.md",
+    "signature": "legacy:mncs-compiler:CP-0042"
+  },
+  "requiredBehavior": "Bind an isolated console to a supervised application and verify input delivery, fresh frames, independent file contents and restoration under the same lease.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "CP-0042",
+    "path": "pressure/0042-private-console.md",
+    "repository": "mncs-compiler",
+    "revision": "aa036cdf79c943407069236c65f694cf555600d5",
+    "sha256": "2e0ab5bdf56967ba80e303f3c1b9541dcee820057bb0e77d4fd6fa8b81230863"
+  },
+  "summary": "The foreground grant passed Windows CLI console tests. The installed worker CLI rejected that grant, and independent MNCS-only supervision of the editor remains unverified.",
+  "target": "runtime",
+  "title": "MNCS-only worker needs a scoped private console for live terminal applications",
+  "version": "1"
+}

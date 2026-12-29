@@ -1,0 +1,47 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d01c5b8542aae34592fe5c5eaedb1d01f95bb940c81988e8513db99608ff2f1f",
+  "evidence": [
+    {
+      "id": "windows-guest",
+      "kind": "test",
+      "ref": "https://github.com/epi13/mncs-compiler/actions/runs/52454079254",
+      "status": "PASS",
+      "summary": "The private console step verified Unicode output and mode restoration on normal exit and a guest trap with a host test harness."
+    },
+    {
+      "id": "installed-launcher",
+      "kind": "test",
+      "ref": "mncs-compiler@aa036cdf79c943407069236c65f694cf555600d5:pressure/0042-private-console.md",
+      "status": "FAIL",
+      "summary": "Installed build-652de54 rejected --grant-terminal with exit 2 before editor startup."
+    }
+  ],
+  "id": "MNCS-RUNTIME-4FBDA5CC92C5--OBS-DB89764504FE",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0042",
+    "sourceSha256": "2e0ab5bdf56967ba80e303f3c1b9541dcee820057bb0e77d4fd6fa8b81230863"
+  },
+  "observedAt": "2026-12-29T05:15:01Z",
+  "pressureId": "MNCS-RUNTIME-4FBDA5CC92C5",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0042",
+    "path": "pressure/0042-private-console.md",
+    "repository": "mncs-compiler",
+    "revision": "aa036cdf79c943407069236c65f694cf555600d5",
+    "sha256": "2e0ab5bdf56967ba80e303f3c1b9541dcee820057bb0e77d4fd6fa8b81230863"
+  },
+  "summary": "The foreground grant passed Windows CLI console tests. The installed worker CLI rejected that grant, and independent MNCS-only supervision of the editor remains unverified.",
+  "version": "1",
+  "workaround": {}
+}

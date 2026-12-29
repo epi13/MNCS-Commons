@@ -351,6 +351,9 @@
     "lowering.ssa": [
       "MNCS-COMPILER-44AE3F0EAC3C"
     ],
+    "process.console": [
+      "MNCS-RUNTIME-4FBDA5CC92C5"
+    ],
     "process.readiness": [
       "MNCS-RUNTIME-755244FCBB01"
     ],
