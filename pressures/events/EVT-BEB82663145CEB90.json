@@ -1,0 +1,22 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:9fcfcec16803f52918c29b5f4060bf04be67c35965125fefbe18d0f73255ee6d",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-4EEFAEBA916A--OBS-8305E03A2D4F",
+    "MNCS-COMPILER-4EEFAEBA916A--OBS-D9EE87A43548"
+  ],
+  "from": "implementing",
+  "id": "EVT-BEB82663145CEB90",
+  "implementation": {
+    "ref": "mncs-compiler@41cdaceb31904ab7456ed2221adfa7e6b41772cc"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:48:45Z",
+  "pressureId": "MNCS-COMPILER-4EEFAEBA916A",
+  "previousEvent": "EVT-C602642AC5AF5215",
+  "reason": "The checkout successor supports both original examples at modern profiles.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

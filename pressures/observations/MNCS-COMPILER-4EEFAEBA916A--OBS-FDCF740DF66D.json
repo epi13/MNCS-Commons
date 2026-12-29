@@ -1,0 +1,43 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:1a8a84fb0995931350857cf81a9eba1318c3a437c45cbd6d95d35f835de21daa",
+  "evidence": [
+    {
+      "id": "fuel-41cdace",
+      "kind": "verification",
+      "ref": "evidence/gen10-iteration-41cdace.json",
+      "status": "PASS",
+      "summary": "CP-0009 low-hundreds and identity requirements met on native profiles 0.18 and 0.19. Counted loops returned 1, 256, 512 and 1024. Sequential identity reuse returned 4. Both 1025 controls refused at the bound without publication. Larger or derived fuel and cursor no-op costs are outside this result."
+    }
+  ],
+  "id": "MNCS-COMPILER-4EEFAEBA916A--OBS-FDCF740DF66D",
+  "kind": "verification",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "RESOLVED",
+    "currentRefs": {
+      "mncs-compiler": "41cdaceb31904ab7456ed2221adfa7e6b41772cc"
+    },
+    "currentValidation": true
+  },
+  "observedAt": "2026-12-29T00:49:06Z",
+  "pressureId": "MNCS-COMPILER-4EEFAEBA916A",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "re-run the originating consumer reproducer",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "src/compiler/decl.mncs",
+    "repository": "mncs-compiler",
+    "revision": "41cdaceb31904ab7456ed2221adfa7e6b41772cc"
+  },
+  "summary": "The preserved 256-step workload executes as one loop with one identity. The two sequential loops reuse i unchanged. Neither needs manual splitting or renaming. Production decl.mncs at 41cdace uses 155 iterate i up_to 1024 sites. Passes above 1024 still require chaining.",
+  "version": "1",
+  "workaround": {
+    "removed": "not_needed"
+  }
+}

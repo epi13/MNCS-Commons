@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:9473b365d18785a956283a1b200ee43f5990395a92b7e3179f9c2be2856908da",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-4EEFAEBA916A--OBS-D9EE87A43548",
+    "MNCS-COMPILER-4EEFAEBA916A--OBS-FDCF740DF66D"
+  ],
+  "from": "verifying",
+  "id": "EVT-905BC778B843CD0A",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:49:07Z",
+  "pressureId": "MNCS-COMPILER-4EEFAEBA916A",
+  "previousEvent": "EVT-3F8483616E354F66",
+  "reason": "CP-0009 low-hundreds and identity requirements met on native profiles 0.18 and 0.19. Counted loops returned 1, 256, 512 and 1024. Sequential identity reuse returned 4. Both 1025 controls refused at the bound without publication. Larger or derived fuel and cursor no-op costs are outside this result.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "resolved",
+  "version": "1"
+}

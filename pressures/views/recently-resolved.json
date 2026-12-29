@@ -180,6 +180,41 @@
       "affectedRepositories": [
         "mncs-compiler"
       ],
+      "capability": "legacy.cp-0009",
+      "classification": "RESOLVED",
+      "currentValidation": true,
+      "domain": "control-flow.iteration",
+      "fallbackLanguages": [],
+      "id": "MNCS-COMPILER-4EEFAEBA916A",
+      "reconciliation": {
+        "classification": "RESOLVED",
+        "observationId": "MNCS-COMPILER-4EEFAEBA916A--OBS-FDCF740DF66D",
+        "observedAt": "2026-12-29T00:49:06Z",
+        "repository": "mncs-compiler",
+        "summary": "The preserved 256-step workload executes as one loop with one identity. The two sequential loops reuse i unchanged. Neither needs manual splitting or renaming. Production decl.mncs at 41cdace uses 155 iterate i up_to 1024 sites. Passes above 1024 still require chaining."
+      },
+      "reporters": [
+        "mncs-compiler"
+      ],
+      "revalidationRequired": false,
+      "severity": "moderate",
+      "status": "resolved",
+      "target": "compiler",
+      "title": "CP-0009",
+      "unresolved": false,
+      "valid": true,
+      "verificationState": "ready",
+      "verificationSummary": {
+        "affected": 1,
+        "fail": 0,
+        "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-compiler"
+      ],
       "capability": "legacy.cp-0015",
       "classification": "RESOLVED",
       "currentValidation": true,
@@ -1491,7 +1526,7 @@
     "classificationCounts": {
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 1,
       "PARTIALLY_RESOLVED": 1,
-      "RESOLVED": 27,
+      "RESOLVED": 28,
       "STILL_REPRODUCES": 1,
       "UNRECONCILED": 11
     },

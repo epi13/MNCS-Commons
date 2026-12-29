@@ -1,0 +1,101 @@
+{
+  "revision": "41cdaceb31904ab7456ed2221adfa7e6b41772cc",
+  "compiler": "c4c797ec0d32fdd62114f13703a100c4503f4b2d47be540ab8f8a0aa4a603d7d",
+  "vm": "94dddf6d10d20c743722994479959485e0bfeea64bf5c6d3988ba5802f102233",
+  "cases": [
+    {
+      "profile": "0.18",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.18;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 1 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:e5c524dcf6566d1a4c4e62f081ee052ecdd54ae64b372094e358cb859bc126d2",
+      "returned": 1
+    },
+    {
+      "profile": "0.18",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.18;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 256 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:42f7c9030e9b8e0fec4bd47d665a933bddafec922514defe799198a46c5c6263",
+      "returned": 256
+    },
+    {
+      "profile": "0.18",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.18;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 512 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:0f43251ed7f1dc0773da44ed7e7ade304dbbf808b4fafeaaa5872c8fa9677e10",
+      "returned": 512
+    },
+    {
+      "profile": "0.18",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.18;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 1024 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:c6ef8b3bed9d2167077979611a04931415802274b3b5d274a03c1db64a3d22af",
+      "returned": 1024
+    },
+    {
+      "profile": "0.18",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.18;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 1025 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "refusal": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[79,83)"
+    },
+    {
+      "profile": "0.18",
+      "original": "pressure/repro/iteration-identity-dup.mncs",
+      "source": "mncs 0.18;\nmodule probe.dupiter;\nfn f(a: [u64; 2], b: [u64; 2]) -> (result: u64) {\n    iterate i over a carrying x: u64 = 0 {\n        next x = x + 1;\n    }\n    iterate i over b carrying y: u64 = x {\n        next y = y + 1;\n    }\n    return y;\n}\nfn run() -> (result: u64) { return f([1,2],[3,4]); }\n",
+      "callable": "probe.dupiter::run",
+      "artifact": "sha256:de574ddd34c46f78f1feb8b5fe6b6eecb06800c2673391efca269746334157b0",
+      "returned": 4
+    },
+    {
+      "profile": "0.19",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.19;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 1 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:123d9ef128ed58be0c5feac0fb9f6bbc7ebfce74a53bac9f5c6cb4b9deabb0c7",
+      "returned": 1
+    },
+    {
+      "profile": "0.19",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.19;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 256 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:ef6661afea0b7ab015e9064d401226a778aa3b97bdcfd28a462d1895f914c829",
+      "returned": 256
+    },
+    {
+      "profile": "0.19",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.19;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 512 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:88918c143287f20e6bc166afb837aaba4b31df4f531242d43564e31577e953e8",
+      "returned": 512
+    },
+    {
+      "profile": "0.19",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.19;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 1024 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "artifact": "sha256:b1e441ea4bdfe63c5213283689460874a080d9d5b178854f7a7f9c83a0433fb1",
+      "returned": 1024
+    },
+    {
+      "profile": "0.19",
+      "original": "pressure/repro/counted-bound-256.mncs",
+      "source": "mncs 0.19;\nmodule probe.capH256;\nfn f() -> (result: u64) {\n    iterate k up_to 1025 carrying acc: u64 = 0 {\n        next acc = acc + 1;\n    }\n    return acc;\n}\n",
+      "callable": "probe.capH256::f",
+      "refusal": "native vm_emit rejected input: error_code=1 fn=0 blk=0 inst=0 phase=1 source_bytes=[79,83)"
+    },
+    {
+      "profile": "0.19",
+      "original": "pressure/repro/iteration-identity-dup.mncs",
+      "source": "mncs 0.19;\nmodule probe.dupiter;\nfn f(a: [u64; 2], b: [u64; 2]) -> (result: u64) {\n    iterate i over a carrying x: u64 = 0 {\n        next x = x + 1;\n    }\n    iterate i over b carrying y: u64 = x {\n        next y = y + 1;\n    }\n    return y;\n}\nfn run() -> (result: u64) { return f([1,2],[3,4]); }\n",
+      "callable": "probe.dupiter::run",
+      "artifact": "sha256:d9c74da0562f20db1b836be7dbc43187b47bb096028cd68897f2810e1254f8af",
+      "returned": 4
+    }
+  ]
+}

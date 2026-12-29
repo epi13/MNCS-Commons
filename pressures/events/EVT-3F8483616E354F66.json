@@ -1,0 +1,20 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:1cef89c388a6f018dce555cb3720abb7326c2e54e87c1bb802a79bf8f57e5ace",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-COMPILER-4EEFAEBA916A--OBS-8305E03A2D4F",
+    "MNCS-COMPILER-4EEFAEBA916A--OBS-D9EE87A43548"
+  ],
+  "from": "available",
+  "id": "EVT-3F8483616E354F66",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T00:48:47Z",
+  "pressureId": "MNCS-COMPILER-4EEFAEBA916A",
+  "previousEvent": "EVT-BEB82663145CEB90",
+  "reason": "Execute both preserved workloads and an upper-bound rejection control on the canonical VM.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "verifying",
+  "version": "1"
+}
