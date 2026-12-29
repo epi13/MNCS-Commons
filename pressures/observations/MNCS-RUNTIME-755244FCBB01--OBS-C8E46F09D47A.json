@@ -1,0 +1,42 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "5e4280a2cf459937b1cdd21f235a45c5c084c736"
+  },
+  "contentDigest": "sha256:731337294a1176833c727a4e5905af858a043ff0707fc7165abce1b89cde9be7",
+  "evidence": [
+    {
+      "id": "png-5e4280a",
+      "kind": "test",
+      "ref": "evidence/media-qualification-5e4280a.json",
+      "status": "PASS",
+      "summary": "Two real PNG integrations passed without retries or a CPU cap on the patched Linux provider. Media still omits the readiness patch in its workflow. Consumer adoption remains open."
+    }
+  ],
+  "id": "MNCS-RUNTIME-755244FCBB01--OBS-C8E46F09D47A",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "mediaPressureId": "M-006",
+    "sourceSha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "observedAt": "2026-12-29T04:31:08Z",
+  "pressureId": "MNCS-RUNTIME-755244FCBB01",
+  "repository": "mncs-media",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "M-006",
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-media",
+    "revision": "d25fb5e87526e15909d2a33685d282bbe532cc2d",
+    "sha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "summary": "Two real PNG integrations passed without retries or a CPU cap on the patched Linux provider. Media still omits the readiness patch in its workflow. Consumer adoption remains open.",
+  "version": "1",
+  "workaround": {}
+}

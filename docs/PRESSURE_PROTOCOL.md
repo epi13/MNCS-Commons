@@ -345,3 +345,22 @@ The historical registry adapter used for the first import lacked the
 `mncs-vm` alias. The import used an isolated copy with the exact mapping
 `mncs-vm` to `mncs-vm` after checking all three reporter inventories.
 Check that mapping before using an older adapter to regenerate views.
+
+### Media ledger
+
+The scheduled comparison reads `mncs-media/docs/LANGUAGE_PRESSURES.md`.
+Each reviewed ID pins the entire file and its last modifying commit, so a
+text change requires reviewing the shared document. New and removed IDs
+also trigger review. `evidence/media-pressure-heads.json` identifies the
+observations by `metadata.mediaPressureId`. M-001 and M-002 reuse existing
+language records for zero-copy views and reserved vocabulary. M-006 tracks
+Linux process readiness. The remaining three entries cover Media's own
+resampling convention, a rational representation requiring no new language
+primitive, and a future lossy-codec verification policy. They stay in
+the source ledger outside the compiler and language comparison.
+
+The import used the exact `mncs-media` reporter spelling from the three
+repository inventories, added to an isolated copy of the historical
+adapter alongside the VM mapping. The native comparison only checks
+source coverage. Consult the recorded provider and consumer revisions
+before inferring whether a deployed tool includes the readiness change.

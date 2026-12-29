@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ddacd7e33a501d5d80aa608bace6e4e0f8d329e1ee23bbe345e49674f26b18fa",
+  "evidence": [],
+  "id": "MNCS-LANG-0EEA4F938BAB--OBS-8B3E4148CD58",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "mediaPressureId": "M-001",
+    "sourceSha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "observedAt": "2026-12-29T04:31:08Z",
+  "pressureId": "MNCS-LANG-0EEA4F938BAB",
+  "repository": "mncs-media",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "M-001",
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-media",
+    "revision": "d25fb5e87526e15909d2a33685d282bbe532cc2d",
+    "sha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "summary": "Media reports bounded byte tiles working. Large zero-copy frame views remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

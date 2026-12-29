@@ -963,6 +963,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-media",
         "mncs-store"
       ],
       "capability": "legacy.p1-018.no-memory-mapped-zero-copy-view-primitive-rfc-0009-design-pressure",
@@ -979,6 +980,7 @@
         "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: No memory-mapped / zero-copy view primitive (RFC 0009 design pressure)."
       },
       "reporters": [
+        "mncs-media",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -990,7 +992,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2139,6 +2141,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-media",
         "mncs-service"
       ],
       "capability": "legacy.svc-p-012",
@@ -2155,6 +2158,7 @@
         "summary": "Current evidence treats this as consumer/tooling policy or ergonomics debt rather than a new generic language gap: Reserved words collide with service vocabulary."
       },
       "reporters": [
+        "mncs-media",
         "mncs-service"
       ],
       "revalidationRequired": true,
@@ -2166,7 +2170,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3504,6 +3508,42 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-media"
+      ],
+      "capability": "short-process-verified-start",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+      "currentValidation": false,
+      "domain": "process.readiness",
+      "fallbackLanguages": [],
+      "id": "MNCS-RUNTIME-755244FCBB01",
+      "reconciliation": {
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-RUNTIME-755244FCBB01--OBS-C8E46F09D47A",
+        "observedAt": "2026-12-29T04:31:08Z",
+        "repository": "mncs-media",
+        "summary": "Two real PNG integrations passed without retries or a CPU cap on the patched Linux provider. Media still omits the readiness patch in its workflow. Consumer adoption remains open."
+      },
+      "reporters": [
+        "mncs-media"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "runtime",
+      "title": "Short codec processes can exit before containment becomes observable",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-rights-provenance"
       ],
       "capability": "ed25519_verify_vm_provider_and_output_typing",
@@ -4600,7 +4640,7 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 1,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 9,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 10,
       "CONSUMER_DEBT": 16,
       "PARTIALLY_RESOLVED": 31,
       "RESOLVED": 1,

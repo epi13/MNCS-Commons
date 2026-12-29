@@ -13,6 +13,7 @@ on:
       - 'evidence/environment-pressure-heads.json'
       - 'evidence/compiler-pressure-heads.json'
       - 'evidence/vm-pressure-heads.json'
+      - 'evidence/media-pressure-heads.json'
       - 'pressures/observations/**'
       - 'evidence/environment-pressure-sources.json'
       - '.github/workflows/environment-pressure-coverage.yml'
@@ -193,11 +194,19 @@ jobs:
           sparse-checkout: pressures
           fetch-depth: 0
           persist-credentials: false
-      - name: Compare compiler and VM reports with reviewed Commons heads
+      - uses: actions/checkout@v4
+        with:
+          repository: epi13/mncs-media
+          ref: main
+          path: media-ledger
+          sparse-checkout: docs
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare compiler, VM and Media reports with reviewed Commons heads
         if: always() && !cancelled() && steps.runtime.outcome == 'success'
         run: |
           set -eo pipefail
-          for ledger in compiler vm; do
+          for ledger in compiler vm media; do
           python3 - "$ledger" <<'PY'
           import hashlib, json, re, subprocess, sys
           ledger = sys.argv[1]
@@ -213,23 +222,51 @@ jobs:
           repo = 'mncs-' + ledger
           if ledger == 'compiler':
               directory, prefix, pattern = 'pressure', 'CP-', r'pressure/(\d+)-.+\.md'
+          elif ledger == 'media':
+              prefix = 'M-'
           else:
               directory, prefix, pattern = 'pressures', 'P-VM-', r'pressures/P-VM-(.+)\.md'
           heads = read(f'evidence/{ledger}-pressure-heads.json')
           links = {}
+          record_ids = set()
           for path in (root / 'records').glob('*.json'):
-              for alias in read(path)['legacyIds']:
+              record = read(path)
+              if record['id'] != path.stem:
+                  raise ValueError('record identity mismatch')
+              record_ids.add(path.stem)
+              for alias in record['legacyIds']:
                   if alias.startswith(repo + ':' + prefix):
                       key = alias.split(':')[1]
-                      if key in links or read(path)['id'] != path.stem:
+                      if key in links:
                           raise ValueError('ambiguous pressure ' + key)
                       links[key] = path.stem
           sources, accepted = {}, []
-          for path in git('ls-tree', '-r', '--name-only', 'HEAD', directory).decode().splitlines():
-              match = re.fullmatch(pattern, path)
-              if not match or match[1] == '0000':
-                  continue
-              key = prefix + match[1]
+          def reports():
+              if ledger == 'media':
+                  path = 'docs/LANGUAGE_PRESSURES.md'
+                  text = git('show', 'HEAD:' + path).decode()
+                  keys = re.findall(r'^(?:- [*][*]|## )(M-[0-9]+)\b', text, re.M)
+                  if len(keys) != len(set(keys)) or set(keys) != set(heads) | {'M-003','M-004','M-005'}:
+                      raise ValueError('Review changed Media ledger coverage')
+                  for key in keys:
+                      if key in heads:
+                          yield key, path
+                  return
+              for path in git('ls-tree', '-r', '--name-only', 'HEAD', directory).decode().splitlines():
+                  match = re.fullmatch(pattern, path)
+                  if match and match[1] != '0000':
+                      yield prefix + match[1], path
+
+          if ledger == 'media':
+              for path in (root / 'observations').glob('*.json'):
+                  obs = read(path)
+                  key = obs.get('metadata', {}).get('mediaPressureId')
+                  if key and obs['repository'] == repo:
+                      if links.setdefault(key, obs['pressureId']) != obs['pressureId']:
+                          raise ValueError('conflicting Media references ' + key)
+                      if obs['pressureId'] not in record_ids:
+                          raise ValueError('missing Media pressure ' + key)
+          for key, path in reports():
               if key in sources:
                   raise ValueError('duplicate report ' + key)
               revision = git('log', '-1', '--format=%H', 'HEAD', '--', path).decode().strip()
@@ -347,6 +384,9 @@ jobs:
             vm-inventory.json
             vm-commons.json
             vm-plan.json
+            media-inventory.json
+            media-commons.json
+            media-plan.json
             pressure-obligations.json
             pressure-llvm.json
             pressure-costs.json

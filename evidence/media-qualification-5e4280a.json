@@ -1,0 +1,78 @@
+{
+  "baseline": "78f02903cc4a35dc08df09f8b6988dd0f8ba087f",
+  "budget": "Verified Media budget divisors, both divisor orders and five missing-premise controls\nVerified projected factors, a loop-invariant call result and two retained overflow traps",
+  "cliSha256": "3c2759ad78fbfada408358fb924857244809c05499f0f5091efe9a65ddb85edd",
+  "commands": [
+    "python3 bootstrap/gen10/check_media_budget.py CLI MEDIA STDLIB",
+    "python3 bootstrap/gen10/check_media_readiness.py CLI MEDIA STDLIB",
+    "CLI test MEDIA/tests/native/NAME_tests.mncs --format json"
+  ],
+  "compiler": "5e4280a2cf459937b1cdd21f235a45c5c084c736",
+  "fallback": false,
+  "hostSubprocesses": 0,
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "liveProvider": "running 2 tests\ntest process_runtime::tests::fast_exit_after_verified_start_gate ... ok\ntest process_runtime::tests::literal_process_arguments_and_environment ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 298 filtered out; finished in 2.93s",
+  "media": "2f1c1e3962fdab6b9f896164b1e96cc317560947",
+  "original": [
+    [
+      "mncs:0.2:operation:mncs.media.limits.v1::budget_guarded::b18::%24mncs%24v%2427",
+      "UNKNOWN",
+      "symbolic-Checked"
+    ],
+    [
+      "mncs:0.2:operation:mncs.media.limits.v1::budget_guarded::b18::%24mncs%24v%2428",
+      "UNKNOWN",
+      "symbolic-Checked"
+    ]
+  ],
+  "platform": "Linux x86_64",
+  "png": {
+    "bytes_exact": true,
+    "crop": true,
+    "malformed": true,
+    "metadata": true,
+    "ok": true,
+    "probes": true,
+    "sampling": true,
+    "versions": true
+  },
+  "projected": [
+    [
+      "mncs:0.2:operation:mncs.media.limits.v1::budget_guarded::b18::%24mncs%24v%2427",
+      "PASS",
+      "language-guarded-unsigned-product"
+    ],
+    [
+      "mncs:0.2:operation:mncs.media.limits.v1::budget_guarded::b18::%24mncs%24v%2428",
+      "PASS",
+      "language-guarded-unsigned-product"
+    ]
+  ],
+  "scalar": [
+    [
+      "mncs:0.2:operation:mncs.media.limits.v1::checked_bytes::b12::%24mncs%24v%2413",
+      "PASS",
+      "language-guarded-unsigned-product"
+    ],
+    [
+      "mncs:0.2:operation:mncs.media.limits.v1::checked_bytes::b12::%24mncs%24v%2414",
+      "PASS",
+      "language-guarded-unsigned-product"
+    ]
+  ],
+  "scalarLimitsTests": 3,
+  "scalarRevision": "546e80f38a1b0c25188f3df6de1865f89a3f2b0d",
+  "scope": "The native suite counts exclude the separate PNG integration. Two disposable PNG runs removed both retry loops and used the patched systemd gate. CPUQuotaPerSecUSec was infinity. The consumer workflow still omits linux-literal-process.patch. No downstream source or quota changed.",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "suites": {
+    "dims": 7,
+    "limits": 3,
+    "manifest": 6,
+    "pixels": 3,
+    "pixfmt": 3,
+    "sniffdesc": 5,
+    "timebase": 4,
+    "transform": 4
+  },
+  "test": "201ebfdb0b837125c7ed582daba7f9ea0a3999f6"
+}

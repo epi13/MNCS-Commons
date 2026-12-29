@@ -658,6 +658,43 @@
     },
     {
       "affectedRepositories": [
+        "mncs-media",
+        "mncs-store"
+      ],
+      "capability": "legacy.p1-018.no-memory-mapped-zero-copy-view-primitive-rfc-0009-design-pressure",
+      "classification": "STILL_REPRODUCES",
+      "currentValidation": false,
+      "domain": "type-system.views",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-0EEA4F938BAB",
+      "reconciliation": {
+        "classification": "STILL_REPRODUCES",
+        "observationId": "MNCS-LANG-0EEA4F938BAB--OBS-36AA6A3E9A50",
+        "observedAt": "2026-09-20T23:00:00Z",
+        "repository": "mncs-store",
+        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: No memory-mapped / zero-copy view primitive (RFC 0009 design pressure)."
+      },
+      "reporters": [
+        "mncs-media",
+        "mncs-store"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "No memory-mapped / zero-copy view primitive (RFC 0009 design pressure)",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-language",
         "mncs-web"
       ],
@@ -1822,6 +1859,43 @@
         "affected": 2,
         "fail": 0,
         "pass": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
+        "mncs-media",
+        "mncs-service"
+      ],
+      "capability": "legacy.svc-p-012",
+      "classification": "CONSUMER_DEBT",
+      "currentValidation": false,
+      "domain": "language-semantics",
+      "fallbackLanguages": [],
+      "id": "MNCS-LANG-74330424E2FF",
+      "reconciliation": {
+        "classification": "CONSUMER_DEBT",
+        "observationId": "MNCS-LANG-74330424E2FF--OBS-11DDC57165DA",
+        "observedAt": "2026-09-20T23:00:00Z",
+        "repository": "mncs-service",
+        "summary": "Current evidence treats this as consumer/tooling policy or ergonomics debt rather than a new generic language gap: Reserved words collide with service vocabulary."
+      },
+      "reporters": [
+        "mncs-media",
+        "mncs-service"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "language",
+      "title": "Reserved words collide with service vocabulary",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
         "unknown": 0
       }
     },
@@ -3377,6 +3451,42 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
+        "mncs-media"
+      ],
+      "capability": "short-process-verified-start",
+      "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+      "currentValidation": false,
+      "domain": "process.readiness",
+      "fallbackLanguages": [],
+      "id": "MNCS-RUNTIME-755244FCBB01",
+      "reconciliation": {
+        "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+        "observationId": "MNCS-RUNTIME-755244FCBB01--OBS-C8E46F09D47A",
+        "observedAt": "2026-12-29T04:31:08Z",
+        "repository": "mncs-media",
+        "summary": "Two real PNG integrations passed without retries or a CPU cap on the patched Linux provider. Media still omits the readiness patch in its workflow. Consumer adoption remains open."
+      },
+      "reporters": [
+        "mncs-media"
+      ],
+      "revalidationRequired": true,
+      "severity": "major",
+      "status": "discovered",
+      "target": "runtime",
+      "title": "Short codec processes can exit before containment becomes observable",
+      "unresolved": true,
+      "valid": true,
+      "verificationState": "incomplete",
+      "verificationSummary": {
+        "affected": 2,
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "affectedRepositories": [
         "mncs-debug",
         "mncs-forge",
         "mncs-language",
@@ -4426,12 +4536,12 @@
   "reconciliation": {
     "classificationCounts": {
       "BACKEND_ONLY": 4,
-      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 6,
-      "CONSUMER_DEBT": 2,
+      "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 7,
+      "CONSUMER_DEBT": 3,
       "OBSOLETE": 6,
       "PARTIALLY_RESOLVED": 25,
       "RESOLVED": 21,
-      "STILL_REPRODUCES": 13,
+      "STILL_REPRODUCES": 14,
       "UNRECONCILED": 43
     },
     "unreconciled": 43

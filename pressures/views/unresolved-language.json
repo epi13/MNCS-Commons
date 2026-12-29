@@ -188,6 +188,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-media",
         "mncs-store"
       ],
       "capability": "legacy.p1-018.no-memory-mapped-zero-copy-view-primitive-rfc-0009-design-pressure",
@@ -204,6 +205,7 @@
         "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: No memory-mapped / zero-copy view primitive (RFC 0009 design pressure)."
       },
       "reporters": [
+        "mncs-media",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -215,7 +217,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -1958,6 +1960,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-media",
         "mncs-service"
       ],
       "capability": "legacy.svc-p-012",
@@ -1974,6 +1977,7 @@
         "summary": "Current evidence treats this as consumer/tooling policy or ergonomics debt rather than a new generic language gap: Reserved words collide with service vocabulary."
       },
       "reporters": [
+        "mncs-media",
         "mncs-service"
       ],
       "revalidationRequired": true,
@@ -1985,7 +1989,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0

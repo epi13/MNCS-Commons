@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "5e4280a2cf459937b1cdd21f235a45c5c084c736"
+  },
+  "contentDigest": "sha256:deed7e8226a57e3d743d66fa806de26904b6534783221242ba084e3bb95e6e67",
+  "evidence": [
+    {
+      "id": "media-budget-5e4280a",
+      "kind": "test",
+      "ref": "evidence/media-qualification-5e4280a.json",
+      "status": "PASS",
+      "summary": "35 native tests passed on the projected implementation and three limits tests on the scalar helper."
+    }
+  ],
+  "id": "MNCS-LANG-AED76C32EC2E--OBS-D0FA956DFD9A",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-29T04:31:08Z",
+  "pressureId": "MNCS-LANG-AED76C32EC2E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "src/media/limits.mncs",
+    "repository": "mncs-media",
+    "revision": "2f1c1e3962fdab6b9f896164b1e96cc317560947"
+  },
+  "summary": "Both byte-count products proved in Media budget_guarded with projected dimensions and a computed channel count. Both scalar helper products also proved.",
+  "version": "1",
+  "workaround": {}
+}

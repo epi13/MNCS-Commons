@@ -1,0 +1,43 @@
+{
+  "affectedRepositories": [
+    "mncs-compiler",
+    "mncs-media"
+  ],
+  "capability": "short-process-verified-start",
+  "contentDigest": "sha256:703b28fc130674a4baacbcf3932de0dbd40e240a75529b68d3eb30ccab32accf",
+  "discoveredAt": "2026-12-29T04:31:08Z",
+  "discoveredBy": "mncs-media",
+  "domain": "process.readiness",
+  "id": "MNCS-RUNTIME-755244FCBB01",
+  "identity": {
+    "capability": "short-process-verified-start",
+    "domain": "process.readiness",
+    "reproducerSignature": "legacy:mncs-media:M-006",
+    "target": "runtime"
+  },
+  "initialStatus": "discovered",
+  "languageProfile": null,
+  "legacyIds": [
+    "mncs-media:M-006"
+  ],
+  "notes": null,
+  "reproducer": {
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "signature": "legacy:mncs-media:M-006"
+  },
+  "requiredBehavior": "Observe the matching unit and cgroup before allowing the child to execute. Preserve uncertainty if readiness cannot be established.",
+  "schema": "commons.mncs.dev/family-pressure/v1",
+  "severity": "major",
+  "signals": {},
+  "sourceRef": {
+    "identity": "M-006",
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-media",
+    "revision": "d25fb5e87526e15909d2a33685d282bbe532cc2d",
+    "sha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "summary": "Two real PNG integrations passed without retries or a CPU cap on the patched Linux provider. Media still omits the readiness patch in its workflow. Consumer adoption remains open.",
+  "target": "runtime",
+  "title": "Short codec processes can exit before containment becomes observable",
+  "version": "1"
+}

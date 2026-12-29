@@ -1,0 +1,31 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8a270f857ed055403b4c80142951440c0cbd392d3f97cbfea0d398283c2e2f2b",
+  "evidence": [],
+  "id": "MNCS-LANG-74330424E2FF--OBS-F261D9838845",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "mediaPressureId": "M-002",
+    "sourceSha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "observedAt": "2026-12-29T04:31:08Z",
+  "pressureId": "MNCS-LANG-74330424E2FF",
+  "repository": "mncs-media",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "M-002",
+    "path": "docs/LANGUAGE_PRESSURES.md",
+    "repository": "mncs-media",
+    "revision": "d25fb5e87526e15909d2a33685d282bbe532cc2d",
+    "sha256": "c3de8fa1cb26edf5d57e63c566c6009b1263c59ce8072664298245c312e145e3"
+  },
+  "summary": "The Media ledger identifies over as a reserved iteration keyword and records local renaming. No diagnostic change verified.",
+  "version": "1",
+  "workaround": {}
+}
