@@ -1,0 +1,110 @@
+{
+  "baselineCompiler": "01f9eaf0c7b1541289ed80ed2fa3814e55b12141",
+  "changes": [
+    {
+      "kind": "divisor-nonzero",
+      "method": "language-guarded-divisor-nonzero",
+      "subject": "mncs:0.2:operation:proof.audit::split::b6::%24mncs%24v%249"
+    },
+    {
+      "kind": "divisor-nonzero",
+      "method": "language-guarded-divisor-nonzero",
+      "subject": "mncs:0.2:operation:proof.audit::wrong_pair::b3::%24mncs%24v%249"
+    },
+    {
+      "kind": "divisor-nonzero",
+      "method": "language-guarded-divisor-nonzero",
+      "subject": "mncs:0.2:operation:proof.audit::product_guard::b3::%24mncs%24v%243"
+    },
+    {
+      "kind": "divisor-nonzero",
+      "method": "language-guarded-divisor-nonzero",
+      "subject": "mncs:0.2:operation:proof.audit::zero_only::b3::%24mncs%24v%243"
+    },
+    {
+      "kind": "divisor-nonzero",
+      "method": "language-guarded-divisor-nonzero",
+      "subject": "mncs:0.2:operation:proof.audit::compound::b3::%24mncs%24v%249"
+    },
+    {
+      "kind": "integer-overflow",
+      "method": "language-guarded-unsigned-product",
+      "subject": "mncs:0.2:operation:proof.audit::checked_size::b9::%24mncs%24v%2410"
+    },
+    {
+      "kind": "integer-overflow",
+      "method": "language-guarded-unsigned-addition",
+      "subject": "mncs:0.2:operation:proof.audit::bounded_add::b3::%24mncs%24v%244"
+    },
+    {
+      "kind": "integer-overflow",
+      "method": "language-guarded-unsigned-product",
+      "subject": "mncs:0.2:operation:proof.audit::repeated_factor::b6::%24mncs%24v%246"
+    },
+    {
+      "kind": "integer-overflow",
+      "method": "language-guarded-unsigned-product",
+      "subject": "mncs:0.2:operation:proof.audit::unsafe_size::b9::%24mncs%24v%249"
+    },
+    {
+      "kind": "integer-overflow",
+      "method": "language-guarded-unsigned-product",
+      "subject": "mncs:0.2:operation:proof.audit::checked_size::b9::%24mncs%24v%2411"
+    },
+    {
+      "kind": "sequence-copy-bounds",
+      "method": "language-guarded-span-copy",
+      "subject": "mncs:0.2:operation:proof.audit::bounded_copy::b3::%24mncs%24cpy%248"
+    },
+    {
+      "kind": "sequence-index-bounds",
+      "method": "language-guarded-sequence-range",
+      "subject": "mncs:0.2:operation:proof.audit::page::b6::%24mncs%24elem%2411"
+    },
+    {
+      "kind": "signed-division-overflow",
+      "method": "language-guarded-division-bounds",
+      "subject": "mncs:0.2:operation:proof.audit::split::b6::%24mncs%24v%249"
+    },
+    {
+      "kind": "signed-division-overflow",
+      "method": "language-guarded-division-bounds",
+      "subject": "mncs:0.2:operation:proof.audit::compound::b3::%24mncs%24v%249"
+    },
+    {
+      "kind": "view-range-valid",
+      "method": "language-proven-view-span",
+      "subject": "mncs:0.2:operation:proof.audit::safe_view::b3::%24mncs%24view%245"
+    }
+  ],
+  "checks": [
+    "Verified guarded arithmetic and spans, 12 retained checks, ten results and eight traps",
+    "Verified 103 ordered float obligations, 30 binary64 results and 26 traps",
+    "Verified 15 Web index obligations and three ordered subtractions across five modules",
+    "Verified 28 guarded range obligations\nVerified two returned results and three runtime traps\nVerified 360 comparison and index combinations",
+    "40 signed proof outcomes verified\nVerified six signed results and five retained runtime traps"
+  ],
+  "command": "python3 bootstrap/gen10/check_guard_audit.py CLI",
+  "currentPass": 50,
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "previousPass": 35,
+  "retained": [
+    "mncs:0.2:operation:proof.audit::loose_product::b3::%24mncs%24v%243",
+    "mncs:0.2:operation:proof.audit::repeated_factor::b6::%24mncs%24v%247",
+    "mncs:0.2:operation:proof.audit::shifted_copy::b3::%24mncs%24cpy%248",
+    "mncs:0.2:operation:proof.audit::short_copy::b3::%24mncs%24cpy%248",
+    "mncs:0.2:operation:proof.audit::too_far::b3::%24mncs%24elem%245",
+    "mncs:0.2:operation:proof.audit::unsafe_size::b9::%24mncs%24v%2410",
+    "mncs:0.2:operation:proof.audit::unsafe_sub::b3::%24mncs%24v%243",
+    "mncs:0.2:operation:proof.audit::unsafe_view::b3::%24mncs%24view%245",
+    "mncs:0.2:operation:proof.audit::wrong_add::b3::%24mncs%24v%244",
+    "mncs:0.2:operation:proof.audit::wrong_page::b6::%24mncs%24elem%2413",
+    "mncs:0.2:operation:proof.audit::wrong_pair::b3::%24mncs%24v%249",
+    "mncs:0.2:operation:proof.audit::zero_only::b3::%24mncs%24v%243"
+  ],
+  "source": {
+    "path": "bootstrap/gen10/guard_audit.mncs",
+    "repository": "mncs-compiler",
+    "revision": "78f02903cc4a35dc08df09f8b6988dd0f8ba087f"
+  }
+}

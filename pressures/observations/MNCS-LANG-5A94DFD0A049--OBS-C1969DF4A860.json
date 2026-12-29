@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "78f02903cc4a35dc08df09f8b6988dd0f8ba087f"
+  },
+  "contentDigest": "sha256:0bc7353bf8f11a7b30f77ec32b790fa77c0d4aa6626d8dd90914b8aa9885a02d",
+  "evidence": [
+    {
+      "id": "guard-audit-78f0290",
+      "kind": "test",
+      "ref": "evidence/guard-audit-78f0290.json",
+      "status": "PASS",
+      "summary": "Guards on projected page length, an eight-byte slice and an eight-byte copy now discharge. A different page, short source, shifted copy and off-by-one view retain runtime checks. Reduced compiler fixtures only. Full consumer qualification remains open."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-C1969DF4A860",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T04:21:02Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/guard_audit.mncs",
+    "repository": "mncs-compiler",
+    "revision": "78f02903cc4a35dc08df09f8b6988dd0f8ba087f"
+  },
+  "summary": "Guards on projected page length, an eight-byte slice and an eight-byte copy now discharge. A different page, short source, shifted copy and off-by-one view retain runtime checks. Reduced compiler fixtures only. Full consumer qualification remains open.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1582,10 +1582,10 @@
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-EAFB9C11271C",
-        "observedAt": "2026-12-29T03:58:02Z",
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-C1969DF4A860",
+        "observedAt": "2026-12-29T04:21:02Z",
         "repository": "mncs-compiler",
-        "summary": "Gen-10 proved four of 14 previously unresolved bounds obligations using checked addition, subtraction, nonempty sequences and masked indices. Wrapping operations and larger indices retained runtime checks. Three fixtures verified 13 results and 21 traps including both arithmetic overflow directions. General bounds remain open."
+        "summary": "Guards on projected page length, an eight-byte slice and an eight-byte copy now discharge. A different page, short source, shifted copy and off-by-one view retain runtime checks. Reduced compiler fixtures only. Full consumer qualification remains open."
       },
       "reporters": [
         "mncs-compiler",

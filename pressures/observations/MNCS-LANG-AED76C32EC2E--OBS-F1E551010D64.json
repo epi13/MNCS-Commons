@@ -1,0 +1,36 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "78f02903cc4a35dc08df09f8b6988dd0f8ba087f"
+  },
+  "contentDigest": "sha256:360a6e9958260582c08bfdcba3460dfbf561594471b7949527360bf052734054",
+  "evidence": [
+    {
+      "id": "guard-audit-78f0290",
+      "kind": "test",
+      "ref": "evidence/guard-audit-78f0290.json",
+      "status": "PASS",
+      "summary": "Converted application guards prove unsigned addition, products under successive quotient limits, division by a factor of a nonzero wrapping product, and signed division after excluding both exceptions. A missing or repeated factor leaves the final product checked. Reduced compiler fixtures only. Full consumer qualification remains open."
+    }
+  ],
+  "id": "MNCS-LANG-AED76C32EC2E--OBS-F1E551010D64",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {},
+  "observedAt": "2026-12-29T04:21:29Z",
+  "pressureId": "MNCS-LANG-AED76C32EC2E",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/guard_audit.mncs",
+    "repository": "mncs-compiler",
+    "revision": "78f02903cc4a35dc08df09f8b6988dd0f8ba087f"
+  },
+  "summary": "Converted application guards prove unsigned addition, products under successive quotient limits, division by a factor of a nonzero wrapping product, and signed division after excluding both exceptions. A missing or repeated factor leaves the final product checked. Reduced compiler fixtures only. Full consumer qualification remains open.",
+  "version": "1",
+  "workaround": {}
+}
