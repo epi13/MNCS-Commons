@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:772acddf3c264272531c04b5d900a6e4f75893b89558ed1926382b5203032d30",
+  "evidence": [
+    {
+      "id": "native-603802d",
+      "kind": "test",
+      "ref": "mncs-compiler@603802d0610985230d3af6747f8ef5f79395fa05:evidence/gen10-native/constructor-operands.json",
+      "status": "PASS",
+      "summary": "The Linux AMD64 Gen-10 constructor now derives bounds on inputs after checked arithmetic, including nonzero divisors and array indices. The range replay covers 76,978 executions and 5,980 additional comparisons. The 25 new fixtures include 12,722 expected traps. Bootstrap dependencies remain open."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-B50BBB2DCC70",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "7b1bee7476b499ff3badc9ce23ff7b67cea3b971abb006abe8159a2f555b7f2d"
+  },
+  "observedAt": "2026-12-29T14:09:39Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "603802d0610985230d3af6747f8ef5f79395fa05",
+    "sha256": "7b1bee7476b499ff3badc9ce23ff7b67cea3b971abb006abe8159a2f555b7f2d"
+  },
+  "summary": "The Linux AMD64 Gen-10 constructor now derives bounds on inputs after checked arithmetic, including nonzero divisors and array indices. The range replay covers 76,978 executions and 5,980 additional comparisons. The 25 new fixtures include 12,722 expected traps. Bootstrap dependencies remain open.",
+  "version": "1",
+  "workaround": {}
+}
