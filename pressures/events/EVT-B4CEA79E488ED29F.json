@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:0b963f8becc86b0272925d40ed84183bec82f85ef0d76a41e22d67f9ab4dfefe",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+    "MNCS-LANG-7EE649AA6711--OBS-3C224E878B94",
+    "MNCS-LANG-7EE649AA6711--OBS-9D6EAF311A03"
+  ],
+  "from": "accepted",
+  "id": "EVT-B4CEA79E488ED29F",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:37:59Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "previousEvent": "EVT-D628F4D2BFE57102",
+  "reason": "Keep explicit checks and lower remaining variants to a single final edge.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "implementing",
+  "version": "1"
+}

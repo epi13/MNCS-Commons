@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:c13cf6c365cc8c8c4e07a5053a73cc81912c48ba1a482c00de45f1e6bbed43b2",
+  "evidence": [
+    {
+      "id": "7EE649AA6711-d3a650d",
+      "kind": "test",
+      "ref": "mncs-compiler@d3a650d37b3f3d7cbcafec896878ccdfe1c628d5:bootstrap/gen10/check_finite_default.py",
+      "status": "PASS",
+      "summary": "Gen-10 0.19 supports a final finite default, preserving variants named underscore. Earlier CLI rejected four valid catch-alls with MNE138 and MNE140. Five backends matched 305 outcomes including nine Service phases across fourteen decisions, three original lifecycle cases, both Rights corpora and lazy trap controls. Temporary translations only. Service and Rights retain explicit arms."
+    }
+  ],
+  "id": "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+  "kind": "observation",
+  "languageProfile": "0.19",
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "dd6d849f9b10ed5426bc0e98a45bf3790a36d40459685d3ddf314f882b1081e9"
+  },
+  "observedAt": "2026-12-29T23:37:51Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "instructions": "Run python3 bootstrap/gen10/check_finite_default.py /path/to/mncs /path/to/mncs-service /path/to/mncs-rights-provenance using Service 0b79baf and Rights 1aaad66.",
+    "status": "PASS"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "finite-match-default",
+    "path": "bootstrap/gen10/finite-default.patch",
+    "repository": "mncs-compiler",
+    "revision": "d3a650d37b3f3d7cbcafec896878ccdfe1c628d5",
+    "sha256": "dd6d849f9b10ed5426bc0e98a45bf3790a36d40459685d3ddf314f882b1081e9"
+  },
+  "summary": "Gen-10 0.19 supports a final finite default, preserving variants named underscore. Earlier CLI rejected four valid catch-alls with MNE138 and MNE140. Five backends matched 305 outcomes including nine Service phases across fourteen decisions, three original lifecycle cases, both Rights corpora and lazy trap controls. Temporary translations only. Service and Rights retain explicit arms.",
+  "version": "1",
+  "workaround": {}
+}

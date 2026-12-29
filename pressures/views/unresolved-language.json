@@ -2148,34 +2148,36 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-service"
       ],
       "capability": "legacy.svc-p-007",
-      "classification": "CONSUMER_DEBT",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "language-semantics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-7EE649AA6711",
       "reconciliation": {
-        "classification": "CONSUMER_DEBT",
-        "observationId": "MNCS-LANG-7EE649AA6711--OBS-3C224E878B94",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-service",
-        "summary": "Current evidence treats this as consumer/tooling policy or ergonomics debt rather than a new generic language gap: Finite match has no wildcard."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+        "observedAt": "2026-12-29T23:37:51Z",
+        "repository": "mncs-compiler",
+        "summary": "Gen-10 0.19 supports a final finite default, preserving variants named underscore. Earlier CLI rejected four valid catch-alls with MNE138 and MNE140. Five backends matched 305 outcomes including nine Service phases across fourteen decisions, three original lifecycle cases, both Rights corpora and lazy trap controls. Temporary translations only. Service and Rights retain explicit arms."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-service"
       ],
       "revalidationRequired": true,
       "severity": "major",
-      "status": "discovered",
+      "status": "available",
       "target": "language",
       "title": "Finite match has no wildcard",
       "unresolved": true,
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3862,8 +3864,8 @@
     "classificationCounts": {
       "BACKEND_ONLY": 7,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 14,
-      "CONSUMER_DEBT": 16,
-      "PARTIALLY_RESOLVED": 45,
+      "CONSUMER_DEBT": 15,
+      "PARTIALLY_RESOLVED": 46,
       "RESOLVED": 2,
       "STILL_REPRODUCES": 22
     },

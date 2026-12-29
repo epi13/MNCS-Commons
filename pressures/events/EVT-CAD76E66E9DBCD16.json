@@ -1,0 +1,23 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:fe6c7bb06245262592494269cf5c46b57cbd2257d1f645d537a848c3c21a2d21",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+    "MNCS-LANG-7EE649AA6711--OBS-3C224E878B94",
+    "MNCS-LANG-7EE649AA6711--OBS-9D6EAF311A03"
+  ],
+  "from": "implementing",
+  "id": "EVT-CAD76E66E9DBCD16",
+  "implementation": {
+    "ref": "mncs-compiler@d3a650d37b3f3d7cbcafec896878ccdfe1c628d5:bootstrap/gen10/finite-default.patch"
+  },
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:38:02Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "previousEvent": "EVT-B4CEA79E488ED29F",
+  "reason": "Gen-10 d3a650d passed five-backend consumer probes. Production consumer adoption is pending.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "available",
+  "version": "1"
+}

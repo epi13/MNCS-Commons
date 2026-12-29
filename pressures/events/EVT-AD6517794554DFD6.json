@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:ccf21cf3f269493f792b3c22a817002bcb610698ec726ee4a36797f5f0c19187",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+    "MNCS-LANG-7EE649AA6711--OBS-3C224E878B94",
+    "MNCS-LANG-7EE649AA6711--OBS-9D6EAF311A03"
+  ],
+  "from": "discovered",
+  "id": "EVT-AD6517794554DFD6",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:37:53Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "previousEvent": null,
+  "reason": "Reproduced missing finite defaults on the previous Gen-10 build.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "confirmed",
+  "version": "1"
+}

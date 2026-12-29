@@ -1,0 +1,21 @@
+{
+  "actor": "mncs-compiler",
+  "contentDigest": "sha256:3f1cea89f41c6874776b003bb332a7ead72e8efca93254ec5535dd539baeaf9e",
+  "details": {},
+  "evidenceRefs": [
+    "MNCS-LANG-7EE649AA6711--OBS-397B7675F2DD",
+    "MNCS-LANG-7EE649AA6711--OBS-3C224E878B94",
+    "MNCS-LANG-7EE649AA6711--OBS-9D6EAF311A03"
+  ],
+  "from": "confirmed",
+  "id": "EVT-D628F4D2BFE57102",
+  "implementation": {},
+  "kind": "PressureTransition",
+  "occurredAt": "2026-12-29T23:37:56Z",
+  "pressureId": "MNCS-LANG-7EE649AA6711",
+  "previousEvent": "EVT-AD6517794554DFD6",
+  "reason": "Service and Rights require checked catch-alls without changing underscore variant meaning.",
+  "schema": "commons.mncs.dev/family-pressure-event/v1",
+  "to": "accepted",
+  "version": "1"
+}
