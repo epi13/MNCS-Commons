@@ -1357,10 +1357,10 @@
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-779B08A8B0C2",
-        "observedAt": "2026-12-28T18:16:02Z",
-        "repository": "mncs-web",
-        "summary": "Gen-10 proves three previously unresolved checked unsigned differences in Web query.key_eq, router.prefix_eq and router.param_match. All 15 index proofs remain current. Of 81 integer overflow obligations, 70 rely on explicit wrapping semantics and eight concern loop counters. 37 machine intent and eight resource cost obligations remain UNKNOWN. No runtime check removal claimed."
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-FB71F131A560",
+        "observedAt": "2026-12-29T02:07:57Z",
+        "repository": "mncs-compiler",
+        "summary": "The optional Linux AMD64 constructor now propagates unsigned quotient and remainder bounds after the zero-divisor check. For a % (b & 7) indexing eight bytes, both image formats removed the index check and retained all 90 zero-divisor traps per format. The wider edge_mod case retained both checks. The standalone and raw range suites agreed across 19,062 executions and 3,744 additional comparisons. This does not establish general source-level index safety."
       },
       "reporters": [
         "mncs-compiler",

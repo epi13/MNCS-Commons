@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "bb0e2fdf63988e228ec5e8e4f5689e1ae95674ab"
+  },
+  "contentDigest": "sha256:0b6f7ec56b77e9c8fe0d248c3d0445810e7ad59885a4381d58180093b6e39d5e",
+  "evidence": [
+    {
+      "id": "constructor-divisors-bb0e2fd",
+      "kind": "native-constructor",
+      "ref": "evidence/constructor-divisors-bb0e2fd.json",
+      "status": "PASS",
+      "summary": "The optional Linux AMD64 constructor now propagates unsigned quotient and remainder bounds after the zero-divisor check. For a % (b & 7) indexing eight bytes, both image formats removed the index check and retained all 90 zero-divisor traps per format. The wider edge_mod case retained both checks. The standalone and raw range suites agreed across 19,062 executions and 3,744 additional comparisons. This does not establish general source-level index safety."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-FB71F131A560",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T02:07:57Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "evidence/gen10-native/constructor-divisors.json",
+    "repository": "mncs-compiler",
+    "revision": "bb0e2fdf63988e228ec5e8e4f5689e1ae95674ab"
+  },
+  "summary": "The optional Linux AMD64 constructor now propagates unsigned quotient and remainder bounds after the zero-divisor check. For a % (b & 7) indexing eight bytes, both image formats removed the index check and retained all 90 zero-divisor traps per format. The wider edge_mod case retained both checks. The standalone and raw range suites agreed across 19,062 executions and 3,744 additional comparisons. This does not establish general source-level index safety.",
+  "version": "1",
+  "workaround": {}
+}
