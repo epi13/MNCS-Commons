@@ -234,10 +234,10 @@
       "id": "MNCS-LANG-11473A6AEAC0",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-11473A6AEAC0--OBS-BD2FFD167AB7",
-        "observedAt": "2026-12-29T03:13:06Z",
+        "observationId": "MNCS-LANG-11473A6AEAC0--OBS-9B7560E249A5",
+        "observedAt": "2026-12-29T03:18:42Z",
         "repository": "mncs-web",
-        "summary": "The original EOF exchange passed. With temporary tcp_frame_end descriptors, the unchanged Web server answered a bodyless health request at its exact byte limit before peer EOF. The connector delivered only the first binary-delimited reply while the sender kept its write side open. The host still owns one connection per invocation. Web main uses EOF by default. Source-level socket effects, persistent handles, incremental guest reads and backpressure remain open."
+        "summary": "Web now ships tcp-headers. The real bin/mncs-web launcher and curl HTTP/1.1 client exchanged a bodyless health request and the exact 105-byte HTTP response without waiting for peer EOF. The existing tcp-server and MNCS client produced the same bytes. Both listeners refused missing endpoint grants. Unix loopback only, one bounded request per invocation. Guest socket effects, incremental reads, persistent handles and backpressure remain open."
       },
       "reporters": [
         "mncs-language",

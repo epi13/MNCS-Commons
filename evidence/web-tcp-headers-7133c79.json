@@ -1,0 +1,12 @@
+{
+  "web": "7133c79a097eb03006e66ec10c66292b4d10f6f7",
+  "compiler": "7e17350c2b4ad0400dd0abf751ee8103b495229f",
+  "language": "f06513c35583ab74258b360ca4a903d9b487f14f",
+  "stdlib": "f04c01fb8b7729b1fd00b4419b462c411f2c4413",
+  "cliSha256": "9e0215d3250c07a0eee57272a3eb9fc782209cfc815b6fd0a7ea5204bce0bdd8",
+  "scope": "Local Linux x86-64 launcher replay",
+  "scriptSha256": "0d4848ebfc3c7bac0d69fb6b56966da3d78a7855cb79c50a60abffb303d07cb8",
+  "command": "Run the Linux loopback health step of mncs-web .github/workflows/ci.yml with the patched Gen-10 CLI on PATH as mncs-gen10 and Stdlib alongside Web.",
+  "verified": "Web now ships tcp-headers. The real bin/mncs-web launcher and curl HTTP/1.1 client exchanged a bodyless health request and the exact 105-byte HTTP response without waiting for peer EOF. The existing tcp-server and MNCS client produced the same bytes. Both listeners refused missing endpoint grants.",
+  "remaining": "Unix loopback only, one bounded request per invocation. Guest socket effects, incremental reads, persistent handles and backpressure remain open."
+}
