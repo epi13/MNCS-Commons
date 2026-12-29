@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:db22d685fbbdff14525087430bf38ed4c18664885a749eb8028db3bdeb9a1cb2",
+  "evidence": [
+    {
+      "id": "native-2c0fd65",
+      "kind": "test",
+      "ref": "mncs-compiler@2c0fd65e7424cf9728971d9e4833be0a06b98461:evidence/gen10-native/cold-provider-stack.json",
+      "status": "PASS",
+      "summary": "Linux AMD64 Gen 10 cold construction now builds the compact provider stack directly from divmod, without a subnormal compiler executable. The direct build and self-build produced identical C and ELF. The final artifact matches the pinned provider-stack self-build. Archived Gen 9, helper inputs, Python, VM admission and GCC remain required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-E7E96C573F20",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "19d51a26dd9575e2fd6285806e42ce062eda069ca8ff30380d77acc4875af568"
+  },
+  "observedAt": "2026-12-29T13:06:10Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "2c0fd65e7424cf9728971d9e4833be0a06b98461",
+    "sha256": "19d51a26dd9575e2fd6285806e42ce062eda069ca8ff30380d77acc4875af568"
+  },
+  "summary": "Linux AMD64 Gen 10 cold construction now builds the compact provider stack directly from divmod, without a subnormal compiler executable. The direct build and self-build produced identical C and ELF. The final artifact matches the pinned provider-stack self-build. Archived Gen 9, helper inputs, Python, VM admission and GCC remain required.",
+  "version": "1",
+  "workaround": {}
+}
