@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ea05f318e56a65f9acb7edab0d309b7e78c55cbc912b57e4e16976364d5bb6a1",
+  "evidence": [
+    {
+      "id": "native-ca3f468",
+      "kind": "test",
+      "ref": "mncs-compiler@ca3f46870cf4fccc8027e92a873b3227eb5c600c:evidence/gen10-native/cold-ranges.json",
+      "status": "PASS",
+      "summary": "An isolated Gen-10 range constructor build reproduced the standalone binary, both emitters, FILES and the qualification log for 76,978 executions and 5,980 comparisons. A fresh bootstrap matched the earlier compiler, 30 helpers and proof byte for byte. Gen-9 archives, C projections, host tooling and admission VM remain required."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-21E0C2B6AA42",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "10119713386a6750f45c18ecba8372b9a7ca6fd7112a0b8f20319c561c292aad"
+  },
+  "observedAt": "2026-12-29T14:31:49Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "ca3f46870cf4fccc8027e92a873b3227eb5c600c",
+    "sha256": "10119713386a6750f45c18ecba8372b9a7ca6fd7112a0b8f20319c561c292aad"
+  },
+  "summary": "An isolated Gen-10 range constructor build reproduced the standalone binary, both emitters, FILES and the qualification log for 76,978 executions and 5,980 comparisons. A fresh bootstrap matched the earlier compiler, 30 helpers and proof byte for byte. Gen-9 archives, C projections, host tooling and admission VM remain required.",
+  "version": "1",
+  "workaround": {}
+}
