@@ -1484,10 +1484,10 @@
       "id": "MNCS-LANG-5A94DFD0A049",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-240438330FB8",
-        "observedAt": "2026-12-29T03:50:16Z",
+        "observationId": "MNCS-LANG-5A94DFD0A049--OBS-EAFB9C11271C",
+        "observedAt": "2026-12-29T03:58:02Z",
         "repository": "mncs-compiler",
-        "summary": "Gen-10 proved four of 17 previously unresolved cross-block bounds obligations. The join depends on both branch accesses. A bypass, unrelated view, different field and zero-trip loop retain their checks. The two access fixtures verified nine results and 15 traps. Web retained 15 index proofs and three ordered subtractions. General source bounds remain open."
+        "summary": "Gen-10 proved four of 14 previously unresolved bounds obligations using checked addition, subtraction, nonempty sequences and masked indices. Wrapping operations and larger indices retained runtime checks. Three fixtures verified 13 results and 21 traps including both arithmetic overflow directions. General bounds remain open."
       },
       "reporters": [
         "mncs-compiler",

@@ -1,0 +1,38 @@
+{
+  "agent": null,
+  "compiler": {
+    "revision": "1a9e65f37fc45ff30479318959484f0513e3d423"
+  },
+  "contentDigest": "sha256:9f657d0c3f420d520fac0ef05c9edc8faf5949e44d153a15bd17b03739f76066",
+  "evidence": [
+    {
+      "id": "access-order-1a9e65f",
+      "kind": "test",
+      "ref": "evidence/access-order-1a9e65f.json",
+      "status": "PASS",
+      "summary": "Gen-10 proved four of 14 previously unresolved bounds obligations using checked addition, subtraction, nonempty sequences and masked indices. Wrapping operations and larger indices retained runtime checks. Three fixtures verified 13 results and 21 traps including both arithmetic overflow directions. General bounds remain open."
+    }
+  ],
+  "id": "MNCS-LANG-5A94DFD0A049--OBS-EAFB9C11271C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED"
+  },
+  "observedAt": "2026-12-29T03:58:02Z",
+  "pressureId": "MNCS-LANG-5A94DFD0A049",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "path": "bootstrap/gen10/access_order.mncs",
+    "repository": "mncs-compiler",
+    "revision": "1a9e65f37fc45ff30479318959484f0513e3d423"
+  },
+  "summary": "Gen-10 proved four of 14 previously unresolved bounds obligations using checked addition, subtraction, nonempty sequences and masked indices. Wrapping operations and larger indices retained runtime checks. Three fixtures verified 13 results and 21 traps including both arithmetic overflow directions. General bounds remain open.",
+  "version": "1",
+  "workaround": {}
+}
