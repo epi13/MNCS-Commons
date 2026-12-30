@@ -1325,22 +1325,24 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p2-002.no-view-width-subsumption-forces-widest-view-boundary-signatures",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "type-system.views",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-3214070482A7",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-3214070482A7--OBS-16D3088B865F",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: No view-width subsumption forces widest-view boundary signatures."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-3214070482A7--OBS-5C6090573993",
+        "observedAt": "2026-12-30T17:15:02Z",
+        "repository": "mncs-compiler",
+        "summary": "Store ddff37e header_validate accepted a narrower view through the compiler fixture. Five malformed headers yielded the expected rejection codes and six generation counts round-tripped with the expected validation results. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -1352,7 +1354,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -1862,6 +1864,7 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p1-013.host-cannot-invoke-generic-functions-no-type-arguments-at-the-process-boundary",
@@ -1872,12 +1875,13 @@
       "id": "MNCS-LANG-5B2AD8F659B6",
       "reconciliation": {
         "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
-        "observationId": "MNCS-LANG-5B2AD8F659B6--OBS-667CF96C6FDE",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "The generic capability is present in current language/runtime/stdlib facts; the named consumer has not migrated: Host cannot invoke generic functions (no type arguments at the process boundary)."
+        "observationId": "MNCS-LANG-5B2AD8F659B6--OBS-FE9FE81935AC",
+        "observedAt": "2026-12-30T17:15:27Z",
+        "repository": "mncs-compiler",
+        "summary": "The host supplied explicit Nat arguments in Gen-10 execution requests. The generic view length entry returned each live length from zero through eight. Generic tail validation matched Store ddff37e at widths 4, 8, 16 and 32. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -1889,7 +1893,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -2402,22 +2406,24 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p1-012.no-view-width-subsumption-byte-up-to-8-is-not-a-byte-up-to-64",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "type-system.views",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-8D86843C5F1C",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-8D86843C5F1C--OBS-A3DA811DBDD5",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: No view-width subsumption: `[byte; up_to 8]` is not a `[byte; up_to 64]`."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-8D86843C5F1C--OBS-055A64A2B6B1",
+        "observedAt": "2026-12-30T17:15:02Z",
+        "repository": "mncs-compiler",
+        "summary": "An eight-byte view widened to up_to 64 with length eight. Forwarding to Store ddff37e header_validate at up_to 1024 preserved the short-header distinction for lengths zero through eight. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -2429,7 +2435,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3239,22 +3245,24 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "capability": "legacy.p2-003.no-generic-boundary-functions-forces-per-width-tail-families",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": false,
       "domain": "type-system.generics",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-ECDA8EDB6183",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-ECDA8EDB6183--OBS-5FC5E95B2438",
-        "observedAt": "2026-09-20T23:00:00Z",
-        "repository": "mncs-store",
-        "summary": "Current Profile 0.18 revalidation still reproduces the remaining gap: No generic boundary functions forces per-width tail families."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-ECDA8EDB6183--OBS-37608D5F115B",
+        "observedAt": "2026-12-30T17:15:03Z",
+        "repository": "mncs-compiler",
+        "summary": "Host-instantiated generic tail checks matched Store ddff37e width-specific validators at 4, 8, 16 and 32 bytes, including dirty padding, overlength and maximum u64 lengths. Generic framing and payload operations also matched the Store functions. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-store"
       ],
       "revalidationRequired": true,
@@ -3266,7 +3274,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 1,
+        "affected": 2,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -4654,9 +4662,9 @@
       "BACKEND_ONLY": 3,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 11,
       "CONSUMER_DEBT": 15,
-      "PARTIALLY_RESOLVED": 44,
+      "PARTIALLY_RESOLVED": 47,
       "RESOLVED": 1,
-      "STILL_REPRODUCES": 11,
+      "STILL_REPRODUCES": 8,
       "UNRECONCILED": 49
     },
     "unreconciled": 49

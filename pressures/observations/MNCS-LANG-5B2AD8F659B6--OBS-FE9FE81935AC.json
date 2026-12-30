@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:d58320f733cf832e0d8e2910c0838616e25a1d7b0546bee6a3ad244a3b3213b3",
+  "evidence": [
+    {
+      "id": "compiler-d0f0f67c21",
+      "kind": "test",
+      "ref": "mncs-compiler@d0f0f67c21590d4d0830ebf18314b1161ce718ab:bootstrap/gen10/check_family_views.py",
+      "status": "PASS",
+      "summary": "The host supplied explicit Nat arguments in Gen-10 execution requests. The generic view length entry returned each live length from zero through eight. Generic tail validation matched Store ddff37e at widths 4, 8, 16 and 32. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-5B2AD8F659B6--OBS-FE9FE81935AC",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED",
+    "consumerRevision": "ddff37e6abadd94033f6743ddeb68f271aaf2d48",
+    "sourceSha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "observedAt": "2026-12-30T17:15:27Z",
+  "pressureId": "MNCS-LANG-5B2AD8F659B6",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P1-013",
+    "path": "bootstrap/gen10/check_family_views.py",
+    "repository": "mncs-compiler",
+    "revision": "70d8dc79ded27e370277c78e24fe372cb085fd6d",
+    "sha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "summary": "The host supplied explicit Nat arguments in Gen-10 execution requests. The generic view length entry returned each live length from zero through eight. Generic tail validation matched Store ddff37e at widths 4, 8, 16 and 32. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

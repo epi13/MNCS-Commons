@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:964711f442e5aa12345918703e5c4ea91638dd9688bc781556fe49e561d6b5f7",
+  "evidence": [
+    {
+      "id": "compiler-d0f0f67c21",
+      "kind": "test",
+      "ref": "mncs-compiler@d0f0f67c21590d4d0830ebf18314b1161ce718ab:bootstrap/gen10/check_family_views.py",
+      "status": "PASS",
+      "summary": "Host-instantiated generic tail checks matched Store ddff37e width-specific validators at 4, 8, 16 and 32 bytes, including dirty padding, overlength and maximum u64 lengths. Generic framing and payload operations also matched the Store functions. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-ECDA8EDB6183--OBS-37608D5F115B",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "consumerRevision": "ddff37e6abadd94033f6743ddeb68f271aaf2d48",
+    "sourceSha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "observedAt": "2026-12-30T17:15:03Z",
+  "pressureId": "MNCS-LANG-ECDA8EDB6183",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P2-003",
+    "path": "bootstrap/gen10/check_family_views.py",
+    "repository": "mncs-compiler",
+    "revision": "70d8dc79ded27e370277c78e24fe372cb085fd6d",
+    "sha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "summary": "Host-instantiated generic tail checks matched Store ddff37e width-specific validators at 4, 8, 16 and 32 bytes, including dirty padding, overlength and maximum u64 lengths. Generic framing and payload operations also matched the Store functions. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8c581e6ea33e240e16b109e8ef90704a4917354c1b44be70c78ee5df13211fd8",
+  "evidence": [
+    {
+      "id": "compiler-d0f0f67c21",
+      "kind": "test",
+      "ref": "mncs-compiler@d0f0f67c21590d4d0830ebf18314b1161ce718ab:bootstrap/gen10/check_family_views.py",
+      "status": "PASS",
+      "summary": "Web 922b4bb returned length 1024 for both a direct array and its record field in the original borrow-field-view reproducer. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-E0ECD53CAE1F--OBS-F36C9B06FC4C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "consumerRevision": "922b4bb4aa173c64e451314431895b5b4f240094",
+    "sourceSha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "observedAt": "2026-12-30T17:15:02Z",
+  "pressureId": "MNCS-LANG-E0ECD53CAE1F",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "WEB-P-002",
+    "path": "bootstrap/gen10/check_family_views.py",
+    "repository": "mncs-compiler",
+    "revision": "70d8dc79ded27e370277c78e24fe372cb085fd6d",
+    "sha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "summary": "Web 922b4bb returned length 1024 for both a direct array and its record field in the original borrow-field-view reproducer. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

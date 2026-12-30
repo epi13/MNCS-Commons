@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:be24c3e372d92c4cdb43a7905750abcb1003ade01a9e8e6bda97594cae4db808",
+  "evidence": [
+    {
+      "id": "compiler-d0f0f67c21",
+      "kind": "test",
+      "ref": "mncs-compiler@d0f0f67c21590d4d0830ebf18314b1161ce718ab:bootstrap/gen10/check_family_views.py",
+      "status": "PASS",
+      "summary": "Store ddff37e header_validate accepted a narrower view through the compiler fixture. Five malformed headers yielded the expected rejection codes and six generation counts round-tripped with the expected validation results. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-3214070482A7--OBS-5C6090573993",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "consumerRevision": "ddff37e6abadd94033f6743ddeb68f271aaf2d48",
+    "sourceSha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "observedAt": "2026-12-30T17:15:02Z",
+  "pressureId": "MNCS-LANG-3214070482A7",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P2-002",
+    "path": "bootstrap/gen10/check_family_views.py",
+    "repository": "mncs-compiler",
+    "revision": "70d8dc79ded27e370277c78e24fe372cb085fd6d",
+    "sha256": "002ca3d3cfbdddf65ed918a38e85dd358e0c497e0535f169b6fd1b4caf3b18b3"
+  },
+  "summary": "Store ddff37e header_validate accepted a narrower view through the compiler fixture. Five malformed headers yielded the expected rejection codes and six generation counts round-tripped with the expected validation results. Verified on Linux with Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and independent Language profile admission remain unverified.",
+  "version": "1",
+  "workaround": {}
+}
