@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:8fe86b8681fd5f2d004eecc591fad9d24941f0384d2d617b1d2d9599c5fc47bf",
+  "evidence": [
+    {
+      "id": "compiler-cce466b355",
+      "kind": "test",
+      "ref": "mncs-compiler@cce466b355904daeded90c1fb9fafdcfc552916f:tools/test_gen9_transport.py",
+      "status": "PASS",
+      "summary": "The updated compiler report records the 16-parent paged-index renewal, streamed source builder and 330-byte native chain result. All 40 helpers reproduced their artifact, binary and compiler identities with the pinned bootstrap library despite a newer application Stdlib. Compiler seed independence remains open."
+    }
+  ],
+  "id": "MNCS-COMPILER-A4589921FB5D--OBS-D7F481471E0D",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "compilerPressureId": "CP-0040",
+    "sourceSha256": "fa3e64d79d0ede469276f2c4d9ca87b0d5775078007009a24ee68d91d09f6962"
+  },
+  "observedAt": "2026-12-30T09:18:07Z",
+  "pressureId": "MNCS-COMPILER-A4589921FB5D",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "CP-0040",
+    "path": "pressure/0040-native-construction.md",
+    "repository": "mncs-compiler",
+    "revision": "bf777cf6224c63c152c5b81ac0297c5e40dcb962",
+    "sha256": "fa3e64d79d0ede469276f2c4d9ca87b0d5775078007009a24ee68d91d09f6962"
+  },
+  "summary": "The updated compiler report records the 16-parent paged-index renewal, streamed source builder and 330-byte native chain result. All 40 helpers reproduced their artifact, binary and compiler identities with the pinned bootstrap library despite a newer application Stdlib. Compiler seed independence remains open.",
+  "version": "1",
+  "workaround": {}
+}

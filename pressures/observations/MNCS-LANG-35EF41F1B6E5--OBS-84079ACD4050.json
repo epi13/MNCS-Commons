@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:93c16ce9954aca56793e07ea6ee13435df44ddc232ddc20ca4010f17b48f1ccb",
+  "evidence": [
+    {
+      "id": "compiler-cce466b355",
+      "kind": "test",
+      "ref": "mncs-compiler@cce466b355904daeded90c1fb9fafdcfc552916f:evidence/gen10-native/math-surface.json",
+      "status": "PASS",
+      "summary": "Gen-10 now elaborates exp, log, sqrt, floor, ceil, round, trunc and pow. The Math P001 compiler probe matched the checked-in operation inventory byte for byte. Directed rounding and the wider numerical library requirements remain open."
+    }
+  ],
+  "id": "MNCS-LANG-35EF41F1B6E5--OBS-84079ACD4050",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "e0471cd9a620cc22a7692d4bce07012b38c9a7bdf301e3e91f5ad5134775914e"
+  },
+  "observedAt": "2026-12-30T09:18:07Z",
+  "pressureId": "MNCS-LANG-35EF41F1B6E5",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "math.float-transcendentals",
+    "path": "tools/check_math_surface.py",
+    "repository": "mncs-compiler",
+    "revision": "38cc39111033484b9e2a1e49b1d8fe416ff2a948",
+    "sha256": "e0471cd9a620cc22a7692d4bce07012b38c9a7bdf301e3e91f5ad5134775914e"
+  },
+  "summary": "Gen-10 now elaborates exp, log, sqrt, floor, ceil, round, trunc and pow. The Math P001 compiler probe matched the checked-in operation inventory byte for byte. Directed rounding and the wider numerical library requirements remain open.",
+  "version": "1",
+  "workaround": {}
+}

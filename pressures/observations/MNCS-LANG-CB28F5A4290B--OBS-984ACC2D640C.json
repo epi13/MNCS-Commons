@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:e89ad9a3cef94c31448df89c671806ffe52e94e09551051722c253eb9cab204d",
+  "evidence": [
+    {
+      "id": "compiler-cce466b355",
+      "kind": "test",
+      "ref": "mncs-compiler@cce466b355904daeded90c1fb9fafdcfc552916f:bootstrap/gen10/check_module_constants.py",
+      "status": "PASS",
+      "summary": "The updated Gen-10 Unix patch sequence still installs module constants. Canonical folding, shadowing, exact bounds and 19 rejection cases passed on Linux. This installer refresh makes no new claim about Language profile admission."
+    }
+  ],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-984ACC2D640C",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "a4f5f1c9973c8118207a7f3769e07b650cf9e7c994e5e399f539748b7e69eb00"
+  },
+  "observedAt": "2026-12-30T09:18:08Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "module-level-const-declarations",
+    "path": "bootstrap/gen10/apply-unix.sh",
+    "repository": "mncs-compiler",
+    "revision": "6a2b467125c307ebedf390acbb4902c0c6f0bfac",
+    "sha256": "a4f5f1c9973c8118207a7f3769e07b650cf9e7c994e5e399f539748b7e69eb00"
+  },
+  "summary": "The updated Gen-10 Unix patch sequence still installs module constants. Canonical folding, shadowing, exact bounds and 19 rejection cases passed on Linux. This installer refresh makes no new claim about Language profile admission.",
+  "version": "1",
+  "workaround": {}
+}

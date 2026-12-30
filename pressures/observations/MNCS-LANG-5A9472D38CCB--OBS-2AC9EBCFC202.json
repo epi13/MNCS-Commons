@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ce3d8769c4e617a47d38154646ffce10df7726c2b06bc270143d54ea70e821ca",
+  "evidence": [
+    {
+      "id": "compiler-cce466b355",
+      "kind": "test",
+      "ref": "mncs-compiler@cce466b355904daeded90c1fb9fafdcfc552916f:bootstrap/gen10/check_float_vectors.py",
+      "status": "PASS",
+      "summary": "Numerics 1d1bf85 P-010 now accepts vec<f64,4>. On Linux the Gen-10 compiler passed the original reproducer and 233 additional float vector, range, flow and lane reuse cases per backend on research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and upstream Language availability remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-5A9472D38CCB--OBS-2AC9EBCFC202",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "832bc4bcdc892d652e24c5bba7c53d9683c15f276f59d7a794ceb45a8db504ae"
+  },
+  "observedAt": "2026-12-30T09:18:07Z",
+  "pressureId": "MNCS-LANG-5A9472D38CCB",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-010",
+    "path": "bootstrap/gen10/check_float_vectors.py",
+    "repository": "mncs-compiler",
+    "revision": "f79f81b8a11d3e0d8736441e5b51715575c12a5b",
+    "sha256": "832bc4bcdc892d652e24c5bba7c53d9683c15f276f59d7a794ceb45a8db504ae"
+  },
+  "summary": "Numerics 1d1bf85 P-010 now accepts vec<f64,4>. On Linux the Gen-10 compiler passed the original reproducer and 233 additional float vector, range, flow and lane reuse cases per backend on research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Consumer migration and upstream Language availability remain unverified.",
+  "version": "1",
+  "workaround": {}
+}

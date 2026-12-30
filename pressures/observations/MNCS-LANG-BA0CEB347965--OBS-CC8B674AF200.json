@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:eee8ef0cedb7c2dfc59e0ac63c8bdfe315be100ba27ec7e23b59330a0b2da156",
+  "evidence": [
+    {
+      "id": "compiler-cce466b355",
+      "kind": "test",
+      "ref": "mncs-compiler@cce466b355904daeded90c1fb9fafdcfc552916f:bootstrap/gen10/check_normalization.py",
+      "status": "PASS",
+      "summary": "On Linux Gen-10 passed eight cases for the original Numerics 1d1bf85 softplus reproducer on each of five backends. Two-logit softmax and log-sum-exp compiler fixtures passed 100 cases per backend, including overflow guards. Numerics source adoption and upstream Language availability remain unverified."
+    }
+  ],
+  "id": "MNCS-LANG-BA0CEB347965--OBS-CC8B674AF200",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "512baac2cde4b0e62bdee9af523a300bef30985d79be31b26e7e0d0fa0076e12"
+  },
+  "observedAt": "2026-12-30T09:18:07Z",
+  "pressureId": "MNCS-LANG-BA0CEB347965",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-017",
+    "path": "bootstrap/gen10/check_binary64_math.py",
+    "repository": "mncs-compiler",
+    "revision": "f79f81b8a11d3e0d8736441e5b51715575c12a5b",
+    "sha256": "512baac2cde4b0e62bdee9af523a300bef30985d79be31b26e7e0d0fa0076e12"
+  },
+  "summary": "On Linux Gen-10 passed eight cases for the original Numerics 1d1bf85 softplus reproducer on each of five backends. Two-logit softmax and log-sum-exp compiler fixtures passed 100 cases per backend, including overflow guards. Numerics source adoption and upstream Language availability remain unverified.",
+  "version": "1",
+  "workaround": {}
+}
