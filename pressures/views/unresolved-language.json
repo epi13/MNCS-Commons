@@ -1820,23 +1820,25 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-numerics"
       ],
       "capability": "legacy.p-016",
-      "classification": "BACKEND_ONLY",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": true,
       "domain": "backend",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-6CE2CD2EB82B",
       "reconciliation": {
-        "classification": "BACKEND_ONLY",
-        "observationId": "MNCS-LANG-6CE2CD2EB82B--OBS-B0D2D487E22D",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "BACKEND_ONLY: The source-level contract is present or expressible; the remaining failure is a backend realization/portability inconsistency rather than a missing language construct."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-6CE2CD2EB82B--OBS-623DF732051E",
+        "observedAt": "2026-12-30T17:23:44Z",
+        "repository": "mncs-compiler",
+        "summary": "The original generic checked_index gather returned 60 on all five backends. Each backend also passed 21 exact and bounded index controls including retained runtime failures. Verified with Numerics 1ac49c1 on Linux Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Independent Language and consumer qualification remain open."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-numerics"
       ],
@@ -1849,7 +1851,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3000,23 +3002,25 @@
     },
     {
       "affectedRepositories": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-numerics"
       ],
       "capability": "legacy.p-018",
-      "classification": "STILL_REPRODUCES",
+      "classification": "PARTIALLY_RESOLVED",
       "currentValidation": true,
       "domain": "type-system.views",
       "fallbackLanguages": [],
       "id": "MNCS-LANG-C20E8604EB31",
       "reconciliation": {
-        "classification": "STILL_REPRODUCES",
-        "observationId": "MNCS-LANG-C20E8604EB31--OBS-C655D72E3333",
-        "observedAt": "2026-09-21T05:12:00Z",
-        "repository": "mncs-language",
-        "summary": "STILL_REPRODUCES: Current Profile 0.18 revalidation still reproduces the stated language/compiler/stdlib limitation."
+        "classification": "PARTIALLY_RESOLVED",
+        "observationId": "MNCS-LANG-C20E8604EB31--OBS-3D46CF1E7AC4",
+        "observedAt": "2026-12-30T17:23:44Z",
+        "repository": "mncs-compiler",
+        "summary": "The original implicit capacity call produced selected SSA. The real mean with explicit and inferred capacity matched all 39 reduction outcomes on each backend. The guarded mean division is proved finite and its sum retains the overflow check. Conflicting capacities still produce MNE220. Verified with Numerics 1ac49c1 on Linux Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Independent Language and consumer qualification remain open."
       },
       "reporters": [
+        "mncs-compiler",
         "mncs-language",
         "mncs-numerics"
       ],
@@ -3029,7 +3033,7 @@
       "valid": true,
       "verificationState": "incomplete",
       "verificationSummary": {
-        "affected": 2,
+        "affected": 3,
         "fail": 0,
         "pass": 0,
         "unknown": 0
@@ -3839,12 +3843,12 @@
   ],
   "reconciliation": {
     "classificationCounts": {
-      "BACKEND_ONLY": 7,
+      "BACKEND_ONLY": 6,
       "CAPABILITY_AVAILABLE_CONSUMER_NOT_MIGRATED": 14,
       "CONSUMER_DEBT": 15,
-      "PARTIALLY_RESOLVED": 52,
+      "PARTIALLY_RESOLVED": 54,
       "RESOLVED": 2,
-      "STILL_REPRODUCES": 15
+      "STILL_REPRODUCES": 14
     },
     "unreconciled": 0
   },

@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:a12b6ad0920f3542b06515615ea220c8aa25eacc2160659908837b8b7f3a356e",
+  "evidence": [
+    {
+      "id": "compiler-9667ac0065",
+      "kind": "test",
+      "ref": "mncs-compiler@9667ac00655db99cd73506f47e4ce2870429d629:bootstrap/gen10/check_generic_index.py",
+      "status": "PASS",
+      "summary": "The original generic checked_index gather returned 60 on all five backends. Each backend also passed 21 exact and bounded index controls including retained runtime failures. Verified with Numerics 1ac49c1 on Linux Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Independent Language and consumer qualification remain open."
+    }
+  ],
+  "id": "MNCS-LANG-6CE2CD2EB82B--OBS-623DF732051E",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "consumerRevision": "1ac49c1d0ff200e6bc9ce732973537a4bb6af72f",
+    "sourceSha256": "0515394141f3cc73b0770d3013135845f67f448ea097c8e6de06b19c172cca12"
+  },
+  "observedAt": "2026-12-30T17:23:44Z",
+  "pressureId": "MNCS-LANG-6CE2CD2EB82B",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-016",
+    "path": "bootstrap/gen10/check_generic_index.py",
+    "repository": "mncs-compiler",
+    "revision": "4b1a61dd363eb2ddc595777090051a711def6dfc",
+    "sha256": "0515394141f3cc73b0770d3013135845f67f448ea097c8e6de06b19c172cca12"
+  },
+  "summary": "The original generic checked_index gather returned 60 on all five backends. Each backend also passed 21 exact and bounded index controls including retained runtime failures. Verified with Numerics 1ac49c1 on Linux Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Independent Language and consumer qualification remain open.",
+  "version": "1",
+  "workaround": {}
+}

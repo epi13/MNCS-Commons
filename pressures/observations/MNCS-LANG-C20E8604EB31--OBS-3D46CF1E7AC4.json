@@ -1,0 +1,40 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:44d5031c0520a752859a33e1883e2e6e71280eb77c81f3a920e011a9a9e2918f",
+  "evidence": [
+    {
+      "id": "compiler-9667ac0065",
+      "kind": "test",
+      "ref": "mncs-compiler@9667ac00655db99cd73506f47e4ce2870429d629:bootstrap/gen10/check_view_inference.py",
+      "status": "PASS",
+      "summary": "The original implicit capacity call produced selected SSA. The real mean with explicit and inferred capacity matched all 39 reduction outcomes on each backend. The guarded mean division is proved finite and its sum retains the overflow check. Conflicting capacities still produce MNE220. Verified with Numerics 1ac49c1 on Linux Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Independent Language and consumer qualification remain open."
+    }
+  ],
+  "id": "MNCS-LANG-C20E8604EB31--OBS-3D46CF1E7AC4",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "consumerRevision": "1ac49c1d0ff200e6bc9ce732973537a4bb6af72f",
+    "sourceSha256": "408ee8ab5401838c4f828d75a21476bd9fb94b0fe7c85ed6ea778a1f342e0447"
+  },
+  "observedAt": "2026-12-30T17:23:44Z",
+  "pressureId": "MNCS-LANG-C20E8604EB31",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "P-018",
+    "path": "bootstrap/gen10/check_view_inference.py",
+    "repository": "mncs-compiler",
+    "revision": "9667ac00655db99cd73506f47e4ce2870429d629",
+    "sha256": "408ee8ab5401838c4f828d75a21476bd9fb94b0fe7c85ed6ea778a1f342e0447"
+  },
+  "summary": "The original implicit capacity call produced selected SSA. The real mean with explicit and inferred capacity matched all 39 reduction outcomes on each backend. The guarded mean division is proved finite and its sum retains the overflow check. Conflicting capacities still produce MNE220. Verified with Numerics 1ac49c1 on Linux Gen-10 research bytecode, C11, LLVM IR, Cranelift and portable Wasm MVP. Independent Language and consumer qualification remain open.",
+  "version": "1",
+  "workaround": {}
+}
