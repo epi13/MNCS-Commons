@@ -1,0 +1,39 @@
+{
+  "agent": null,
+  "compiler": null,
+  "contentDigest": "sha256:ad6fa43bbadee41ad9f6921d24366bdb5823ab8acacd3c394eb3ead3042633b0",
+  "evidence": [
+    {
+      "id": "compiler-d0f0f67c21",
+      "kind": "test",
+      "ref": "mncs-compiler@d0f0f67c21590d4d0830ebf18314b1161ce718ab:bootstrap/gen10/check_module_constants.py",
+      "status": "PASS",
+      "summary": "Gen-10 installed the Unix bootstrap sequence including selected-suffix and module-constants on the pinned Language tree. Canonical folding, shadowing, exact bounds and 19 rejection cases passed on Linux. This compiler evidence leaves separate Language profile qualification open."
+    }
+  ],
+  "id": "MNCS-LANG-CB28F5A4290B--OBS-77AA073E3681",
+  "kind": "observation",
+  "languageProfile": null,
+  "metadata": {
+    "classification": "PARTIALLY_RESOLVED",
+    "sourceSha256": "7ff6cdd9751833d73882c4ede350ca2afa7c51864f03be3c0d8d428ded4e0479"
+  },
+  "observedAt": "2026-12-30T17:16:38Z",
+  "pressureId": "MNCS-LANG-CB28F5A4290B",
+  "repository": "mncs-compiler",
+  "reproduction": {
+    "status": "UNKNOWN"
+  },
+  "runId": null,
+  "schema": "commons.mncs.dev/family-pressure-observation/v1",
+  "sourceRef": {
+    "identity": "module-level-const-declarations",
+    "path": "bootstrap/gen10/apply-unix.sh",
+    "repository": "mncs-compiler",
+    "revision": "d6c8bc43db7fec3f9fd03e74579f7d55886df247",
+    "sha256": "7ff6cdd9751833d73882c4ede350ca2afa7c51864f03be3c0d8d428ded4e0479"
+  },
+  "summary": "Gen-10 installed the Unix bootstrap sequence including selected-suffix and module-constants on the pinned Language tree. Canonical folding, shadowing, exact bounds and 19 rejection cases passed on Linux. This compiler evidence leaves separate Language profile qualification open.",
+  "version": "1",
+  "workaround": {}
+}

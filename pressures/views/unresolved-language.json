@@ -3232,10 +3232,10 @@
       "id": "MNCS-LANG-CB28F5A4290B",
       "reconciliation": {
         "classification": "PARTIALLY_RESOLVED",
-        "observationId": "MNCS-LANG-CB28F5A4290B--OBS-984ACC2D640C",
-        "observedAt": "2026-12-30T09:18:08Z",
+        "observationId": "MNCS-LANG-CB28F5A4290B--OBS-77AA073E3681",
+        "observedAt": "2026-12-30T17:16:38Z",
         "repository": "mncs-compiler",
-        "summary": "The updated Gen-10 Unix patch sequence still installs module constants. Canonical folding, shadowing, exact bounds and 19 rejection cases passed on Linux. This installer refresh makes no new claim about Language profile admission."
+        "summary": "Gen-10 installed the Unix bootstrap sequence including selected-suffix and module-constants on the pinned Language tree. Canonical folding, shadowing, exact bounds and 19 rejection cases passed on Linux. This compiler evidence leaves separate Language profile qualification open."
       },
       "reporters": [
         "mncs-compiler",
